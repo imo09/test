@@ -1,0 +1,844 @@
+<title>Mock scia 0.2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&display=swap">
+<style>
+/* Layout: pagina di presentazione con tre schede (computer, telefono, nomi); dentro, l'app a tre colonne ridimensionabili. Colori e caratteri: quelli di scia (istruzioni, sezione M). */
+:root{
+  --pg:#DFE5E3;--bg:#E9EDEC;--ca:#F9FBFA;--cp:#FFFFFF;--li:#D3DBDA;--ll:#E3E8E7;--tx:#0E1D2A;--t2:#2A3A47;--mu:#586B7B;--ic:#3E4F5C;
+  --v:#2F9184;--vt:#1F6B60;--vf:#DDEEEA;--vl:#8FC7BE;--o:#C99A4E;--ot:#7A5720;--of:#F3E8D5;--ol:#E2C89C;--al:#B9C4CB;--se:#EEF3F1;--in:#0E1D2A;--it:#F9FBFA;--r:#B4544A;
+  --k1b:#DDE7F3;--k1:#2F5A8A;--k2b:#E4E3F6;--k2:#4E4AA0;--k3b:#E9EDD5;--k3:#5E6B1F;--k4b:#EFE3F2;--k4:#74407F;--k5b:#F6E1EA;--k5:#9A3B5F;
+  --ombra:0 18px 40px rgba(14,29,42,.14);
+  --serif:Newsreader,Georgia,serif;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --pg:#06101A;--bg:#0A1620;--ca:#0E1D2A;--cp:#13263A;--li:#22384A;--ll:#1A2E40;--tx:#E9EDEC;--t2:#C9D3D9;--mu:#9FB0BD;--ic:#B5C2CB;
+  --v:#3FA597;--vt:#6CC3B6;--vf:#143A37;--vl:#2B6B63;--o:#E8A867;--ot:#E8A867;--of:#3A2E1C;--ol:#6E5530;--al:#3A4F61;--se:#16303F;--in:#E9EDEC;--it:#0E1D2A;--r:#E0857A;
+  --k1b:#1B2D45;--k1:#9DBDE3;--k2b:#25244A;--k2:#ACA9EA;--k3b:#2B3115;--k3:#C3CF8A;--k4b:#33203A;--k4:#D3A9DD;--k5b:#3F1B2A;--k5:#E9A3BE;
+  --ombra:0 18px 40px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg:#06101A;--bg:#0A1620;--ca:#0E1D2A;--cp:#13263A;--li:#22384A;--ll:#1A2E40;--tx:#E9EDEC;--t2:#C9D3D9;--mu:#9FB0BD;--ic:#B5C2CB;
+  --v:#3FA597;--vt:#6CC3B6;--vf:#143A37;--vl:#2B6B63;--o:#E8A867;--ot:#E8A867;--of:#3A2E1C;--ol:#6E5530;--al:#3A4F61;--se:#16303F;--in:#E9EDEC;--it:#0E1D2A;--r:#E0857A;
+  --k1b:#1B2D45;--k1:#9DBDE3;--k2b:#25244A;--k2:#ACA9EA;--k3b:#2B3115;--k3:#C3CF8A;--k4b:#33203A;--k4:#D3A9DD;--k5b:#3F1B2A;--k5:#E9A3BE;
+  --ombra:0 18px 40px rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--pg);color:var(--tx);font:15px/1.45 var(--sans)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--ot)}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.ico{flex:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mu{color:var(--mu)}
+.pagina{max-width:1560px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.intro{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px}
+.intro h1{margin:0;font:600 30px/1.1 var(--serif);text-wrap:balance}
+.intro p{margin:4px 0 0;max-width:70ch;color:var(--mu)}
+.schede{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--ca);border:1px solid var(--li);margin-left:auto}
+.schede a{padding:8px 14px;border-radius:9px;text-decoration:none;color:var(--mu);font-weight:500}
+.schede a[aria-current]{background:var(--in);color:var(--it)}
+.vista[hidden]{display:none}
+.note{margin:0;padding:16px 20px 16px 36px;background:var(--ca);border:1px solid var(--li);border-radius:14px;columns:2 360px;column-gap:36px}
+.note li{break-inside:avoid;margin:0 0 8px}
+.note b{font-weight:600}
+.scorri{overflow-x:auto;border-radius:16px;box-shadow:var(--ombra)}
+
+/* ---------- app computer ---------- */
+.app{min-width:1180px;height:820px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--li);border-radius:16px;overflow:hidden;position:relative}
+.testata{height:60px;flex:none;display:flex;align-items:center;gap:14px;padding:0 16px 0 20px;background:var(--ca);border-bottom:1px solid var(--li)}
+.marca{display:flex;align-items:center;gap:8px;font:600 21px var(--sans);letter-spacing:-.3px}
+.marca small{font:500 11px var(--sans);color:var(--ot);background:var(--of);border:1px dashed var(--ol);padding:2px 7px;border-radius:999px;letter-spacing:0}
+.briciole{display:flex;align-items:center;gap:6px;min-width:0;font-size:15px;color:var(--mu);white-space:nowrap}
+.briciole a{color:var(--mu);text-decoration:none;border-radius:6px;padding:2px 4px}
+.briciole a:hover{color:var(--tx);background:var(--se)}
+.briciole strong{color:var(--tx);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.quad{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;flex:none}
+.k1{background:var(--k1b);color:var(--k1)}.k2{background:var(--k2b);color:var(--k2)}.k3{background:var(--k3b);color:var(--k3)}.k4{background:var(--k4b);color:var(--k4)}.k5{background:var(--k5b);color:var(--k5)}
+.spinta{flex:1}
+.cerca{display:flex;align-items:center;gap:8px;min-height:40px;width:280px;padding:0 12px;border:1px solid var(--li);border-radius:10px;background:var(--cp);color:var(--mu)}
+.cerca input{border:0;background:none;outline:none;width:100%;font-size:14px}
+.btn-q{width:40px;height:40px;border-radius:10px;border:1px solid var(--li);display:inline-flex;align-items:center;justify-content:center;color:var(--ic)}
+.corpo{flex:1;min-height:0;display:grid;grid-template-columns:var(--nav,290px) 8px minmax(480px,1fr) 8px var(--det,360px)}
+.divisore{position:relative;cursor:col-resize;touch-action:none;background:transparent}
+.divisore::before{content:"";position:absolute;inset:0 3.5px;background:var(--li);transition:inset .12s,background .12s}
+.divisore:hover::before,.divisore:focus-visible::before,.divisore.attivo::before{inset:0 2.5px;background:var(--o)}
+.divisore:focus-visible{outline:none}
+.divisore span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:28px;border-radius:2px;background:var(--al)}
+
+/* navigatore */
+.nav{display:flex;flex-direction:column;min-width:0;background:var(--ca)}
+.nav-su{padding:12px 10px 6px;display:flex;flex-direction:column;gap:1px}
+.nv{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;font-weight:500;color:var(--tx);text-decoration:none}
+.nv:hover{background:var(--se)}
+.conta{margin-left:auto;font:600 12px var(--mono);padding:1px 8px;border-radius:999px;background:var(--of);color:var(--ot)}
+.nav-seg{display:flex;align-items:center;gap:4px;padding:10px 10px 4px 20px}
+.nav-seg h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+.btn-t{min-height:30px;padding:0 9px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ot);display:inline-flex;align-items:center;gap:5px}
+.btn-t:hover{background:var(--of)}
+.btn-t[aria-pressed="true"]{background:var(--of)}
+.nav-albero{flex:1;overflow:auto;padding:2px 8px 12px}
+.nr{display:flex;align-items:center;gap:7px;min-height:32px;padding-right:8px;border-radius:8px;user-select:none;position:relative}
+.nr:hover{background:var(--se)}
+.nr.cat{min-height:38px;font-weight:600;padding-left:6px;margin-top:4px}
+.nr.fil{color:var(--t2);padding-left:22px;font-size:14px}
+.nr.ev{font-size:14.5px}
+.nr .nome{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr .q{margin-left:auto;font-size:12px;color:var(--mu)}
+.nr.letto .nome{color:var(--t2)}
+.nr.non-letto .nome{font-weight:600}
+.pill-n{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--of);color:var(--ot)}
+.nr[aria-selected="true"]{background:var(--vf)}
+.nr.attivo{background:var(--se);box-shadow:inset 3px 0 0 var(--v)}
+.nr input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--v);flex:none}
+.nr .chev{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu);border-radius:6px}
+.nr .az-cat{opacity:0;margin-left:2px}
+.nr.cat:hover .az-cat,.nr.cat:focus-within .az-cat{opacity:1}
+.trascino .nr.puo{outline:1.5px dashed var(--ol);outline-offset:-2px}
+.trascino .nr.sopra{background:var(--of);outline:2px solid var(--o)}
+.nav-barra{margin:0 8px 10px;padding:8px;border-radius:12px;background:var(--in);color:var(--it);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nav-barra strong{font-size:13px;padding:0 4px;margin-right:auto}
+.nav-barra button{min-height:34px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12)}
+.nav-barra button:hover{background:rgba(255,255,255,.22)}
+.nav-barra .x{width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+
+/* centro */
+.centro{min-width:0;overflow:auto;position:relative}
+.albero{position:sticky;top:0;z-index:3;background:var(--bg);padding:14px 22px 10px;border-bottom:1px solid var(--li)}
+.al-carta{background:var(--ca);border:1px solid var(--li);border-radius:14px;overflow:hidden}
+.al-testa{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-bottom:1px solid var(--ll);flex-wrap:wrap}
+.al-testa h2{margin:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--se);gap:2px}
+.seg button{min-height:28px;padding:0 10px;border-radius:7px;font-size:12.5px;color:var(--mu);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--cp);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn-p{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--ic);border:1px solid var(--li);background:var(--cp)}
+.al-corpo{display:grid;grid-template-columns:200px minmax(0,1fr);max-height:300px;overflow-y:auto}
+.al-et{border-right:1px solid var(--ll);background:var(--ca);position:sticky;left:0}
+.al-et .ar{height:30px;display:flex;align-items:center;gap:6px;padding:0 8px 0 10px;font-size:13px;white-space:nowrap;overflow:hidden;width:100%;text-align:left;border-radius:0}
+.al-et .ar:hover{background:var(--se)}
+.al-et .ar .nome{overflow:hidden;text-overflow:ellipsis}
+.al-et .ar.fil{font-weight:600}
+.al-et .ar.ev{padding-left:30px;color:var(--t2)}
+.al-et .ar.ev.sel{color:var(--tx);font-weight:600;background:var(--vf)}
+.al-et .ar.cat{font-weight:600;color:var(--tx)}
+.al-et .ar .n{margin-left:auto;font:11px var(--mono);color:var(--mu)}
+.al-tr{position:relative;cursor:grab;touch-action:pan-y}
+.al-tr.trascina{cursor:grabbing}
+.al-tr svg{display:block}
+.al-asse{display:grid;grid-template-columns:200px minmax(0,1fr);border-top:1px solid var(--ll);font:11px var(--mono);color:var(--mu)}
+.al-asse .anno{padding:5px 10px;font-weight:700;color:var(--tx);border-right:1px solid var(--ll)}
+.al-asse .tk{position:relative;height:24px}
+.al-asse .tk span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap}
+.tip{position:absolute;z-index:5;pointer-events:none;max-width:300px;padding:8px 10px;border-radius:10px;background:var(--in);color:var(--it);font-size:12.5px;line-height:1.35;box-shadow:var(--ombra)}
+.tip b{display:block;font:11px var(--mono);opacity:.8;margin-bottom:2px}
+svg .pt{cursor:pointer}
+svg .pt:focus{outline:none}
+svg .pt:focus circle.c,svg .pt:hover circle.c{stroke:var(--tx)!important;stroke-width:2}
+
+.evento{padding:18px 22px 40px;display:flex;flex-direction:column;gap:14px}
+.ev-testa{display:flex;align-items:flex-start;gap:12px}
+.ev-testa h1{margin:0;font:600 32px/1.12 var(--serif);letter-spacing:-.3px;text-wrap:balance}
+.ev-azioni{margin-left:auto;display:flex;gap:6px;flex:none}
+.btn-b{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--li);background:var(--ca);display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.unito{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--se);font-size:13.5px;color:var(--t2)}
+.unito .chip-v{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px dashed var(--al);background:var(--ca);color:var(--mu)}
+.nota-btn{align-self:flex-start}
+.sez{display:flex;align-items:center;gap:8px}
+.sez h2{margin:0;font:600 20px var(--serif)}
+.storie{list-style:none;margin:0;padding:6px 16px;background:var(--ca);border:1px solid var(--li);border-radius:14px}
+.giorno{font:600 12px var(--mono);color:var(--mu);padding:10px 0 2px 26px;letter-spacing:.3px}
+.st{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:start;padding:7px 0;border-radius:10px;cursor:pointer;position:relative}
+.st::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--vl)}
+.st:first-of-type::before{top:16px}
+.st .pal{position:relative;margin-top:7px;width:12px;height:12px;border-radius:50%;background:var(--v);justify-self:center}
+.st.scelta .pal{box-shadow:0 0 0 2px var(--ca),0 0 0 4px var(--tx)}
+.st .tit{font:17px/1.32 var(--serif)}
+.st.scelta .tit{font-weight:600}
+.st .sotto{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--mu);margin-top:2px}
+.st .ora{font:12px var(--mono);color:var(--mu);padding-top:4px}
+.st:hover .tit{text-decoration:underline;text-decoration-color:var(--al)}
+.lingua{font:600 10.5px var(--mono);padding:1px 6px;border-radius:5px;border:1px solid var(--li);color:var(--mu)}
+.lingua.tr{border-color:var(--ol);color:var(--ot);background:var(--of)}
+.parole{display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.parola{padding:5px 12px;border-radius:999px;background:var(--ca);border:1px solid var(--li);font-size:13.5px}
+
+/* dettaglio */
+.det{min-width:0;overflow:auto;background:var(--ca);padding:16px 18px 30px;display:flex;flex-direction:column;gap:12px}
+.det .dt{display:flex;align-items:center;gap:6px;font:12.5px var(--mono);color:var(--mu)}
+.det h2{margin:0;font:600 24px/1.2 var(--serif);text-wrap:balance}
+.det .estratto{margin:0;font:17px/1.45 var(--serif)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px}
+.nz{padding:10px 12px;border:1px solid var(--li);border-radius:12px;background:var(--cp);display:flex;flex-direction:column;gap:4px}
+.nz .r1{display:flex;align-items:center;gap:8px;font-size:13px}
+.nz .r1 a{margin-left:auto;display:inline-flex;color:var(--ot)}
+.nz p{margin:0;font:16px/1.35 var(--serif)}
+.nz .orig{color:var(--mu);font-size:14.5px}
+.btn-l{align-self:flex-start;font-size:13px;color:var(--ot);font-weight:500;min-height:28px}
+
+/* dialoghi */
+.velo{position:absolute;inset:0;z-index:20;background:rgba(10,22,32,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{width:min(500px,100%);background:var(--ca);border-radius:18px;box-shadow:var(--ombra);display:flex;flex-direction:column;max-height:100%}
+.dlg header{padding:20px 24px 0}
+.dlg h2{margin:0;font:600 22px var(--serif)}
+.dlg header p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.dlg .dc{padding:16px 24px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.dlg footer{display:flex;align-items:center;gap:10px;padding:14px 24px 20px;border-top:1px solid var(--ll)}
+.pchip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:var(--cp);border:1px solid var(--li);font-size:14px}
+.pchip button{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--mu)}
+.pchip button:hover{background:var(--se);color:var(--tx)}
+.agg{display:flex;gap:8px}
+.agg input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--li);border-radius:10px;background:var(--cp);font-size:15px}
+.sugg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.sugg button{padding:3px 10px;border-radius:999px;border:1px dashed var(--al);font-size:13px;color:var(--t2)}
+.btn-s{min-height:44px;padding:0 18px;border-radius:12px;background:var(--in);color:var(--it);font-weight:600}
+.btn-a{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--li);background:var(--ca);font-weight:500}
+.scegli{display:flex;flex-direction:column;gap:2px}
+.scegli h3{margin:10px 0 2px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+.scegli label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:9px;cursor:pointer}
+.scegli label:hover{background:var(--se)}
+.avviso{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 16px;border-radius:12px;background:var(--in);color:var(--it);font-size:14px;box-shadow:var(--ombra)}
+.avviso button{color:var(--o);font-weight:600;min-height:32px;padding:0 8px}
+
+/* ---------- telefono ---------- */
+.telefoni{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.tel-box{display:flex;flex-direction:column;gap:10px;align-items:center}
+.tel-box figcaption{font-size:13px;color:var(--mu);max-width:390px;text-align:center}
+.tel{width:390px;max-width:100%;height:844px;border-radius:28px;border:1px solid var(--li);background:var(--bg);box-shadow:var(--ombra);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.t-testa{height:56px;flex:none;display:flex;align-items:center;gap:2px;padding:0 6px;background:var(--ca);border-bottom:1px solid var(--li)}
+.t-testa .ind{display:flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;font-weight:500;color:var(--tx);text-decoration:none}
+.t-testa .bi{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--ic)}
+.t-main{flex:1;min-height:0;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.t-main h1{margin:0;font:600 28px/1.15 var(--serif)}
+.t-perc{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mu)}
+.t-carta{background:var(--ca);border:1px solid var(--li);border-radius:12px}
+.t-albero{overflow-x:auto;padding:4px 0 2px}
+.t-albero svg{display:block}
+.t-tit{display:flex;align-items:center;gap:6px;padding:8px 12px 0;font-size:13.5px;font-weight:600}
+.t-lista{list-style:none;margin:0;padding:0}
+.t-lista li{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-top:1px solid var(--ll);font-size:15px}
+.t-lista li:first-child{border-top:0}
+.t-lista .nome{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-barra{height:64px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ca);border-top:1px solid var(--li)}
+.t-barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mu);text-decoration:none}
+.t-barra a[aria-current]{color:var(--tx);font-weight:600}
+.t-sel{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--in);color:var(--it);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t-sel strong{width:100%;font-size:13px;padding-left:2px}
+.t-sel button{flex:1;min-height:44px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:600;font-size:14px}
+.t-foglio{position:absolute;left:0;right:0;bottom:0;background:var(--ca);border-radius:20px 20px 0 0;box-shadow:var(--ombra);display:flex;flex-direction:column}
+.t-velo{position:absolute;inset:0;background:rgba(10,22,32,.45)}
+.t-maniglia{width:40px;height:4px;border-radius:2px;background:var(--al);margin:10px auto 0}
+
+/* ---------- nomi ---------- */
+.tab{width:100%;border-collapse:collapse;background:var(--ca);border-radius:14px;overflow:hidden;font-size:14.5px}
+.tab th,.tab td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--ll);vertical-align:top}
+.tab th{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);font-weight:600;background:var(--se)}
+.tab td.vecchio{color:var(--mu)}
+.tab td.vecchio span{display:inline-block;margin:0 6px 4px 0;padding:1px 8px;border-radius:6px;border:1px solid var(--li);background:var(--cp);font-size:13px;color:var(--t2)}
+.tab td.nuovo{font:600 17px var(--serif)}
+.tab td.nuovo.no{font:500 14px var(--sans);color:var(--r)}
+.tab-box{overflow-x:auto;border:1px solid var(--li);border-radius:14px}
+.regole{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.regola{background:var(--ca);border:1px solid var(--li);border-radius:14px;padding:14px 16px}
+.regola h3{margin:0 0 4px;font-size:15px}
+.regola p{margin:0;color:var(--t2);font-size:14px}
+.regola .es{margin-top:8px;font:600 16px var(--serif)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="pagina">
+  <header class="intro">
+    <div>
+      <h1>scia 0.2, mock</h1>
+      <p>Prototipo delle modifiche richieste il 27 nov 2026. Le storie di Esteri sono quelle vere della tua copia (24-27 nov 2026), riordinate come farebbe il raccoglitore 0.2; le altre categorie hanno dati di esempio. Si può cliccare, trascinare e ridimensionare.</p>
+    </div>
+    <nav class="schede" aria-label="Schermate del mock">
+      <a href="#computer" data-v="computer">Computer</a>
+      <a href="#telefono" data-v="telefono">Telefono</a>
+      <a href="#nomi" data-v="nomi">Nomi e gruppi</a>
+    </nav>
+  </header>
+
+  <section class="vista" id="v-computer" aria-label="Computer">
+    <div class="scorri">
+      <div class="app" id="app">
+        <header class="testata">
+          <span class="marca">scia <small>nome e marchio da scegliere</small></span>
+          <nav class="briciole" id="briciole" aria-label="Percorso"></nav>
+          <span class="spinta"></span>
+          <label class="cerca"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="cerca" placeholder="Cerca filoni, storie, luoghi" aria-label="Cerca filoni, storie, luoghi"></label>
+          <span class="mono mu">15:51</span>
+          <button class="btn-q" type="button" aria-label="Impostazioni"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button>
+        </header>
+        <div class="corpo" id="corpo">
+          <aside class="nav" id="nav" aria-label="Navigatore">
+            <div class="nav-su">
+              <a class="nv" href="#computer"><span data-i="oggi"></span>Oggi<span class="conta" id="conta-oggi"></span></a>
+              <a class="nv" href="#computer"><span data-i="stella"></span>Preferiti</a>
+              <a class="nv" href="#computer"><span data-i="bussola"></span>Esplora</a>
+            </div>
+            <div class="nav-seg">
+              <h2>Seguiti</h2><span class="spinta"></span>
+              <button class="btn-t" type="button" id="b-sel" aria-pressed="false">Seleziona</button>
+              <button class="btn-t" type="button" id="b-tutti" title="Segna tutto come letto"><span data-i="letti"></span>Tutto letto</button>
+            </div>
+            <div class="nav-albero" id="nav-albero" role="tree" aria-label="Categorie, filoni e sotto-filoni seguiti" aria-multiselectable="true"></div>
+            <div class="nav-barra" id="nav-barra" hidden></div>
+          </aside>
+          <div class="divisore" data-lato="nav" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Larghezza del navigatore" aria-valuemin="220" aria-valuemax="480" aria-valuenow="290"><span></span></div>
+          <main class="centro" id="centro">
+            <section class="albero" aria-label="Albero degli eventi">
+              <div class="al-carta">
+                <div class="al-testa" id="al-testa"></div>
+                <div class="al-corpo" id="al-corpo"><div class="al-et" id="al-et"></div><div class="al-tr" id="al-tr"></div></div>
+                <div class="al-asse"><span class="anno" id="al-anno">2026</span><div class="tk" id="al-tk"></div></div>
+              </div>
+            </section>
+            <article class="evento" id="evento"></article>
+          </main>
+          <div class="divisore" data-lato="det" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Larghezza del dettaglio" aria-valuemin="280" aria-valuemax="640" aria-valuenow="360"><span></span></div>
+          <aside class="det" id="det" aria-label="Storia scelta"></aside>
+        </div>
+        <div class="velo" id="velo" hidden></div>
+        <div class="avviso" id="avviso" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+    <ol class="note">
+      <li><b>Percorso una volta sola</b>: resta nella testata, cliccabile; sopra il titolo non si ripete (sul telefono, dove la testata ha solo Indietro, resta sopra il titolo).</li>
+      <li><b>Navigatore senza stati</b>: niente pallini In corso, Fermo, Concluso; a destra la data dell'ultima storia. In grassetto con "nuovo" ciò che non hai ancora aperto.</li>
+      <li><b>Selezione multipla</b>: Seleziona, oppure Ctrl o Cmd e clic, Maiuscole e clic per un intervallo. La barra scura offre Segna come letti, Sposta in, Unisci.</li>
+      <li><b>Trascinamento</b>: un sotto-filone si trascina su un filone (o dentro un altro sotto-filone), un filone su una categoria. Il bordo tratteggiato mostra dove si può lasciare; Annulla nell'avviso.</li>
+      <li><b>Segna come letto</b>: aprire un sotto-filone lo segna letto; "Tutto letto" in alto, o l'azione sulla riga della categoria, toglie tutti i "nuovo".</li>
+      <li><b>Pannelli ridimensionabili</b>: trascina le due linee verticali, oppure usa le frecce da tastiera quando sono a fuoco; doppio clic torna alla larghezza iniziale. La larghezza resta salvata.</li>
+      <li><b>Albero degli eventi</b>: fisso in cima al centro, uno per categoria. Il tronco è la categoria, ogni corsia un filone, ogni ramo un sotto-filone che nasce dal filone alla sua prima storia. Trascina per spostarti nel tempo, scegli la scala, Adatta riporta tutto in vista.</li>
+      <li><b>Sotto-filone unito</b>: "Attacco in Kuwait" raccoglie i due sotto-filoni della 0.1 e la storia finita in Cronaca. La riga grigia lo dice e permette di separare.</li>
+      <li><b>Niente stato, niente frase "In corso da"</b>: sotto il nome solo i numeri veri (storie, fonti, prima e ultima data).</li>
+      <li><b>Parole del filone</b>: nuova finestra con le parole come etichette, Aggiungi, suggerimenti e pulsanti ben distanziati.</li>
+      <li><b>Francese tradotto</b>: le notizie FR e DE mostrano il titolo in italiano con l'etichetta "FR tradotto"; IT, EN ed ES restano in originale.</li>
+    </ol>
+  </section>
+
+  <section class="vista" id="v-telefono" aria-label="Telefono" hidden>
+    <div class="telefoni" id="telefoni"></div>
+  </section>
+
+  <section class="vista" id="v-nomi" aria-label="Nomi e gruppi" hidden>
+    <div class="regole">
+      <div class="regola"><h3>1. Tema e luogo</h3><p>Se un tema dell'elenco (elezioni, attacco, naufragio, bilancio...) e un luogo compaiono in almeno metà delle storie.</p><p class="es">Elezioni in Spagna</p></div>
+      <div class="regola"><h3>2. Tema e sigla o persona</h3><p>Se manca il luogo ma c'è un'istituzione o una persona ricorrente.</p><p class="es">Bilancio Ue</p></div>
+      <div class="regola"><h3>3. Nome proprio ricorrente</h3><p>Se manca il tema: il nome proprio presente in almeno metà delle storie, anche due.</p><p class="es">Emanuela Orlandi</p></div>
+      <div class="regola"><h3>4. Testa del titolo</h3><p>Ultima risorsa: l'inizio del titolo più centrale, fino alla prima virgola o ai due punti, da 2 a 7 parole.</p><p class="es">Studente morto alla Sapienza</p></div>
+    </div>
+    <div class="tab-box">
+      <table class="tab">
+        <thead><tr><th>Nella 0.1 (dalla tua copia)</th><th>Nella 0.2</th><th>Storie</th><th>Perché</th></tr></thead>
+        <tbody>
+          <tr><td class="vecchio"><span>Kuwait, attacco</span><span>Tajani dell'iran</span><span>1 storia in Cronaca › Criminalità organizzata</span></td><td class="nuovo">Attacco in Kuwait</td><td class="mono">5</td><td>Stesso fatto: "Kuwait" in 4 storie su 5; si uniscono anche fra categorie diverse. Regola 1.</td></tr>
+          <tr><td class="vecchio"><span>Vertice dell'UE, aggrappano</span><span>Ue, alto</span><span>Coesione C…</span><span>altri 2 gruppi sul bilancio</span></td><td class="nuovo">Bilancio Ue</td><td class="mono">11</td><td>Cinque coppie nate nello stesso giro; "aggrappano" era un verbo preso dal titolo. Regola 2.</td></tr>
+          <tr><td class="vecchio"><span>Voto l'ultimo</span><span>Sanchez, av…</span><span>Critiche FACTBOX</span><span>altri 5 gruppi</span></td><td class="nuovo">Elezioni in Spagna</td><td class="mono">13</td><td>Otto coppie sulle stesse elezioni; erano finite anche in Politica › Italia. Regola 1.</td></tr>
+          <tr><td class="vecchio"><span>Partito cent…</span><span>2 storie sciolte</span></td><td class="nuovo">Elezioni in Nuova Zelanda</td><td class="mono">4</td><td>Prima in Politica › Referendum ed elezioni: era voto estero. Regola 1.</td></tr>
+          <tr><td class="vecchio"><span>Amnesty dis…</span></td><td class="nuovo">Gaza</td><td class="mono">3</td><td>"dis…" veniva da "disarma". Regola 3.</td></tr>
+          <tr><td class="vecchio"><span>Cassazione Colombia</span></td><td class="nuovo no">nessun sotto-filone</td><td class="mono">2</td><td>San Siro e un rapimento in Colombia non hanno nomi propri in comune: tornano storie sciolte nei rispettivi filoni.</td></tr>
+          <tr><td class="vecchio"><span>Decreto ap…</span><span>Ascani Assa…</span><span>Baltico innal…</span></td><td class="nuovo no">nessun sotto-filone</td><td class="mono">6</td><td>Coppie di storie diverse con somiglianza poco sopra 0,62 e nessun nome in comune.</td></tr>
+          <tr><td class="vecchio"><span>Estremadur…</span><span>MESI notizia…</span><span>Aperto corpo</span><span>Conto infor…</span></td><td class="nuovo no">scartati</td><td class="mono">8</td><td>Programmi radio e tv di RTVE e RSI ("Cuerpo abierto", "Fin de mes", "L'informatiu"), arrivati da Google News senza percorso.</td></tr>
+          <tr><td class="vecchio"><span>Basket Fem…</span><span>Pallamano b…</span><span>Partita all'in…</span></td><td class="nuovo no">scartati</td><td class="mono">6</td><td>Sport: dirette RTVE e partite. Filtro per parole del titolo, perché il link di Google News nasconde "/deportes/".</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="dati">[{"ev":"spagna","d":"2026-11-25T01:58","t":"Visioni politiche critiche riflettono una Spagna divisa prima delle elezioni","n":[{"f":"BBC News","l":"en","o":"Clashing political visions reflect a divided Spain ahead of election","i":"Visioni politiche critiche riflettono una Spagna divisa prima delle elezioni","e":"Domenica le elezioni dei CdR potrebbero vedere un partito di estrema destra entrare nel governo spagnolo per la prima volta.","h":"01:58"}]},{"ev":"nigeria","d":"2026-11-25T11:34","t":"Con asce e machete: la violenza sulla scena elettorale della Nigeria","n":[{"f":"Deutsche Welle","l":"de","o":"Mit Äxten und Macheten: Gewalt auf Nigerias Wahlkampfbühnen","i":"Con asce e machete: la violenza sulla scena elettorale della Nigeria","e":"Mentre la Nigeria si avvicina alle elezioni del gennaio 2027, aumenta la preoccupazione per la sicurezza degli elettori, mentre le campagne elettorali sono sempre più violente e intimidatorie.","h":"11:34"}]},{"ev":"gaza","d":"2026-11-25T12:38","t":"Amnesty: “Israele ostacola le nascite a Gaza”","n":[{"f":"RSI","l":"it","o":"","i":"Amnesty: “Israele ostacola le nascite a Gaza”","e":"","h":"12:38"}]},{"ev":"hierro","d":"2026-11-25T13:08","t":"Récord storico con l'arrivo di 1.971 migranti sull'isola spagnola di El Hierro in un giorno","n":[{"f":"EFE","l":"es","o":"Récord histórico con la llegada de 1.971 migrantes a la isla española de El Hierro en un día","i":"Récord storico con l'arrivo di 1.971 migranti sull'isola spagnola di El Hierro in un giorno","e":"Récord storico con l'arrivo di 1.971 migranti sull'isola spagnola di El Hierro in un giorno EFE - Agenzia di notizie","h":"13:08"}]},{"ev":"spagna","d":"2026-11-25T15:09","t":"Colau aprirà il dibattito tra i quattro principali candidati al 29N, che chiuderà Feijóo","n":[{"f":"EFE","l":"es","o":"Colau arrancará el debate entre los cuatro principales candidatos al 29N, que cerrará Feijóo","i":"Colau aprirà il dibattito tra i quattro principali candidati al 29N, che chiuderà Feijóo","e":"Colau aprirà il dibattito tra i quattro principali candidati al 29N, che chiuderà Feijóo EFE - Agenzia di stampa","h":"15:09"}]},{"ev":"hierro","d":"2026-11-25T15:57","t":"Il record di El Hierro in cifre","n":[{"f":"EFE","l":"es","o":"El récord de El Hierro en cifras","i":"Il record di El Hierro in cifre","e":"Il record di El Hierro in cifre EFE - Agenzia di notizie","h":"15:57"}]},{"ev":"venezuela","d":"2026-11-25T17:57","t":"L'ex candidato alla presidenza dell'opposizione annuncia il ritorno in Venezuela","n":[{"f":"EFE","l":"es","o":"María Corina Machado promete que Edmundo González estará \"pronto\" de regreso en Venezuela","i":"María Corina Machado promette che Edmundo González sarà presto \"di ritorno\" in Venezuela","e":"María Corina Machado promette che Edmundo González sarà presto \"di ritorno\" in Venezuela EFE - Agenzia di notizie","h":"17:57"},{"f":"ANSA","l":"it","o":"","i":"L'ex candidato alla presidenza dell'opposizione annuncia il ritorno in Venezuela","e":"Edmundo Gonzalez si ritroverà con Machado per le celebrazioni della Vergine di Coromoto","h":"18:42"}]},{"ev":"venezuela","d":"2026-11-25T18:02","t":"Dinorah Figuera: C'è una reale possibilità che nel 2027 ci siano elezioni in Venezuela","n":[{"f":"EFE","l":"es","o":"Dinorah Figuera: «Hay una posibilidad real de que en 2027 haya elecciones en Venezuela»","i":"Dinorah Figuera: C'è una reale possibilità che nel 2027 ci siano elezioni in Venezuela","e":"Dinorah Figuera: C'è una reale possibilità che nel 2027 ci siano elezioni in Venezuela  -  EFE - Agenzia di notizie","h":"18:02"}]},{"ev":"milei","d":"2026-11-25T20:32","t":"Il Brasile intende invitare un'autorità dell'Argentina diversa da Milei all'investitura di Lula","n":[{"f":"EFE","l":"es","o":"Brasil piensa invitar a una autoridad de Argentina distinta a Milei a la investidura de Lula","i":"Il Brasile intende invitare un'autorità dell'Argentina diversa da Milei all'investitura di Lula","e":"Il Brasile intende invitare un'autorità dell'Argentina diversa da Milei all'investitura di Lula EFE - Agenzia di notizie","h":"20:32"}]},{"ev":"spagna","d":"2026-11-25T22:00","t":"Feijóo dice che questa volta sarà presidente perché Sanchez non \"potrà sommare con nessuno\"","n":[{"f":"EFE","l":"es","o":"Feijóo dice que esta vez sí será presidente porque Sánchez no va a \"poder sumar con nadie\"","i":"Feijóo dice che questa volta sarà presidente perché Sanchez non \"potrà sommare con nessuno\"","e":"Feijóo dice che questa volta sarà presidente perché Sanchez non \"potrà aggiungere con nessuno\" EFE - Agenzia di stampa","h":"22:00"}]},{"ev":"hierro","d":"2026-11-25T22:15","t":"Clavijo chiede il sostegno dell'UME a El Hierro per garantire la sicurezza sanitaria nell'emergenza migratoria","n":[{"f":"EFE","l":"es","o":"Clavijo pide el apoyo de la UME en El Hierro para garantizar la seguridad sanitaria en la emergencia migratoria","i":"Clavijo chiede il sostegno dell'UME a El Hierro per garantire la sicurezza sanitaria nell'emergenza migratoria","e":"Clavijo chiede il sostegno dell'UME a El Hierro per garantire la sicurezza sanitaria nell'emergenza migratoria EFE - Agenzia di notizie","h":"22:15"}]},{"ev":"hierro","d":"2026-11-25T23:55","t":"Difesa si prepara a inviare sostegno a El Hierro di fronte all'intenso arrivo di cayuchos","n":[{"f":"EFE","l":"es","o":"Defensa se prepara para enviar apoyo a El Hierro ante la intensa llegada de cayucos","i":"Difesa si prepara a inviare sostegno a El Hierro di fronte all'intenso arrivo di cayuchos","e":"Difesa si prepara a inviare sostegno a El Hierro di fronte all'intenso arrivo di Cayuchos EFE - Agenzia di notizie","h":"23:55"}]},{"ev":"venezuela","d":"2026-11-26T01:03","t":"Venezuela e Siemens ufficializzano l'avvio di un'alleanza per recuperare il sistema elettrico del paese","n":[{"f":"EFE","l":"es","o":"Venezuela y Siemens oficializan el inicio de una alianza para recuperar el sistema eléctrico del país","i":"Venezuela e Siemens ufficializzano l'avvio di un'alleanza per recuperare il sistema elettrico del paese","e":"Venezuela e Siemens ufficializzano l'avvio di un'alleanza per recuperare il sistema elettrico del paese EFE - Agenzia di notizie","h":"01:03"}]},{"ev":"francia","d":"2026-11-26T01:23","t":"La Francia, mainstream politico rischia di debacle voto presidenziale senza un candidato chiaro","n":[{"f":"BBC News","l":"en","o":"France's political mainstream risks presidential vote debacle with no clear candidate","i":"La Francia, mainstream politico rischia di debacle voto presidenziale senza un candidato chiaro","e":"I candidati a destra e a sinistra dominano i sondaggi prima delle elezioni presidenziali del prossimo anno.","h":"01:23"}]},{"ev":"tempesta","d":"2026-11-26T04:16","t":"Stati Uniti allarme di una forte tempesta costiera di Natale con inondazioni","n":[{"f":"EFE","l":"es","o":"EE.UU. alerta de una «fuerte tormenta costera» en Acción de Gracias con inundaciones","i":"Stati Uniti allarme di una forte tempesta costiera di Natale con inondazioni","e":"Stati Uniti allarme di una forte tempesta costiera di Ringraziamento con inondazioni EFE - Agenzia di notizie","h":"04:16"}]},{"ev":"africa","d":"2026-11-26T07:01","t":"\"Rivoluzione di Flamingo\": perché 600.000 albanesi emigrano - e perché oggi i giovani albanesi protestano contro il Premier Edi Rama invece di emigrare","n":[{"f":"Deutsche Welle","l":"de","o":"\"Flamingo-Revolution\": Warum 600.000 Albaner auswanderten - und warum Albaniens Jugend heute gegen Premier Edi Rama protestiert, anstatt zu emigrieren","i":"\"Rivoluzione di Flamingo\": perché 600.000 albanesi emigrano - e perché oggi i giovani albanesi protestano contro il Premier Edi Rama invece di emigrare","e":"Le proteste dei giovani contro un sistema politico e la corruzione solidificato stanno scuotendo il governo del Premier Edi Rama, e dimostrano anche che sempre meno giovani sono disposti a emigrare per un futuro migliore","h":"07:01"}]},{"ev":"spagna","d":"2026-11-26T09:59","t":"Spagna, Sanchez e Colau in tandem credono nella rimonta sul consorzio Feijoo e Abascal","n":[{"f":"RTVE","l":"es","o":"Hora y dónde ver en TV hoy el debate a cuatro entre Sánchez, Feijóo, Abascal y Colau","i":"Ora e dove guardare in TV oggi il dibattito a quattro tra Sanchez, Feijóo, Abascal e Colau","e":"","h":"09:59"},{"f":"RTVE","l":"es","o":"Resumen del debate a cuatro entre Sánchez, Feijóo, Abascal y Colau, el último de la campaña del 29N","i":"Sintesi della discussione a quattro tra Sanchez, Feijóo, Abascal e Colau, l'ultimo della campagna del 29N","e":"","h":"02:01"},{"f":"ANSA","l":"it","o":"","i":"Spagna, Sanchez e Colau in tandem credono nella rimonta sul consorzio Feijoo e Abascal","e":"Nell'ultimo duello tv i 2 candidati progressisti hanno incalzato le destre, poco compatte","h":"03:20"},{"f":"ANSA","l":"it","o":"","i":"Spagna, Sanchez e Colau in tandem credono nella rimonta sul consorzio Feijoo e Abascal","e":"Nell'ultimo duello tv i 2 candidati progressisti hanno incalzato le destre, poco compatte","h":"03:29"}]},{"ev":"riservisti","d":"2026-11-26T12:04","t":"Gb chiede a 100 mila riservisti di tenersi pronti in caso di guerra","n":[{"f":"ANSA","l":"it","o":"","i":"Gb chiede a 100 mila riservisti di tenersi pronti in caso di guerra","e":"Il ministro della Difesa, 'precauzione necessaria'. Non accadeva dalla Guerra Fredda","h":"12:04"}]},{"ev":"hierro","d":"2026-11-26T12:29","t":"L'UME invia a El Hierro una squadra sanitaria di 120 persone per l'emergenza migratoria.","n":[{"f":"RTVE","l":"es","o":"La UME envía a El Hierro un equipo sanitario de 120 efectivos por la emergencia migratoria","i":"L'UME invia a El Hierro una squadra sanitaria di 120 persone per l'emergenza migratoria.","e":"","h":"12:29"},{"f":"EFE","l":"es","o":"La UME envía a El Hierro un equipo sanitario de 120 efectivos por la emergencia migratoria","i":"L'UME invia a El Hierro una squadra sanitaria di 120 persone per l'emergenza migratoria","e":"L'UME invia a El Hierro una squadra sanitaria di 120 persone per l'emergenza migratoria EFE - Agenzia di stampa","h":"19:40"}]},{"ev":"ibiza","d":"2026-11-26T13:10","t":"Affonda a largo Ibiza mercantile con 7mila tonnellate gasolio, un morto","n":[{"f":"RTVE","l":"es","o":"Qué se sabe del naufragio del Med Emre frente a Ibiza: un marinero muerto y riesgo de contaminación por gasóleo","i":"Cosa si sa del naufragio del Med Emre di fronte a Ibiza: un marinaio morto e rischio di contaminazione da gasolio","e":"","h":"13:10"},{"f":"ANSA","l":"it","o":"","i":"Affonda a largo Ibiza mercantile con 7mila tonnellate gasolio, un morto","e":"La nave Med Emre, con carico chimico, era diretta da Barcellona ad Algesiras","h":"15:36"}]},{"ev":"gaza","d":"2026-11-26T13:31","t":"Katz: \"Se Hamas non disarma interviene l'Idf, e un milione di residenti evacua a sud\"","n":[{"f":"ANSA","l":"it","o":"","i":"Katz: \"Se Hamas non disarma interviene l'Idf, e un milione di residenti evacua a sud\"","e":"Messaggio su X del ministro della Difesa israeliano","h":"13:31"}]},{"ev":"kuwait","d":"2026-11-26T14:38","t":"Attacco in Kuwait, anche due italiani tra i feriti","n":[{"f":"ANSA","l":"it","o":"","i":"Attacco in Kuwait, anche due italiani tra i feriti","e":"","h":"14:38"}]},{"ev":"ibiza","d":"2026-11-26T15:08","t":"La Monna Lisa di Prysmian in soccorso della Med Emre al largo di Ibiza","n":[{"f":"ANSA","l":"it","o":"","i":"La Monna Lisa di Prysmian in soccorso della Med Emre al largo di Ibiza","e":"(V.'Affonda al largo di Ibiza mercantile...' delle 9.36 circa)","h":"15:08"}]},{"ev":"kuwait","d":"2026-11-26T15:19","t":"Tajani, 'governo vicino a famiglie vittime italiane in Kuwait, seguiamo sviluppi'","n":[{"f":"ANSA","l":"it","o":"","i":"Tajani, 'governo vicino a famiglie vittime italiane in Kuwait, seguiamo sviluppi'","e":"'Parlato con l'ambasciatore Morini che sta seguendo gli sviluppi minuto per minuto'","h":"15:19"}]},{"ev":"ibiza","d":"2026-11-26T15:25","t":"Il cargo naufragato vicino a Ibiza rimane a galla completamente rovesciato","n":[{"f":"EFE","l":"es","o":"El carguero naufragado cerca de Ibiza permanece a flote completamente volcado","i":"Il cargo naufragato vicino a Ibiza rimane a galla completamente rovesciato","e":"Il cargo naufragato vicino a Ibiza rimane a galla completamente rovesciato EFE - Agenzia di notizie","h":"15:25"}]},{"ev":"spagna","d":"2026-11-26T17:00","t":"Elezioni generali in Spagna 2026: sondaggi, Sanchez vs Feijoo e cosa succede dopo","n":[{"f":"Reuters","l":"en","o":"Spain general election 2026: polls, Sanchez vs Feijoo and what happens next","i":"Elezioni generali in Spagna 2026: sondaggi, Sanchez vs Feijoo e cosa succede dopo","e":"","h":"17:00"}]},{"ev":"milei","d":"2026-11-26T17:14","t":"Milei porta il suo sostegno al Paraguay dopo la crisi del Ueno Bank","n":[{"f":"ANSA","l":"it","o":"","i":"Milei porta il suo sostegno al Paraguay dopo la crisi del Ueno Bank","e":"Ribadita l'agenda bilaterale e regionale su infrastrutture, energia e sicurezza","h":"17:14"}]},{"ev":"kuwait","d":"2026-11-26T17:52","t":"Iran nega attacchi al Kuwait, 'accuse per esacerbare instabilità'","n":[{"f":"ANSA","l":"it","o":"","i":"Iran nega attacchi al Kuwait, 'accuse per esacerbare instabilità'","e":"Portavoce esercito evoca 'uso di tattiche false flag da parte di Usa e Israele'","h":"17:52"},{"f":"Euronews","l":"en","o":"Iran denies responsibility for Kuwait drone strike that killed two Italians","i":"L'Iran nega la responsabilità dello sciopero dei droni del Kuwait che ha ucciso due italiani","e":"Il ministro degli Esteri iraniano Abbas Araghchi ha definito le accuse infondate e l'incidente \"sospetto\" e si è offerto di collaborare a un'indagine congiunta. Kuwait ha definito \"un'aggressione iraniana esecrabile.\" Ar","h":"11:20"}]},{"ev":"kuwait","d":"2026-11-26T17:52","t":"Tajani, 'ci lamenteremo con l'ambasciata dell'Iran, invitiamo tutti alla prudenza'","n":[{"f":"ANSA","l":"it","o":"","i":"Tajani, 'ci lamenteremo con l'ambasciata dell'Iran, invitiamo tutti alla prudenza'","e":"'Paesi arabi che sono di fronte all'Iran non sono coinvolti nella guerra'","h":"17:52"},{"f":"ANSA","l":"it","o":"","i":"Tajani sente Araghchi, 'Iran nega, é pronto a commissione d'inchiesta congiunta","e":"'Ho insistito con tutti affinché si possa lavorare insieme a una de-escalation nell'area'","h":"19:42"},{"f":"ANSA","l":"it","o":"","i":"Araghchi a Tajani, 'cordoglio per vittime dell'attacco in Kuwait'","e":"Ministro Iran sente anche collega Paese Golfo, 'indaghiamo insieme sull'incidente'","h":"19:43"},{"f":"ANSA","l":"it","o":"","i":"Attacco con droni in Kuwait, morti due tecnici italiani","e":"\"E' stato l'Iran\". Ma Teheran sente Tajani e nega, 'pronti ad inchiesta congiunta'","h":"00:17"}]},{"ev":"milei","d":"2026-11-26T20:13","t":"Governo Milei ancora contro Lula, dura critica a suo incontro con Pezeshkian","n":[{"f":"ANSA","l":"it","o":"","i":"Governo Milei ancora contro Lula, dura critica a suo incontro con Pezeshkian","e":"'La stretta relazione del Brasile con l'Iran è un fattore di preoccupazione'","h":"20:13"}]},{"ev":"hierro","d":"2026-11-26T20:23","t":"Rego chiede alle Canarie \"gestione responsabile\" all'inizio dello spiegamento dell'UME a El Hierro","n":[{"f":"EFE","l":"es","o":"Rego pide a Canarias \"gestión responsable\" en el inicio del despliegue de la UME en El Hierro","i":"Rego chiede alle Canarie \"gestione responsabile\" all'inizio dello spiegamento dell'UME a El Hierro","e":"Rego chiede alle Canarie \"gestione responsabile\" all'inizio dello spiegamento dell'UME a El Hierro EFE - Agenzia di notizie","h":"20:23"}]},{"ev":"kuwait","d":"2026-11-26T20:24","t":"Saccoccio e Lo Russo, chi erano i due tecnici morti in Kuwait","n":[{"f":"ANSA","l":"it","o":"","i":"Saccoccio e Lo Russo, chi erano i due tecnici morti in Kuwait","e":"Il giovane e il veterano, entrambi originari del Lazio ed esperti del sistema Skyguard","h":"20:24"}]},{"ev":"tempesta","d":"2026-11-26T20:26","t":"Tetti strappati e strade sott'acqua come il tempo grave colpisce gli Stati Uniti","n":[{"f":"BBC News","l":"en","o":"Watch: Roofs torn off and streets under water as severe weather hits US","i":"Tetti strappati e strade sott'acqua come il tempo grave colpisce gli Stati Uniti","e":"Centinaia di migliaia di persone sono state colpite dalle tempeste nel paese con l'inizio del weekend festivo del Ringraziamento.","h":"20:26"}]},{"ev":"riservisti","d":"2026-11-26T20:58","t":"La minaccia russa fa paura, Londra allerta 100.000 riservisti","n":[{"f":"ANSA","l":"it","o":"","i":"La minaccia russa fa paura, Londra allerta 100.000 riservisti","e":"'Tenetevi pronti alla chiamata'. Non succedeva dai tempi della Guerra Fredda","h":"20:58"}]},{"ev":"gaza","d":"2026-11-26T21:56","t":"Hamas pesa la risposta dopo che Israele ha ucciso 10 persone a Gaza","n":[{"f":"Reuters","l":"en","o":"Hamas weighs response after Israel kills 10 people in Gaza","i":"Hamas pesa la risposta dopo che Israele ha ucciso 10 persone a Gaza","e":"","h":"21:56"}]},{"ev":"venezuela","d":"2026-11-26T22:59","t":"Venezuela abrogherà la legge che vieta agli oppositori di ricoprire cariche pubbliche","n":[{"f":"ANSA","l":"it","o":"","i":"Venezuela abrogherà la legge che vieta agli oppositori di ricoprire cariche pubbliche","e":"L'annuncio del presidente del Parlamento: 'L'iter partirà il 1 dicembre'","h":"22:59"}]},{"ev":"spagna","d":"2026-11-26T23:11","t":"Abascal qualifica Sánchez come il grande avvoltoio della Spagna e Colau difende il presidente","n":[{"f":"EFE","l":"es","o":"Abascal califica a Sánchez como el «gran buitre de España» y Colau defiende al presidente","i":"Abascal qualifica Sánchez come il grande avvoltoio della Spagna e Colau difende il presidente","e":"Abascal qualifica Sánchez come il grande avvoltoio della Spagna e Colau difende il presidente EFE - Agenzia notizie","h":"23:11"}]},{"ev":"nz","d":"2026-11-26T23:34","t":"Conteggio finale delle elezioni neozelandesi per confermare la composizione del parlamento","n":[{"f":"Reuters","l":"en","o":"Final New Zealand election vote count to confirm parliament make up","i":"Conteggio finale delle elezioni neozelandesi per confermare la composizione del parlamento","e":"","h":"23:34"}]},{"ev":"tempesta","d":"2026-11-26T23:56","t":"Tempeste, inondazioni e neve colpiscono gli Stati Uniti questo giorno del Ringraziamento","n":[{"f":"EFE","l":"es","o":"Tormentas, inundaciones y nieve azotan a EE.UU. este Día de Acción de Gracias","i":"Tempeste, inondazioni e neve colpiscono gli Stati Uniti questo giorno del Ringraziamento","e":"Tempeste, inondazioni e neve colpiscono gli Stati Uniti questo giorno del Ringraziamento EFE - Agenzia di notizie","h":"23:56"}]},{"ev":"spagna","d":"2026-11-27T00:26","t":"La Spagna al voto, Sanchez attacca Pp e Vox","n":[{"f":"ANSA","l":"it","o":"","i":"La Spagna al voto, Sanchez attacca Pp e Vox","e":"Abascal: 'Ceuta è sfera di cristallo del futuro del Paese se continuate a governare'","h":"00:26"}]},{"ev":"venezuela","d":"2026-11-27T01:08","t":"Venezuela, Onu chiede indipendenza e criteri di merito per nuovi giudici Corte suprema","n":[{"f":"ANSA","l":"it","o":"","i":"Venezuela, Onu chiede indipendenza e criteri di merito per nuovi giudici Corte suprema","e":"La relatrice Satterthwaite denuncia selezione che favorisce le carriere legate al potere","h":"01:08"}]},{"ev":"spagna","d":"2026-11-27T01:57","t":"Le frasi salienti del dibattito: dal \"silenzioso\" di Feijóo a Colau al \"dei tre, l'unico che ha fatto la mili sono stato io\" di Sanchez","n":[{"f":"RTVE","l":"es","o":"Las frases destacadas del debate: del \"calladita\" de Feijóo a Colau al \"de los tres, el único que ha hecho la mili he sido yo\" de Sánchez","i":"Le frasi salienti del dibattito: dal \"silenzioso\" di Feijóo a Colau al \"dei tre, l'unico che ha fatto la mili sono stato io\" di Sanchez","e":"","h":"01:57"}]},{"ev":"ibiza","d":"2026-11-27T02:21","t":"Le autorità assicurano che non vi sia contaminazione nella zona dove è naufragato un cargo a Ibiza","n":[{"f":"EFE","l":"es","o":"Las autoridades aseguran que no hay contaminación en la zona donde ha naufragado un carguero en Ibiza","i":"Le autorità assicurano che non vi sia contaminazione nella zona dove è naufragato un cargo a Ibiza","e":"Le autorità assicurano che non vi sia inquinamento nella zona dove ha naufragato un cargo a Ibiza EFE - Agenzia di stampa","h":"02:21"}]},{"ev":"nz","d":"2026-11-27T02:59","t":"La coalizione di governo dei newzelandesi è appena a corto di maggioranza, ha bisogno del sostegno del partito centrista per governare","n":[{"f":"Reuters","l":"en","o":"New Zealand’s ruling coalition falls just short of majority, needs centrist party's support to govern","i":"La coalizione di governo dei newzelandesi è appena a corto di maggioranza, ha bisogno del sostegno del partito centrista per governare","e":"","h":"02:59"}]},{"ev":"taiwan","d":"2026-11-27T05:36","t":"L'esercito cinese testa nuove tattiche di atterraggio di Taiwan nelle esercitazioni costiere","n":[{"f":"Reuters","l":"en","o":"Chinese military tests new Taiwan landing tactics in coastal drills","i":"L'esercito cinese testa nuove tattiche di atterraggio di Taiwan nelle esercitazioni costiere","e":"","h":"05:36"}]},{"ev":"nz","d":"2026-11-27T06:47","t":"Elezioni in Nuova Zelanda: il nuovo partito centrista decide come Luxon scrambles per la maggioranza","n":[{"f":"Euronews","l":"en","o":"New Zealand election: newcomer centrist party to decide as Luxon scrambles for a majority","i":"Elezioni in Nuova Zelanda: il nuovo partito centrista decide come Luxon scrambles per la maggioranza","e":"Il conteggio finale ha mostrato più sostegno ai partiti minori sui fianchi ideologici rispetto a prima. Un totale di 2,8 milioni di voti sono stati espressi.","h":"06:47"}]},{"ev":"spagna","d":"2026-11-27T07:03","t":"I leader si scontrano nel dibattito finale sulle elezioni in Spagna, mentre l'edilizia popolare domina il run-in","n":[{"f":"BBC News","l":"en","o":"Leaders clash in final Spain election debate as housing dominates run-in","i":"I leader si scontrano nel dibattito finale sulle elezioni in Spagna, mentre l'edilizia popolare domina il run-in","e":"La lotta molti volto a comprare una casa è stato il più grande problema di una campagna amara.","h":"07:03"}]},{"ev":"taiwan","d":"2026-11-27T07:07","t":"Le campagne elettorali locali di Taiwan entrano nell'ultimo giorno; la Cina invia aerei da guerra","n":[{"f":"Reuters","l":"en","o":"Taiwan local election campaigns enter final day; China sends warplanes","i":"Le campagne elettorali locali di Taiwan entrano nell'ultimo giorno; la Cina invia aerei da guerra","e":"","h":"07:07"}]},{"ev":"spagna","d":"2026-11-27T07:09","t":"\"E' impossibile\": i giovani spagnoli che alloggiano prima delle elezioni di domenica","n":[{"f":"BBC News","l":"en","o":"'It's impossible': Spain's young people on housing ahead of Sunday's election","i":"\"E' impossibile\": i giovani spagnoli che alloggiano prima delle elezioni di domenica","e":"Il corrispondente europeo Nick Beake parla con una coppia tenuta separata da affitti elevati a Valencia.","h":"07:09"}]},{"ev":"spagna","d":"2026-11-27T07:58","t":"Spagna, l’ultimo dibattito prima del voto","n":[{"f":"RSI","l":"it","o":"","i":"Spagna, l’ultimo dibattito prima del voto","e":"","h":"07:58"},{"f":"France 24","l":"fr","o":"Législatives en Espagne : dernier jour de campagne","i":"Legislative in Spagna: ultimo giorno di campagna","e":"Gli elettori spagnoli si riuniscono alle urne domenica per rinnovare quasi tutti i membri delle Cortes Generali, il Parlamento del paese, dopo la decisione presa all'inizio di ottobre dal presidente del governo Pedro San","h":"10:07"}]},{"ev":"nz","d":"2026-11-27T09:01","t":"News compatto: Nuova Zelanda di fronte alla difficile formazione del governo","n":[{"f":"Deutsche Welle","l":"de","o":"News kompakt: Neuseeland vor schwieriger Regierungsbildung","i":"News compatto: Nuova Zelanda di fronte alla difficile formazione del governo","e":"Dopo le elezioni del parlamento neozelandese, un nuovo partito centrale potrebbe decidere sul governo; il Vertice speciale dell'UE sul bilancio a lungo termine si è concluso prematuramente a causa delle differenze.","h":"09:01"}]},{"ev":"nigeria","d":"2026-11-27T09:42","t":"La disinformazione IA copre l'elezione della Nigeria 2027","n":[{"f":"Deutsche Welle","l":"de","o":"KI-Desinformation überschattet Nigerias Wahl 2027","i":"La disinformazione IA copre l'elezione della Nigeria 2027","e":"Pochi mesi prima delle elezioni del 2027, la Nigeria è sempre più preoccupata per l'uso dell'IA nella campagna elettorale. I dubbi circa l'integrità delle elezioni e delle istituzioni competenti si fanno sentire.","h":"09:42"}]},{"ev":"africa","d":"2026-11-27T09:58","t":"I leader militari della Guinea-Bissau ritardano il ritorno al dominio civile fino al 2028","n":[{"f":"BBC News","l":"en","o":"Guinea-Bissau's military leaders delay return to civilian rule until 2028","i":"I leader militari della Guinea-Bissau ritardano il ritorno al dominio civile fino al 2028","e":"L'annuncio arriva un anno dopo un colpo di stato militare con i suoi leader promettendo un ritorno al governo civile entro 12 mesi.","h":"09:58"}]},{"ev":"africa","d":"2026-11-27T11:16","t":"Sudafrica: fine dell'Eldorado per gli stranieri","n":[{"f":"France 24","l":"fr","o":"Afrique du Sud : la fin de l'Eldorado pour les étrangers","i":"Sudafrica: fine dell'Eldorado per gli stranieri","e":"Per lungo tempo terra di accoglienza per coloro che fuggivano da conflitti e persecuzioni, il Sudafrica è diventato un paese sempre più ostile agli stranieri. Sullo sfondo della disoccupazione e della precarietà, i movim","h":"11:16"}]},{"ev":"spagna","d":"2026-11-27T11:28","t":"E lei taceva? Stava facendo tacere Feijóo a Colau?","n":[{"f":"EFE","l":"es","o":"“…Y usted calladita” ¿Estaba mandando callar Feijóo a Colau?","i":"E lei taceva? Stava facendo tacere Feijóo a Colau?","e":"","h":"11:28"}]},{"ev":"africa","d":"2026-11-27T11:39","t":"L'Uganda ritira truppe dalla città del Congo in mezzo alla fila diplomatica","n":[{"f":"BBC News","l":"en","o":"Uganda to withdraw troops from DR Congo town amid diplomatic row","i":"L'Uganda ritira truppe dalla città del Congo in mezzo alla fila diplomatica","e":"L'esercito ugandese sta aiutando i militari congolesi a combattere un gruppo militante islamista nell'est del paese.","h":"11:39"}]},{"ev":"spagna","d":"2026-11-27T11:59","t":"Spagna: quello che i principali partiti propongono","n":[{"f":"Reuters","l":"en","o":"FACTBOX Spain election: what the main parties are proposing","i":"Spagna: quello che i principali partiti propongono","e":"","h":"11:59"}]},{"ev":"spagna","d":"2026-11-27T12:00","t":"La Spagna ritiene che i partiti conservatori e di estrema destra possano garantire la maggioranza dei membri delle elezioni domenicali, afferma l'esperto.","n":[{"f":"Euronews","l":"en","o":"Spain’s conservative and far-right parties likely to ‘secure a majority’ in Sunday’s election, expert says","i":"La Spagna ritiene che i partiti conservatori e di estrema destra possano garantire la maggioranza dei membri delle elezioni domenicali, afferma l'esperto.","e":"Javier Martínez-Cantó, scienziato politico dell'Istituto dei beni pubblici e delle politiche (IPP/CSIC), ritiene che gli scandali di corruzione \"abbiano ostacolato la popolarità\" del primo ministro Pedro Sánchez mentre c","h":"12:00"}]},{"ev":"tempesta","d":"2026-11-27T12:11","t":"La tempesta del Ringraziamento negli Stati Uniti: centinaia di migliaia di persone senza elettricità","n":[{"f":"Deutsche Welle","l":"de","o":"Thanksgiving-Sturm in den USA: Hunderttausende ohne Strom","i":"La tempesta del Ringraziamento negli Stati Uniti: centinaia di migliaia di persone senza elettricità","e":"Proprio la 100a edizione della parata del Ringraziamento di New York ha dovuto essere spostata a causa di forti venti, centinaia di voli sono scesi, ci sono state inondazioni lungo la costa orientale.","h":"12:11"}]},{"ev":"africa","d":"2026-11-27T12:22","t":"Ex governatore del Kenyan incarcerato per 25 anni per l'omicidio della ragazza incinta","n":[{"f":"BBC News","l":"en","o":"Ex-Kenyan governor jailed for 25 years over pregnant girlfriend's murder","i":"Ex governatore del Kenyan incarcerato per 25 anni per l'omicidio della ragazza incinta","e":"La studentessa incinta è stata uccisa dopo aver lasciato un hotel con una giornalista che aveva contattato per discutere della sua relazione con il governatore.","h":"12:22"}]},{"ev":"milei","d":"2026-11-27T13:06","t":"Le ambizioni di Milei nell'Atlantico meridionale testano i limiti militari dell'Argentina","n":[{"f":"Reuters","l":"en","o":"Milei's South Atlantic ambitions test Argentina's military limits","i":"Le ambizioni di Milei nell'Atlantico meridionale testano i limiti militari dell'Argentina","e":"","h":"13:06"}]},{"ev":"spagna","d":"2026-11-27T13:48","t":"Chi guardare nella corsa elettorale della Spagna","n":[{"f":"BBC News","l":"en","o":"Who to watch in Spain's election race","i":"Chi guardare nella corsa elettorale della Spagna","e":"Mentre domenica gli spagnoli vanno alle urne, queste sono le figure politiche chiave che mirano a prendere il potere nel prossimo governo spagnolo.","h":"13:48"}]},{"ev":"francia","d":"2026-11-27T13:51","t":"Il governo francese deve far fronte ad una crescente pressione da entrambe le parti delle barricate","n":[{"f":"Euronews","l":"en","o":"France's government faces mounting pressure from both sides of the barricades","i":"Il governo francese deve far fronte ad una crescente pressione da entrambe le parti delle barricate","e":"Esaurito da settimane di proteste di strada, i poliziotti francesi chiedono una migliore retribuzione, più risorse e una maggiore protezione. Nel frattempo, studenti e sindacati sono determinati a mantenere la loro mobil","h":"13:51"}]}]</script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const ADESSO = new Date('2026-11-27T15:51');
+const H = 36e5, G = 24 * H;
+const breve = d => `${d.getDate()} ${MESI[d.getMonth()]}`;
+const lunga = d => `${breve(d)} ${d.getFullYear()}`;
+const ora = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+const stessoGiorno = (a, b) => a.toDateString() === b.toDateString();
+const quando = d => stessoGiorno(d, ADESSO) ? 'oggi' : stessoGiorno(d, new Date(ADESSO - G)) ? 'ieri' : breve(d);
+const plur = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+const ORIGINALI = ['it', 'en', 'es'];
+
+const IC = {
+  oggi: '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>', stella: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', ramo: '<path d="M6 4v16M6 8h8M6 16h8"/><circle cx="17" cy="8" r="2"/><circle cx="17" cy="16" r="2"/>',
+  giu: '<path d="M6 9l6 6 6-6"/>', avanti: '<path d="M9 6l6 6-6 6"/>', indietro: '<path d="M15 6l-6 6 6 6"/>', spunta: '<path d="M5 12l4 4 10-10"/>',
+  letti: '<path d="M2 12l4 4 9-9"/><path d="M10 15l1 1 9-9"/>', storia: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  notizia: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>', calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  orologio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', matita: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', sposta: '<path d="M14 5l5 5-5 5"/><path d="M19 10H9a5 5 0 0 0-5 5v4"/>',
+  cancelletto: '<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>', esterno: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+  chiudi: '<path d="M6 6l12 12M18 6L6 18"/>', piu: '<path d="M12 5v14M5 12h14"/>', meno: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', altro: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  unisci: '<path d="M6 4v5a6 6 0 0 0 6 6h6M18 15l-3-3M18 15l-3 3M6 20v-4"/>', separa: '<path d="M4 7h6l4 10h6M4 17h6M17 14l3 3-3 3M17 4l3 3-3 3"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/>',
+  colonnato: '<path d="M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>', globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/>',
+  grafico: '<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>', bilancia: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6c0 1.7 1.3 3 3 3s3-1.3 3-3zM19 7l-3 6c0 1.7 1.3 3 3 3s3-1.3 3-3z"/>',
+  segnaposto: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'
+};
+const ico = (n, px = 16) => `<svg class="ico" width="${px}" height="${px}" viewBox="0 0 24 24" fill="${n === 'altro' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
+const CAT = { politica: [1, 'colonnato'], esteri: [2, 'globo'], economia: [3, 'grafico'], giustizia: [4, 'bilancia'], cronaca: [5, 'segnaposto'] };
+const quad = (c, px = 24) => `<span class="quad k${CAT[c][0]}" style="width:${px}px;height:${px}px" aria-hidden="true">${ico(CAT[c][1], Math.round(px * .58))}</span>`;
+$$('[data-i]').forEach(e => { e.outerHTML = ico(e.dataset.i, e.dataset.i === 'letti' ? 15 : 18); });
+
+// ---------- dati ----------
+const STORIE = JSON.parse($('#dati').textContent).map((s, i) => ({ ...s, id: 's' + i, d: new Date(s.d), nf: new Set(s.n.map(x => x.f)).size }));
+const NODI = {};
+const nodo = (id, tipo, nome, gen, extra = {}) => (NODI[id] = { id, tipo, nome, gen, nuovo: false, ...extra });
+[['politica', 'Politica'], ['esteri', 'Esteri'], ['economia', 'Economia'], ['giustizia', 'Giustizia'], ['cronaca', 'Cronaca']].forEach(([id, n]) => nodo(id, 'categoria', n, null));
+[['p-italia', 'Italia', 'politica'], ['p-ue', 'Unione europea', 'politica'], ['europa', 'Europa', 'esteri'], ['americhe', 'Americhe', 'esteri'], ['medio', 'Medio Oriente', 'esteri'], ['africa', 'Africa', 'esteri'], ['asia', 'Asia e Pacifico', 'esteri'],
+ ['c-banche', 'Banche e tassi', 'economia'], ['c-imprese', 'Imprese e fusioni', 'economia'], ['c-mercati', 'Mercati e borsa', 'economia'], ['g-inchieste', 'Inchieste', 'giustizia'], ['r-fatti', 'Fatti', 'cronaca'], ['r-mafie', 'Criminalità organizzata', 'cronaca']]
+  .forEach(([id, n, g]) => nodo(id, 'filone', n, g));
+const VERI = { spagna: ['Elezioni in Spagna', 'europa', true], hierro: ['Sbarchi a El Hierro', 'europa', true], ibiza: ['Naufragio a Ibiza', 'europa', false], tempesta: ['Tempesta negli Stati Uniti', 'americhe', true],
+  venezuela: ['Venezuela', 'americhe', false], kuwait: ['Attacco in Kuwait', 'medio', true], gaza: ['Gaza', 'medio', false], nigeria: ['Elezioni in Nigeria', 'africa', true], taiwan: ['Taiwan', 'asia', true], nz: ['Elezioni in Nuova Zelanda', 'asia', false] };
+Object.entries(VERI).forEach(([id, [n, g, nu]]) => nodo(id, 'evento', n, g, { nuovo: nu }));
+NODI.kuwait.unito = ["Kuwait, attacco", "Tajani dell'iran", "1 storia da Cronaca › Criminalità organizzata"];
+NODI.hierro.anche = 'Società e diritti › Migrazioni';
+const SCIOLTE = { francia: 'europa', riservisti: 'europa', milei: 'americhe', africa: 'africa' };
+STORIE.forEach(s => {
+  if (NODI[s.ev]) s.dove = s.ev;
+  else s.dove = /albanes/i.test(s.t) ? 'europa' : SCIOLTE[s.ev];
+});
+const FINTI = [['venezia', 'Ticket per Venezia', 'p-italia', 2, '2026-11-26T19:35', true], ['antimafia', 'Commissione Antimafia', 'p-italia', 3, '2026-11-26T19:45', false], ['bilancio', 'Bilancio Ue', 'p-ue', 11, '2026-11-27T07:11', true],
+  ['decos', 'Bce, de Cos', 'c-banche', 6, '2026-11-27T11:31', true], ['ilva', 'Ex Ilva', 'c-imprese', 3, '2026-11-26T19:27', false], ['borse', 'Borse europee', 'c-mercati', 3, '2026-11-26T11:58', false],
+  ['degennaro', 'De Gennaro', 'g-inchieste', 7, '2026-11-26T18:09', true], ['orlandi', 'Emanuela Orlandi', 'g-inchieste', 3, '2026-11-26T21:05', false], ['sapienza', 'Studente morto alla Sapienza', 'r-fatti', 2, '2026-11-24T16:23', false],
+  ['locride', "'Ndrangheta nella Locride", 'r-mafie', 2, '2026-11-25T14:31', false]];
+FINTI.forEach(([id, n, g, k, u, nu]) => {
+  nodo(id, 'evento', n, g, { nuovo: nu, finto: true });
+  const fine = new Date(u);
+  for (let i = 0; i < k; i++) STORIE.push({ id: id + i, ev: id, dove: id, d: new Date(fine - (k - 1 - i) * (k > 5 ? 3.2 : 9) * H), nf: 1 + (i % 3 === 0), t: '', n: [], finto: true });
+});
+const figli = id => Object.values(NODI).filter(n => n.gen === id && !n.unito_in);
+const storieDi = id => STORIE.filter(s => s.dove === id).sort((a, b) => b.d - a.d);
+const tutteDi = id => { const ids = new Set([id, ...discendenti(id)]); return STORIE.filter(s => ids.has(s.dove)); };
+const discendenti = id => figli(id).flatMap(f => [f.id, ...discendenti(f.id)]);
+const categoria = id => { let n = NODI[id]; while (n.gen) n = NODI[n.gen]; return n.id; };
+const percorso = id => { const out = []; let n = NODI[id]; while (n) { out.unshift(n); n = NODI[n.gen]; } return out; };
+const ultima = id => { const ss = tutteDi(id); return ss.length ? new Date(Math.max(...ss.map(s => +s.d))) : null; };
+const fonti = ss => new Set(ss.flatMap(s => s.n.map(x => x.f))).size || ss.reduce((k, s) => Math.max(k, s.nf), 0);
+
+// ---------- stato ----------
+const S = { ev: 'kuwait', storia: STORIE.find(s => /Iran nega/.test(s.t)).id, sel: new Set(), selModo: false, ultimoSel: null, aperte: new Set(['politica', 'esteri', 'economia', 'giustizia']),
+  filChiusi: new Set(), scala: 'adatta', da: null, a: null, trascino: [] };
+NODI.kuwait.nuovo = false;
+
+// ---------- navigatore ----------
+function rigaNav(n, liv) {
+  const sel = S.sel.has(n.id), u = ultima(n.id);
+  const cb = S.selModo && n.tipo !== 'categoria' ? `<input type="checkbox" tabindex="-1" ${sel ? 'checked' : ''} aria-label="Seleziona ${esc(n.nome)}">` : '';
+  if (n.tipo === 'categoria') {
+    const nuovi = discendenti(n.id).filter(x => NODI[x].nuovo).length, ap = S.aperte.has(n.id);
+    return `<div class="nr cat" role="treeitem" aria-expanded="${ap}" data-id="${n.id}" tabindex="0"><button class="chev" type="button" data-az="apri" aria-label="${ap ? 'Chiudi' : 'Apri'} ${esc(n.nome)}">${ico(ap ? 'giu' : 'avanti', 15)}</button>${quad(n.id, 24)}<span class="nome">${esc(n.nome)}</span>${nuovi ? `<span class="pill-n" style="margin-left:auto">${nuovi} ${nuovi === 1 ? 'nuovo' : 'nuovi'}</span>` : '<span class="spinta"></span>'}<button class="btn-t az-cat" type="button" data-az="letti-cat" aria-label="Segna come letti in ${esc(n.nome)}" title="Segna come letti">${ico('letti', 15)}</button></div>`;
+  }
+  if (n.tipo === 'filone') return `<div class="nr fil" role="treeitem" draggable="true" data-id="${n.id}" aria-selected="${sel}" tabindex="0">${cb}${ico('ramo', 14)}<span class="nome">${esc(n.nome)}</span></div>`;
+  return `<div class="nr ev ${n.nuovo ? 'non-letto' : 'letto'}${S.ev === n.id ? ' attivo' : ''}" role="treeitem" draggable="true" data-id="${n.id}" aria-selected="${sel}" ${S.ev === n.id ? 'aria-current="page"' : ''} tabindex="0" style="padding-left:${44 + liv * 16}px">${cb}<span class="nome">${esc(n.nome)}</span>${n.nuovo ? '<span class="pill-n" style="margin-left:auto">nuovo</span>' : `<span class="q mono">${u ? quando(u) : ''}</span>`}</div>`;
+}
+function disegnaNav() {
+  let h = '';
+  const evRic = (id, liv) => figli(id).filter(x => x.tipo === 'evento').sort((a, b) => (ultima(b.id) || 0) - (ultima(a.id) || 0)).map(e => rigaNav(e, liv) + evRic(e.id, liv + 1)).join('');
+  for (const c of figli(null)) {
+    h += rigaNav(c, 0);
+    if (!S.aperte.has(c.id)) continue;
+    for (const f of figli(c.id).filter(x => x.tipo === 'filone')) h += rigaNav(f, 0) + evRic(f.id, 0);
+  }
+  $('#nav-albero').innerHTML = h;
+  const nuovi = Object.values(NODI).filter(n => n.nuovo && !n.unito_in).length;
+  $('#conta-oggi').textContent = nuovi || '';
+  $('#conta-oggi').hidden = !nuovi;
+  const b = $('#nav-barra');
+  b.hidden = !S.sel.size;
+  if (S.sel.size) b.innerHTML = `<strong>${plur(S.sel.size, 'selezionato', 'selezionati')}</strong><button type="button" data-az="letti">Segna come letti</button><button type="button" data-az="sposta">Sposta in…</button>${[...S.sel].every(id => NODI[id].tipo === 'evento') && S.sel.size > 1 ? '<button type="button" data-az="unisci">Unisci</button>' : ''}<button type="button" class="x" data-az="desel" aria-label="Annulla la selezione">${ico('chiudi', 16)}</button>`;
+  $('#b-sel').setAttribute('aria-pressed', S.selModo);
+}
+function segnaLetti(ids) {
+  ids.forEach(id => [id, ...discendenti(id)].forEach(x => { NODI[x].nuovo = false; }));
+}
+$('#nav-albero').addEventListener('click', e => {
+  const r = e.target.closest('[data-id]'); if (!r) return;
+  const id = r.dataset.id, n = NODI[id], az = e.target.closest('[data-az]');
+  if (az && az.dataset.az === 'apri') { S.aperte.has(id) ? S.aperte.delete(id) : S.aperte.add(id); return disegnaNav(); }
+  if (az && az.dataset.az === 'letti-cat') { segnaLetti([id]); avviso(`Segnati come letti in ${n.nome}`); return disegnaNav(); }
+  if (n.tipo === 'categoria') { S.aperte.has(id) ? S.aperte.delete(id) : S.aperte.add(id); return disegnaNav(); }
+  if (e.shiftKey && S.ultimoSel) {
+    const righe = $$('#nav-albero .nr:not(.cat)').map(x => x.dataset.id), a = righe.indexOf(S.ultimoSel), b = righe.indexOf(id);
+    righe.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => S.sel.add(x));
+    return disegnaNav();
+  }
+  if (e.ctrlKey || e.metaKey || S.selModo) { S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); S.ultimoSel = id; return disegnaNav(); }
+  S.sel.clear(); S.ultimoSel = id;
+  if (n.tipo === 'evento') apri(id);
+});
+$('#nav-albero').addEventListener('keydown', e => { const r = e.target.closest('.nr'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
+$('#nav-barra').addEventListener('click', e => {
+  const az = e.target.closest('[data-az]'); if (!az) return;
+  const ids = [...S.sel];
+  if (az.dataset.az === 'desel') { S.sel.clear(); S.selModo = false; }
+  if (az.dataset.az === 'letti') { segnaLetti(ids); S.sel.clear(); avviso(`${plur(ids.length, 'segnato', 'segnati')} come letti`); }
+  if (az.dataset.az === 'unisci') unisci(ids);
+  if (az.dataset.az === 'sposta') return scegliMeta(ids);
+  disegnaTutto();
+});
+$('#b-sel').addEventListener('click', () => { S.selModo = !S.selModo; if (!S.selModo) S.sel.clear(); disegnaNav(); });
+$('#b-tutti').addEventListener('click', () => { segnaLetti(figli(null).map(c => c.id)); avviso('Tutto segnato come letto'); disegnaNav(); });
+
+// trascinamento nel navigatore
+const puoCadere = (ids, t) => ids.length && ids.every(id => {
+  const n = NODI[id], m = NODI[t];
+  if (!n || !m || id === t || discendenti(id).includes(t)) return false;
+  if (n.tipo === 'evento') return (m.tipo === 'filone' || m.tipo === 'evento') && n.gen !== t;
+  if (n.tipo === 'filone') return m.tipo === 'categoria' && n.gen !== t;
+  return false;
+});
+const na = $('#nav-albero');
+na.addEventListener('dragstart', e => {
+  const r = e.target.closest('[data-id]'); if (!r) return;
+  if (!S.sel.has(r.dataset.id)) S.sel = new Set([r.dataset.id]);
+  S.trascino = [...S.sel];
+  e.dataTransfer.setData('text/plain', S.trascino.join(','));
+  e.dataTransfer.effectAllowed = 'move';
+  $('#nav').classList.add('trascino');
+  $$('#nav-albero .nr').forEach(x => x.classList.toggle('puo', puoCadere(S.trascino, x.dataset.id)));
+});
+na.addEventListener('dragover', e => {
+  const r = e.target.closest('[data-id]');
+  $$('#nav-albero .sopra').forEach(x => x !== r && x.classList.remove('sopra'));
+  if (r && puoCadere(S.trascino, r.dataset.id)) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; r.classList.add('sopra'); }
+});
+na.addEventListener('drop', e => {
+  const r = e.target.closest('[data-id]'); if (!r || !puoCadere(S.trascino, r.dataset.id)) return;
+  e.preventDefault(); sposta(S.trascino, r.dataset.id);
+});
+document.addEventListener('dragend', () => { $('#nav').classList.remove('trascino'); $$('#nav-albero .puo,#nav-albero .sopra').forEach(x => x.classList.remove('puo', 'sopra')); });
+
+function istantanea() { return JSON.stringify(Object.values(NODI).map(n => [n.id, n.gen, n.unito_in || null])); }
+function ripristina(js) { JSON.parse(js).forEach(([id, g, u]) => { NODI[id].gen = g; NODI[id].unito_in = u || undefined; }); STORIE.forEach(s => { if (s._dove0) { s.dove = s._dove0; delete s._dove0; } }); disegnaTutto(); }
+function sposta(ids, t) {
+  const prima = istantanea();
+  ids.forEach(id => { NODI[id].gen = t; });
+  S.aperte.add(categoria(t)); S.sel.clear();
+  disegnaTutto();
+  avviso(`${ids.length === 1 ? esc(NODI[ids[0]].nome) + ' spostato' : plur(ids.length, 'elemento spostato', 'elementi spostati')} in ${esc(percorso(t).map(n => n.nome).join(' › '))}`, () => ripristina(prima));
+}
+function unisci(ids) {
+  const prima = istantanea();
+  const resta = ids.slice().sort((a, b) => tutteDi(b).length - tutteDi(a).length)[0];
+  ids.filter(id => id !== resta).forEach(id => { NODI[id].unito_in = resta; STORIE.forEach(s => { if (s.dove === id) { s._dove0 = id; s.dove = resta; } }); });
+  S.sel.clear(); S.ev = resta;
+  disegnaTutto();
+  avviso(`Uniti in ${esc(NODI[resta].nome)}`, () => ripristina(prima));
+}
+function scegliMeta(ids) {
+  const tipo = NODI[ids[0]].tipo, mete = tipo === 'filone' ? figli(null) : Object.values(NODI).filter(n => n.tipo === 'filone');
+  const gruppi = tipo === 'filone' ? [['Categorie', mete]] : figli(null).map(c => [c.nome, mete.filter(f => f.gen === c.id)]);
+  dialogo(`<header><h2>Sposta in</h2><p>${plur(ids.length, 'elemento scelto', 'elementi scelti')}. Le storie nuove simili seguiranno lo spostamento.</p></header>
+    <form class="dc scegli" id="f-meta">${gruppi.map(([t, ns]) => `<h3>${esc(t)}</h3>${ns.map(n => `<label><input type="radio" name="m" value="${n.id}" ${puoCadere(ids, n.id) ? '' : 'disabled'}>${n.tipo === 'categoria' ? quad(n.id, 22) : ico('ramo', 15)}${esc(n.nome)}</label>`).join('')}`).join('')}</form>
+    <footer><span class="spinta"></span><button class="btn-a" type="button" data-chiudi>Annulla</button><button class="btn-s" type="submit" form="f-meta">Sposta</button></footer>`);
+  $('#f-meta').addEventListener('submit', e => { e.preventDefault(); const v = new FormData(e.target).get('m'); chiudiDialogo(); if (v) sposta(ids, v); });
+}
+
+// ---------- albero degli eventi ----------
+function righeAlbero(cat) {
+  const righe = [{ tipo: 'cat', id: cat, nome: NODI[cat].nome, ss: [] }];
+  for (const f of figli(cat).filter(x => x.tipo === 'filone')) {
+    const evs = discendenti(f.id).map(id => NODI[id]).filter(n => n.tipo === 'evento' && tutteDi(n.id).length);
+    if (!tutteDi(f.id).length) continue;
+    const aperto = !S.filChiusi.has(f.id);
+    righe.push({ tipo: 'fil', id: f.id, nome: f.nome, aperto, ss: aperto ? storieDi(f.id) : tutteDi(f.id), n: tutteDi(f.id).length });
+    if (aperto) evs.sort((a, b) => Math.min(...tutteDi(a.id).map(s => +s.d)) - Math.min(...tutteDi(b.id).map(s => +s.d)))
+      .forEach(ev => righe.push({ tipo: 'ev', id: ev.id, nome: ev.nome, ss: tutteDi(ev.id), n: tutteDi(ev.id).length }));
+  }
+  return righe;
+}
+function tacche(da, a) {
+  const ore = (a - da) / H, out = [];
+  if (ore <= 40) { const d = new Date(da); d.setMinutes(0, 0, 0); while (d.getHours() % 3) d.setHours(d.getHours() + 1); for (; d <= a; d.setHours(d.getHours() + 3)) if (d >= da) out.push({ t: new Date(d), et: d.getHours() === 0 ? breve(d) : ora(d), forte: d.getHours() === 0 }); }
+  else if (ore <= 24 * 9) { const d = new Date(da); d.setHours(0, 0, 0, 0); for (; d <= a; d.setHours(d.getHours() + 6)) if (d >= da) out.push({ t: new Date(d), et: d.getHours() === 0 ? breve(d) : (d.getHours() === 12 ? '12' : ''), forte: d.getHours() === 0 }); }
+  else if (ore <= 24 * 75) { const d = new Date(da); d.setHours(0, 0, 0, 0); for (; d <= a; d.setDate(d.getDate() + 1)) if (d >= da) out.push({ t: new Date(d), et: d.getDay() === 1 ? breve(d) : '', forte: d.getDay() === 1 }); }
+  else { const d = new Date(da); d.setDate(1); d.setHours(0, 0, 0, 0); for (; d <= a; d.setMonth(d.getMonth() + 1)) if (d >= da) out.push({ t: new Date(d), et: MESI[d.getMonth()], forte: true }); }
+  return out;
+}
+function intervallo(cat) {
+  if (S.scala === 'adatta' || !S.da) {
+    const ss = tutteDi(cat), p = Math.min(...ss.map(s => +s.d)), span = Math.max(ADESSO - p, 2 * G);
+    return [new Date(+ADESSO - span * 1.06), new Date(+ADESSO + span * .05)];
+  }
+  return [S.da, S.a];
+}
+const SPAN = { giorni: 4 * G, settimane: 28 * G, mesi: 182 * G };
+/** Disegna l'albero: tronco (categoria), corsie (filoni), rami (eventi), pallini (storie). Usato da computer e telefono. */
+function alberoSvg({ righe, da, a, W, RH = 30, etichette = false, sel = null, selStoria = null, oggi = true, cat }) {
+  const x = d => ((d - da) / (a - da)) * W, Ht = righe.length * RH, k = CAT[cat][0];
+  const y = i => i * RH + (etichette ? RH * .66 : RH / 2);
+  const tk = tacche(da, a);
+  let g = tk.map(t => `<line x1="${x(t.t)}" x2="${x(t.t)}" y1="0" y2="${Ht}" style="stroke:var(--ll)" stroke-width="${t.forte ? 1.2 : .7}"/>`).join('');
+  const iF = righe.map((r, i) => r.tipo === 'fil' ? i : -1).filter(i => i >= 0), xs = 8, xo = Math.min(x(ADESSO), W);
+  const tronco = righe[0] && righe[0].tipo === 'cat';
+  if (tronco) g += `<line x1="${xs}" x2="${xo}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--k${k})" stroke-width="3" stroke-linecap="round"/>`;
+  if (tronco && iF.length) g += `<line x1="${xs}" x2="${xs}" y1="${y(0)}" y2="${y(iF[iF.length - 1]) - 8}" style="stroke:var(--k${k})" stroke-width="2"/>`;
+  let fy = null;
+  const pt = (s, cy, attenua) => {
+    const r = 3.4 + Math.min(s.nf, 4) * 1.15, cx = x(s.d);
+    if (cx < -10 || cx > W + 10) return '';
+    const scelta = s.id === selStoria;
+    return `<g class="pt" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(lunga(s.d) + ' ' + ora(s.d) + (s.t ? ': ' + s.t : ''))}">${scelta ? `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" style="stroke:var(--tx)" stroke-width="2"/>` : ''}<circle class="c" cx="${cx}" cy="${cy}" r="${r}" style="fill:${attenua ? 'var(--al)' : 'var(--v)'};stroke:var(--ca)" stroke-width="1.5"/></g>`;
+  };
+  righe.forEach((r, i) => {
+    const cy = y(i), ss = r.ss.slice().sort((p, q) => p.d - q.d);
+    if (etichette && r.tipo !== 'cat') g += `<text x="${r.tipo === 'ev' ? 22 : 18}" y="${cy - 10}" font-size="11.5" font-family="Space Grotesk, sans-serif" font-weight="${r.tipo === 'fil' ? 600 : 400}" style="fill:var(--${r.tipo === 'fil' ? 'tx' : 't2'})">${esc(r.nome)}</text>`;
+    if (r.tipo === 'fil') {
+      fy = cy;
+      g += `<path d="${tronco ? `M${xs} ${cy - 8} Q${xs} ${cy} ${xs + 8} ${cy}` : `M${xs} ${cy}`} H${xo}" fill="none" style="stroke:var(--al)" stroke-width="2"/>`;
+      ss.forEach(s => { g += pt(s, cy, sel && r.aperto); });
+    } else if (r.tipo === 'ev') {
+      const x0 = Math.max(x(ss[0].d), xs + 10), x1 = Math.max(x(ss[ss.length - 1].d), x0 + 2), on = r.id === sel;
+      const col = on ? `var(--k${k})` : (sel ? 'var(--al)' : 'var(--vl)');
+      g += `<path class="ramo" data-ev="${r.id}" d="${fy === null ? `M${x0} ${cy}` : `M${x0 - 14} ${fy} C${x0 - 4} ${fy} ${x0 - 8} ${cy} ${x0} ${cy}`} H${x1}" fill="none" style="stroke:${col}" stroke-width="${on ? 3 : 2}" stroke-linecap="round"/>`;
+      g += `<line data-ev="${r.id}" x1="${x0 - 14}" x2="${x1 + 8}" y1="${cy}" y2="${cy}" stroke="transparent" stroke-width="16" style="cursor:pointer"/>`;
+      ss.forEach(s => { g += pt(s, cy, sel && !on); });
+    }
+  });
+  if (oggi && x(ADESSO) <= W) g += `<line x1="${x(ADESSO)}" x2="${x(ADESSO)}" y1="0" y2="${Ht}" style="stroke:var(--o)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x(ADESSO) - 4}" y="11" text-anchor="end" font-size="10.5" font-family="Space Mono, monospace" style="fill:var(--ot)">oggi</text>`;
+  return { svg: `<svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Albero degli eventi di ${esc(NODI[cat].nome)}">${g}</svg>`, tk, x };
+}
+function disegnaAlbero() {
+  const cat = categoria(S.ev), righe = righeAlbero(cat), [da, a] = intervallo(cat);
+  const tr = $('#al-tr'), W = Math.max(200, tr.clientWidth || 600);
+  const { svg, tk, x } = alberoSvg({ righe, da, a, W, sel: S.ev, selStoria: S.storia, cat });
+  tr.innerHTML = svg + '<div class="tip" id="tip" hidden></div>';
+  $('#al-et').innerHTML = righe.map(r => r.tipo === 'cat' ? `<div class="ar cat">${quad(cat, 20)}<span class="nome">${esc(r.nome)}</span></div>`
+    : r.tipo === 'fil' ? `<button type="button" class="ar fil" data-fil="${r.id}" aria-expanded="${r.aperto}">${ico(r.aperto ? 'giu' : 'avanti', 14)}<span class="nome">${esc(r.nome)}</span><span class="n">${r.n}</span></button>`
+      : `<button type="button" class="ar ev${r.id === S.ev ? ' sel' : ''}" data-ev="${r.id}"><span class="nome">${esc(r.nome)}</span><span class="n">${r.n}</span></button>`).join('');
+  $('#al-tk').innerHTML = tk.filter(t => t.et).map(t => `<span style="left:${x(t.t)}px">${t.et}</span>`).join('');
+  const sr = $('#al-et .ar.ev.sel'), co = $('#al-corpo');
+  if (sr && (sr.offsetTop < co.scrollTop || sr.offsetTop + 30 > co.scrollTop + co.clientHeight)) co.scrollTop = sr.offsetTop - 60;
+  $('#al-anno').textContent = da.getFullYear() === a.getFullYear() ? a.getFullYear() : `${da.getFullYear()}-${a.getFullYear()}`;
+  $('#al-testa').innerHTML = `<h2>${ico('ramo', 16)}Albero degli eventi</h2><span class="mu" style="font-size:13px">${esc(NODI[cat].nome)}</span><span class="spinta"></span>` +
+    `<div class="seg" role="group" aria-label="Scala del tempo">${[['adatta', 'Adatta'], ['giorni', 'Giorni'], ['settimane', 'Settimane'], ['mesi', 'Mesi']].map(([k, t]) => `<button type="button" data-scala="${k}" aria-pressed="${S.scala === k}">${t}</button>`).join('')}</div>` +
+    `<button class="btn-p" type="button" data-pan="-1" aria-label="Indietro nel tempo">${ico('indietro', 15)}</button><button class="btn-p" type="button" data-pan="1" aria-label="Avanti nel tempo">${ico('avanti', 15)}</button>` +
+    `<button class="btn-t" type="button" data-oggi>Oggi</button><button class="btn-t" type="button" data-riduci>${S.filChiusi.size ? 'Espandi' : 'Riduci'}</button>`;
+}
+$('#al-testa').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const cat = categoria(S.ev), [da, a] = intervallo(cat), span = a - da;
+  if (b.dataset.scala) { S.scala = b.dataset.scala; if (S.scala !== 'adatta') { S.a = new Date(+ADESSO + SPAN[S.scala] * .04); S.da = new Date(S.a - SPAN[S.scala]); } }
+  if (b.dataset.pan) { if (S.scala === 'adatta') S.scala = 'libera'; S.da = new Date(+da + b.dataset.pan * span / 2); S.a = new Date(+a + b.dataset.pan * span / 2); }
+  if ('oggi' in b.dataset) { if (S.scala === 'adatta') S.scala = 'libera'; S.a = new Date(+ADESSO + span * .05); S.da = new Date(S.a - span); }
+  if ('riduci' in b.dataset) { if (S.filChiusi.size) S.filChiusi.clear(); else figli(cat).forEach(f => S.filChiusi.add(f.id)); }
+  disegnaAlbero();
+});
+$('#al-et').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.fil) { S.filChiusi.has(b.dataset.fil) ? S.filChiusi.delete(b.dataset.fil) : S.filChiusi.add(b.dataset.fil); return disegnaAlbero(); }
+  if (b.dataset.ev) apri(b.dataset.ev);
+});
+const trk = $('#al-tr');
+trk.addEventListener('click', e => {
+  if (trk.dataset.mosso === '1') { trk.dataset.mosso = ''; return; }
+  const p = e.target.closest('[data-s]'), r = e.target.closest('[data-ev]');
+  if (p) { const s = STORIE.find(x => x.id === p.dataset.s); if (s.dove !== S.ev && NODI[s.dove] && NODI[s.dove].tipo === 'evento') S.ev = s.dove; if (!s.finto) S.storia = s.id; NODI[S.ev].nuovo = false; disegnaTutto(); }
+  else if (r) apri(r.dataset.ev);
+});
+trk.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-s]')) { e.preventDefault(); e.target.closest('[data-s]').dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+trk.addEventListener('pointerover', e => {
+  const p = e.target.closest('[data-s]'), tip = $('#tip'); if (!p || !tip) return;
+  const s = STORIE.find(x => x.id === p.dataset.s), box = trk.getBoundingClientRect(), c = p.querySelector('circle.c').getBoundingClientRect();
+  tip.innerHTML = `<b>${lunga(s.d)}, ${ora(s.d)} - ${plur(s.nf, 'fonte', 'fonti')}</b>${s.t ? esc(s.t) : 'Storia di esempio'}`;
+  tip.hidden = false;
+  tip.style.left = Math.min(c.left - box.left + 12, box.width - 300) + 'px';
+  tip.style.top = (c.top - box.top + 14) + 'px';
+});
+trk.addEventListener('pointerout', e => { if (e.target.closest('[data-s]') && $('#tip')) $('#tip').hidden = true; });
+trk.addEventListener('pointerdown', e => {
+  if (e.target.closest('[data-s]') || e.button !== 0) return;
+  const cat = categoria(S.ev), [da, a] = intervallo(cat), x0 = e.clientX, W = trk.clientWidth;
+  trk.setPointerCapture(e.pointerId); trk.classList.add('trascina');
+  const mv = ev => { const dt = -(ev.clientX - x0) / W * (a - da); if (Math.abs(ev.clientX - x0) > 3) trk.dataset.mosso = '1'; S.scala = 'libera'; S.da = new Date(+da + dt); S.a = new Date(+a + dt); disegnaAlbero(); };
+  trk.addEventListener('pointermove', mv);
+  trk.addEventListener('pointerup', () => { trk.removeEventListener('pointermove', mv); trk.classList.remove('trascina'); }, { once: true });
+});
+new ResizeObserver(() => disegnaAlbero()).observe(trk);
+
+// ---------- evento (centro) ----------
+function disegnaEvento() {
+  const n = NODI[S.ev], ss = tutteDi(n.id).sort((a, b) => b.d - a.d), cat = categoria(n.id);
+  const p = ss.length ? new Date(Math.min(...ss.map(s => +s.d))) : null, u = ss.length ? ss[0].d : null;
+  let h = `<div class="ev-testa"><h1>${esc(n.nome)}</h1><div class="ev-azioni"><button class="btn-q" type="button" aria-pressed="false" aria-label="Aggiungi ai preferiti">${ico('stella', 18)}</button><button class="btn-b" type="button" aria-pressed="true">${ico('spunta', 16)}Seguito</button><button class="btn-q" type="button" aria-label="Altre azioni">${ico('altro', 18)}</button></div></div>`;
+  h += `<div class="meta"><span>${ico('storia', 14)}${plur(ss.length, 'storia', 'storie')}</span><span>${ico('notizia', 14)}${plur(fonti(ss), 'fonte', 'fonti')}</span>${p ? `<span>${ico('calendario', 14)}dal ${lunga(p)}</span><span>${ico('orologio', 14)}ultima ${quando(u)} alle ${ora(u)}</span>` : ''}</div>`;
+  if (n.unito) h += `<div class="unito">${ico('unisci', 16)}<span>Unito in automatico da:</span>${n.unito.map(x => `<span class="chip-v">${esc(x)}</span>`).join('')}<span class="spinta"></span><button class="btn-t" type="button" data-az="separa">${ico('separa', 15)}Separa</button></div>`;
+  if (n.anche) h += `<div class="unito">${ico('ramo', 15)}<span>Anche in ${esc(n.anche)}</span></div>`;
+  h += `<button class="btn-t nota-btn" type="button">${ico('matita', 14)}Aggiungi una nota</button>`;
+  h += `<div class="sez"><h2>Storie</h2><span class="spinta"></span><a class="btn-t" href="#computer">Elenco completo</a></div>`;
+  if (n.finto) h += `<p class="mu">Nel mock le storie vere ci sono solo per Esteri: qui l'albero mostra pallini di esempio.</p>`;
+  else {
+    let giorno = '', li = '';
+    ss.forEach(s => {
+      const g = lunga(s.d);
+      if (g !== giorno) { li += `<li class="giorno">${g}</li>`; giorno = g; }
+      const tr = s.n.some(x => !ORIGINALI.includes(x.l));
+      li += `<li class="st${s.id === S.storia ? ' scelta' : ''}" data-s="${s.id}" tabindex="0"><span class="pal" aria-hidden="true"></span><span><span class="tit">${esc(s.t)}</span><span class="sotto"><span>${esc([...new Set(s.n.map(x => x.f))].join(', '))}</span>${tr ? `<span class="lingua tr">${s.n.find(x => !ORIGINALI.includes(x.l)).l.toUpperCase()} tradotto</span>` : ''}</span></span><span class="ora">${ora(s.d)}</span></li>`;
+    });
+    h += `<ol class="storie">${li}</ol>`;
+  }
+  const parole = n.parole || PAROLE[n.id] || [];
+  h += `<section class="parole" aria-label="Parole del filone"><div class="sez"><h2 style="font:600 15px var(--sans);display:flex;align-items:center;gap:6px">${ico('cancelletto', 15)}Parole del filone</h2><button class="btn-q" type="button" style="width:32px;height:32px;border:0" aria-label="Informazioni sulle parole del filone">${ico('info', 15)}</button><span class="spinta"></span><button class="btn-t" type="button" data-az="parole">Modifica</button></div><div class="chips">${parole.map(p => `<span class="parola">${esc(p)}</span>`).join('')}</div></section>`;
+  $('#evento').innerHTML = h;
+  const perc = percorso(n.id);
+  $('#briciole').innerHTML = quad(cat, 22) + perc.map((x, i) => i === perc.length - 1 ? `<strong>${esc(x.nome)}</strong>` : `<a href="#computer">${esc(x.nome)}</a><span aria-hidden="true">›</span>`).join('');
+}
+const PAROLE = { kuwait: ['Kuwait', 'Iran', 'Tajani', 'attacco', 'italiani'], spagna: ['Spagna', 'elezioni', 'Sánchez', 'Feijóo', 'Vox', '29N'], hierro: ['El Hierro', 'Canarie', 'migranti', 'UME'], ibiza: ['Ibiza', 'Med Emre', 'naufragio', 'gasolio'],
+  tempesta: ['Stati Uniti', 'tempesta', 'Ringraziamento', 'inondazioni'], venezuela: ['Venezuela', 'opposizione', 'Machado'], gaza: ['Gaza', 'Israele', 'Hamas'], nigeria: ['Nigeria', 'elezioni'], taiwan: ['Taiwan', 'Cina', 'esercitazioni'], nz: ['Nuova Zelanda', 'elezioni', 'Luxon'] };
+$('#evento').addEventListener('click', e => {
+  const s = e.target.closest('[data-s]'), az = e.target.closest('[data-az]');
+  if (s) { S.storia = s.dataset.s; disegnaEvento(); disegnaDettaglio(); disegnaAlbero(); }
+  if (az && az.dataset.az === 'parole') dialogoParole(S.ev);
+  if (az && az.dataset.az === 'separa') avviso('Nella 0.2 Separa riporta i gruppi di partenza e il raccoglitore non li riunisce più.');
+});
+$('#evento').addEventListener('keydown', e => { const s = e.target.closest('[data-s]'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); s.click(); } });
+
+// ---------- dettaglio (destra) ----------
+function disegnaDettaglio() {
+  const s = STORIE.find(x => x.id === S.storia);
+  if (!s) { $('#det').innerHTML = '<p class="mu">Scegli una storia.</p>'; return; }
+  const prima = s.n.find(x => x.e) || s.n[0];
+  let h = `<div class="dt">${ico('calendario', 14)}Storia del ${lunga(s.d)}, ${ora(s.d)}<span class="spinta"></span><button class="btn-q" type="button" style="width:34px;height:34px" aria-label="Aggiungi ai preferiti">${ico('stella', 16)}</button><button class="btn-q" type="button" style="width:34px;height:34px" aria-label="Chiudi il dettaglio">${ico('chiudi', 16)}</button></div>`;
+  h += `<h2>${esc(s.t)}</h2><div class="chips"><span class="chip k${CAT[categoria(s.dove)][0]}">${ico(CAT[categoria(s.dove)][1], 13)}${esc(NODI[s.dove].nome)}</span><button class="btn-t" type="button">${ico('sposta', 14)}Sposta</button></div>`;
+  if (prima && prima.e) h += `<p class="estratto">${esc(prima.e)}</p><p class="mu" style="margin:0;font-size:13px">dal feed di ${esc(prima.f)}${!ORIGINALI.includes(prima.l) ? ', tradotto' : ''}</p>`;
+  h += `<h3 style="margin:6px 0 0;font-size:14px;display:flex;gap:6px;align-items:center">${ico('notizia', 14)}${plur(s.n.length, 'notizia', 'notizie')}</h3>`;
+  h += s.n.map((x, i) => {
+    const tr = !ORIGINALI.includes(x.l);
+    return `<article class="nz"><div class="r1"><strong>${esc(x.f)}</strong>${tr ? `<span class="lingua tr">${x.l.toUpperCase()} tradotto</span>` : `<span class="lingua">${x.l.toUpperCase()}</span>`}<span class="mono mu">${x.h}</span><a href="#computer" aria-label="Apri l'articolo di ${esc(x.f)}">${ico('esterno', 16)}</a></div><p lang="${tr ? 'it' : x.l}">${esc(tr ? x.i : (x.o || x.i))}</p>${tr ? `<button class="btn-l" type="button" data-orig="${i}" aria-expanded="false">Mostra il titolo originale</button><p class="orig" lang="${x.l}" hidden>${esc(x.o)}</p>` : ''}</article>`;
+  }).join('');
+  h += `<button class="btn-b" type="button" style="justify-content:center;min-height:46px">${ico('meno', 17)}Togli da ${esc(NODI[s.dove].nome)}</button>`;
+  $('#det').innerHTML = h;
+}
+$('#det').addEventListener('click', e => {
+  const b = e.target.closest('[data-orig]'); if (!b) return;
+  const p = b.nextElementSibling, ap = p.hidden; p.hidden = !ap; b.setAttribute('aria-expanded', ap); b.textContent = ap ? 'Nascondi il titolo originale' : 'Mostra il titolo originale';
+});
+
+// ---------- dialoghi e avvisi ----------
+function dialogo(html) {
+  const v = $('#velo'); v.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`; v.hidden = false;
+  const f = v.querySelector('input,button'); if (f) f.focus();
+}
+function chiudiDialogo() { $('#velo').hidden = true; $('#velo').innerHTML = ''; }
+$('#velo').addEventListener('click', e => { if (e.target.id === 'velo' || e.target.closest('[data-chiudi]')) chiudiDialogo(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#velo').hidden) chiudiDialogo(); });
+function dialogoParole(id) {
+  const n = NODI[id], orig = (PAROLE[id] || []).slice();
+  let lista = (n.parole || orig).slice();
+  const sugg = { kuwait: ['ambasciata', 'feriti', 'drone'], spagna: ['Abascal', 'Colau', 'dibattito'] }[id] || [];
+  const corpo = () => `<div class="chips" id="p-lista">${lista.map((p, i) => `<span class="pchip">${esc(p)}<button type="button" data-tolgo="${i}" aria-label="Togli ${esc(p)}">${ico('chiudi', 14)}</button></span>`).join('') || '<span class="mu">Nessuna parola.</span>'}</div>
+    <form class="agg" id="p-form"><label class="spinta" style="display:flex"><span style="position:absolute;left:-9999px">Nuova parola</span><input id="p-nuova" placeholder="Aggiungi una parola o un nome" autocomplete="off"></label><button class="btn-a" type="submit">Aggiungi</button></form>
+    ${sugg.length ? `<div class="sugg">Suggerite dai titoli: ${sugg.filter(x => !lista.includes(x)).map(x => `<button type="button" data-sugg="${esc(x)}">${ico('piu', 12)} ${esc(x)}</button>`).join('')}</div>` : ''}`;
+  dialogo(`<header><h2>Parole del filone</h2><p>Aiutano a riconoscere le storie poco sicure di questo filone. Al massimo 8.</p></header><div class="dc" id="p-dc">${corpo()}</div>
+    <footer><button class="btn-t" type="button" id="p-ripr">Ripristina quelle automatiche</button><span class="spinta"></span><button class="btn-a" type="button" data-chiudi>Annulla</button><button class="btn-s" type="button" id="p-salva">Salva</button></footer>`);
+  const rif = () => { $('#p-dc').innerHTML = corpo(); leghi(); };
+  const leghi = () => $('#p-form').addEventListener('submit', e => { e.preventDefault(); const v = $('#p-nuova').value.trim(); if (v && lista.length < 8 && !lista.includes(v)) lista.push(v); rif(); $('#p-nuova').focus(); });
+  leghi();
+  $('#p-dc').addEventListener('click', e => {
+    const t = e.target.closest('[data-tolgo]'), s = e.target.closest('[data-sugg]');
+    if (t) { lista.splice(+t.dataset.tolgo, 1); rif(); }
+    if (s && lista.length < 8) { lista.push(s.dataset.sugg); rif(); }
+  });
+  $('#p-ripr').addEventListener('click', () => { lista = orig.slice(); rif(); });
+  $('#p-salva').addEventListener('click', () => { n.parole = lista; chiudiDialogo(); disegnaEvento(); avviso('Parole salvate'); });
+}
+let tAvviso;
+function avviso(testo, annulla) {
+  const a = $('#avviso'); a.innerHTML = `<span>${testo}</span>${annulla ? '<button type="button" id="b-ann">Annulla</button>' : ''}`; a.hidden = false;
+  if (annulla) $('#b-ann').addEventListener('click', () => { a.hidden = true; annulla(); });
+  clearTimeout(tAvviso); tAvviso = setTimeout(() => { a.hidden = true; }, 5000);
+}
+
+// ---------- divisori ----------
+const LIM = { nav: [220, 480, 290], det: [280, 640, 360] };
+function larghezza(lato, v) {
+  const [mi, ma] = LIM[lato]; v = Math.max(mi, Math.min(ma, Math.round(v)));
+  $('#corpo').style.setProperty('--' + lato, v + 'px');
+  $(`.divisore[data-lato="${lato}"]`).setAttribute('aria-valuenow', v);
+  try { localStorage.setItem('scia-mock-' + lato, v); } catch (e) { /* senza memoria va bene lo stesso */ }
+}
+$$('.divisore').forEach(d => {
+  const lato = d.dataset.lato, attuale = () => parseFloat(getComputedStyle($('#corpo')).getPropertyValue('--' + lato)) || LIM[lato][2];
+  try { const v = localStorage.getItem('scia-mock-' + lato); if (v) larghezza(lato, +v); } catch (e) { /* niente */ }
+  d.addEventListener('pointerdown', e => {
+    e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('attivo');
+    const x0 = e.clientX, w0 = attuale();
+    const mv = ev => larghezza(lato, lato === 'nav' ? w0 + ev.clientX - x0 : w0 - (ev.clientX - x0));
+    d.addEventListener('pointermove', mv);
+    d.addEventListener('pointerup', () => { d.removeEventListener('pointermove', mv); d.classList.remove('attivo'); }, { once: true });
+  });
+  d.addEventListener('keydown', e => {
+    const passo = e.shiftKey ? 64 : 16, w = attuale(), segno = lato === 'nav' ? 1 : -1;
+    const m = { ArrowLeft: w - passo * segno, ArrowRight: w + passo * segno, Home: LIM[lato][0], End: LIM[lato][1] }[e.key];
+    if (m !== undefined) { e.preventDefault(); larghezza(lato, m); }
+  });
+  d.addEventListener('dblclick', () => larghezza(lato, LIM[lato][2]));
+});
+
+function apri(id) { S.ev = id; NODI[id].nuovo = false; const ss = tutteDi(id).filter(s => !s.finto).sort((a, b) => b.d - a.d); if (ss.length) S.storia = ss[0].id; S.aperte.add(categoria(id)); disegnaTutto(); }
+function disegnaTutto() { disegnaNav(); disegnaAlbero(); disegnaEvento(); disegnaDettaglio(); }
+
+// ---------- telefono ----------
+function barraTel(att) {
+  return `<nav class="t-barra" aria-label="Sezioni">${[['oggi', 'Oggi'], ['ramo', 'Seguiti'], ['stella', 'Preferiti'], ['bussola', 'Esplora']].map(([i, t]) => `<a href="#telefono"${t === att ? ' aria-current="page"' : ''}>${ico(i, 22)}${t}</a>`).join('')}</nav>`;
+}
+function telefoni() {
+  const cat = 'esteri', righe = righeAlbero(cat).map(r => r.tipo === 'fil' && r.id !== 'europa' && r.id !== 'medio' ? { ...r, aperto: false, ss: tutteDi(r.id) } : r).filter((r, i, arr) => {
+    if (r.tipo !== 'ev') return true;
+    const f = NODI[r.id].gen; return f === 'europa' || f === 'medio';
+  });
+  const da = new Date('2026-11-24T22:00'), a = new Date('2026-11-27T18:00');
+  const t1 = alberoSvg({ righe, da, a, W: 640, RH: 36, etichette: true, sel: null, cat });
+  const evs = Object.values(NODI).filter(n => n.tipo === 'evento' && !n.finto).sort((p, q) => ultima(q.id) - ultima(p.id)).slice(0, 7);
+  const tel1 = `<div class="tel"><div class="t-testa"><a class="ind" href="#telefono">${ico('indietro', 20)}Esplora</a><span class="spinta"></span><button class="bi" type="button" aria-label="Altre azioni">${ico('altro', 20)}</button></div>
+    <div class="t-main"><h1 style="display:flex;align-items:center;gap:10px">${quad(cat, 32)}Esteri</h1>
+    <section class="t-carta"><div class="t-tit">${ico('ramo', 15)}Albero degli eventi<span class="spinta"></span><span class="mono mu" style="font-size:11px;font-weight:400">scorri</span>${ico('avanti', 14)}</div><div class="t-albero">${t1.svg}<div style="position:relative;height:18px;width:640px;font:10.5px var(--mono);color:var(--mu)">${t1.tk.filter(t => t.et).map(t => `<span style="position:absolute;left:${t1.x(t.t)}px;transform:translateX(-50%)">${t.et}</span>`).join('')}</div></div></section>
+    <section class="t-carta"><ul class="t-lista">${evs.map(n => `<li><span class="nome" style="${n.nuovo ? 'font-weight:600' : ''}">${esc(n.nome)}</span><span class="spinta"></span>${n.nuovo ? '<span class="pill-n">nuovo</span>' : `<span class="mono mu" style="font-size:12px">${quando(ultima(n.id))}</span>`}</li>`).join('')}</ul></section></div>${barraTel('Esplora')}</div>`;
+
+  const ss = tutteDi('kuwait').sort((p, q) => q.d - p.d);
+  const t2 = alberoSvg({ righe: [{ tipo: 'ev', id: 'kuwait', nome: '', ss }], da: new Date('2026-11-26T13:00'), a: new Date('2026-11-26T22:00'), W: 326, RH: 40, sel: 'kuwait', selStoria: S.storia, oggi: false, cat });
+  const tel2 = `<div class="tel"><div class="t-testa"><a class="ind" href="#telefono">${ico('indietro', 20)}Medio Oriente</a><span class="spinta"></span><button class="bi" type="button" aria-label="Aggiungi ai preferiti">${ico('stella', 20)}</button><button class="bi" type="button" aria-label="Altre azioni">${ico('altro', 20)}</button></div>
+    <div class="t-main"><span class="t-perc">${quad(cat, 20)}Esteri › Medio Oriente</span><h1>Attacco in Kuwait</h1>
+    <div class="meta"><span>${ico('storia', 13)}${plur(ss.length, 'storia', 'storie')}</span><span>${ico('notizia', 13)}${plur(fonti(ss), 'fonte', 'fonti')}</span><span>${ico('calendario', 13)}dal 26 nov 2026</span></div>
+    <section class="t-carta" style="padding:8px 12px 6px"><div style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px">Linea del tempo<span class="spinta"></span><span class="mono mu" style="font-weight:400;font-size:11px">26 nov 2026</span></div>${t2.svg.replace('<svg ', '<svg style="margin-top:2px" ')}<div style="position:relative;height:16px;font:10.5px var(--mono);color:var(--mu)">${t2.tk.filter(t => t.et).map(t => `<span style="position:absolute;left:${t2.x(t.t)}px;transform:translateX(-50%)">${t.et}</span>`).join('')}</div></section>
+    <div class="sez"><h2 style="font-size:19px">Storie</h2></div>
+    <ol class="storie" style="padding:4px 12px">${ss.slice(0, 4).map((s, i) => `<li class="st${i === 1 ? ' scelta' : ''}"><span class="pal"></span><span><span class="tit" style="font-size:16px">${esc(s.t)}</span><span class="sotto">${esc([...new Set(s.n.map(x => x.f))].join(', '))}</span></span><span class="ora">${ora(s.d)}</span></li>`).join('')}</ol></div>${barraTel('Seguiti')}</div>`;
+
+  const righeSel = [['Elezioni in Spagna', true, true], ['Sbarchi a El Hierro', true, true], ['Naufragio a Ibiza', false, false], ['Tempesta negli Stati Uniti', true, true], ['Venezuela', false, false], ['Attacco in Kuwait', false, false], ['Gaza', false, false]];
+  const tel3 = `<div class="tel"><div class="t-testa"><span class="ind" style="font-weight:600;font-size:17px">Seguiti</span><span class="spinta"></span><button class="btn-t" type="button" style="min-height:44px;font-size:15px">Fine</button></div>
+    <div class="t-main"><p class="mu" style="margin:0;font-size:13px">Tieni premuto una riga per selezionare; tocca le altre per aggiungerle.</p>
+    <section class="t-carta"><div class="t-tit" style="padding-bottom:6px">${quad('esteri', 22)}Esteri<span class="spinta"></span><button class="btn-t" type="button">${ico('letti', 15)}Tutti letti</button></div>
+    <ul class="t-lista">${righeSel.map(([n, sel, nuovo]) => `<li style="${sel ? 'background:var(--vf)' : ''}"><input type="checkbox" ${sel ? 'checked' : ''} aria-label="Seleziona ${esc(n)}" style="width:20px;height:20px;accent-color:var(--v)"><span class="nome" style="${nuovo ? 'font-weight:600' : ''}">${esc(n)}</span><span class="spinta"></span>${nuovo ? '<span class="pill-n">nuovo</span>' : '<span class="mono mu" style="font-size:12px">ieri</span>'}</li>`).join('')}</ul></section></div>
+    <div class="t-sel"><strong>3 selezionati</strong><button type="button">Segna come letti</button><button type="button">Sposta in…</button><button type="button" aria-label="Altre azioni" style="flex:0 0 48px">${ico('altro', 18)}</button></div></div>`;
+
+  const tel4 = `<div class="tel"><div class="t-testa"><a class="ind" href="#telefono">${ico('indietro', 20)}Medio Oriente</a></div><div class="t-main"><h1>Attacco in Kuwait</h1><p class="mu">${plur(ss.length, 'storia', 'storie')}, ${plur(fonti(ss), 'fonte', 'fonti')}</p></div>
+    <div class="t-velo"></div><div class="t-foglio" role="dialog" aria-label="Parole del filone"><div class="t-maniglia"></div><div style="padding:12px 20px 0"><h2 style="margin:0;font:600 22px var(--serif)">Parole del filone</h2><p class="mu" style="margin:4px 0 0;font-size:14px">Aiutano a riconoscere le storie poco sicure di questo filone.</p></div>
+    <div style="padding:16px 20px;display:flex;flex-direction:column;gap:14px"><div class="chips">${PAROLE.kuwait.map(p => `<span class="pchip">${esc(p)}<button type="button" aria-label="Togli ${esc(p)}" style="width:36px;height:36px">${ico('chiudi', 14)}</button></span>`).join('')}</div>
+    <div class="agg"><input aria-label="Nuova parola" placeholder="Aggiungi una parola"><button class="btn-a" type="button">Aggiungi</button></div><div class="sugg">Suggerite: <button type="button">${ico('piu', 12)} ambasciata</button><button type="button">${ico('piu', 12)} drone</button></div></div>
+    <div style="display:flex;gap:10px;padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ll)"><button class="btn-a" type="button" style="flex:1">Annulla</button><button class="btn-s" type="button" style="flex:1">Salva</button></div></div></div>`;
+
+  $('#telefoni').innerHTML = [[tel1, 'Categoria: l\'albero degli eventi scorre di lato; sotto, i sotto-filoni dal più recente.'], [tel2, 'Sotto-filone: percorso solo qui sopra il titolo, linea del tempo dell\'evento, niente stato.'],
+    [tel3, 'Selezione: tieni premuto, poi Segna come letti o Sposta in. La barra prende il posto delle sezioni.'], [tel4, 'Parole del filone: foglio dal basso con etichette, Aggiungi e pulsanti distanziati.']]
+    .map(([h, c]) => `<figure class="tel-box" style="margin:0">${h}<figcaption>${c}</figcaption></figure>`).join('');
+}
+
+// ---------- schede ----------
+function scheda() {
+  const v = (location.hash || '#computer').slice(1), ok = ['computer', 'telefono', 'nomi'].includes(v) ? v : 'computer';
+  $$('.vista').forEach(s => { s.hidden = s.id !== 'v-' + ok; });
+  $$('.schede a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === ok));
+  if (ok === 'computer') disegnaAlbero();
+  if (ok === 'telefono') $$('.t-albero').forEach(e => { e.scrollLeft = e.scrollWidth; });
+}
+window.addEventListener('hashchange', scheda);
+disegnaTutto(); telefoni(); scheda();
+})();
+</script>

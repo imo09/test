@@ -1,0 +1,153 @@
+<title>Varianti del marchio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&family=Sora:wght@600&family=Poppins:wght@600&display=swap">
+<style>
+/* Layout: una scheda per variante (marchio grande chiaro e scuro, scritta, icona dell'app, piccole misure, testata), poi il confronto. Colori: quelli di scia. */
+:root{
+  --pg:#E9EDEC;--ca:#F9FBFA;--cp:#FFFFFF;--li:#D3DBDA;--ll:#E3E8E7;--tx:#0E1D2A;--t2:#2A3A47;--mu:#586B7B;
+  --acciaio:#586B7B;--verde:#2F9184;--ottone:#C99A4E;--ot:#7A5720;--of:#F3E8D5;
+  --scuro:#0E1D2A;--scuro2:#13263A;--chiaro:#F9FBFA;
+  --serif:Newsreader,Georgia,serif;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#0A1620;--ca:#0E1D2A;--cp:#13263A;--li:#22384A;--ll:#1A2E40;--tx:#E9EDEC;--t2:#C9D3D9;--mu:#9FB0BD;--ot:#E8A867;--of:#3A2E1C;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#0A1620;--ca:#0E1D2A;--cp:#13263A;--li:#22384A;--ll:#1A2E40;--tx:#E9EDEC;--t2:#C9D3D9;--mu:#9FB0BD;--ot:#E8A867;--of:#3A2E1C;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--pg);color:var(--tx);font:15px/1.5 var(--sans)}
+.pagina{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{margin:0;font:600 34px/1.1 var(--serif);text-wrap:balance}
+.intro p{margin:6px 0 0;max-width:72ch;color:var(--t2)}
+.vincoli{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vincoli span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--li);background:var(--ca);color:var(--t2)}
+#varianti{display:flex;flex-direction:column;gap:18px}
+.var{background:var(--ca);border:1px solid var(--li);border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.var{grid-template-columns:1fr}}
+.var-testa{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.lettera{font:600 13px var(--mono);color:var(--ot);background:var(--of);padding:2px 9px;border-radius:7px}
+.var-testa h2{margin:0;font:600 26px var(--serif)}
+.var-testa .tema{color:var(--mu)}
+.tavole{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tav{border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 12px;min-height:220px}
+.tav.c{background:#F9FBFA;color:#0E1D2A;border:1px solid #D3DBDA}
+.tav.s{background:#0E1D2A;color:#E9EDEC}
+.scritta{display:flex;align-items:center;gap:10px;font-size:30px;line-height:1}
+.mini{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.icona{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.icona.s{background:#0E1D2A}
+.icona.c{background:#F9FBFA;border:1px solid #D3DBDA}
+.picc{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--mu)}
+.picc span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#F9FBFA;border:1px solid #D3DBDA}
+.picc span.s{background:#0E1D2A;border-color:#0E1D2A}
+.testata{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;border-radius:12px;border:1px solid var(--li);background:var(--cp);font-size:14px;color:var(--mu);overflow:hidden;white-space:nowrap}
+.testata b{color:var(--tx);font-weight:600}
+.testo{display:flex;flex-direction:column;gap:12px;min-width:0}
+.testo p{margin:0;color:var(--t2)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.pc,.tavole{grid-template-columns:1fr}}
+.pc div{border-radius:12px;padding:10px 12px;border:1px solid var(--ll);font-size:14px}
+.pc h3{margin:0 0 4px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+.pc ul{margin:0;padding-left:18px}
+.frase{font:italic 500 18px/1.35 var(--serif);color:var(--tx)}
+.conf-box{overflow-x:auto;border:1px solid var(--li);border-radius:14px}
+table{width:100%;border-collapse:collapse;background:var(--ca);font-size:14px;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ll);vertical-align:top}
+th{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);background:var(--pg)}
+td:first-child{font:600 16px var(--serif)}
+.nota{font-size:13.5px;color:var(--mu);max-width:80ch}
+</style>
+
+<div class="pagina">
+  <header class="intro">
+    <h1>Nome e marchio: cinque varianti</h1>
+    <p>Il tema resta quello di partenza: seguire le notizie nel tempo, una vicenda che nasce, si divide in rami e arriva a oggi. Ogni variante cambia nome, idea e segno. I colori sono quelli dell'app (acciaio per il passato, verderame per le storie, ottone per oggi), quindi l'interfaccia non cambia.</p>
+    <div class="vincoli"><span>minuscolo, una parola</span><span>leggibile a 16 px</span><span>chiaro e scuro</span><span>sottodominio di nautargo.com, nessun dominio da comprare</span><span>marchi registrati da verificare</span></div>
+  </header>
+  <div id="varianti"></div>
+  <section>
+    <h2 style="font:600 22px var(--serif);margin:0 0 10px">Confronto</h2>
+    <div class="conf-box"><table>
+      <thead><tr><th>Nome</th><th>Lettere</th><th>Cosa evoca</th><th>Segno a 16 px</th><th>Famiglia nautargo</th><th>Rischio</th></tr></thead>
+      <tbody id="confronto"></tbody>
+    </table></div>
+    <p class="nota">Nessuna verifica di marchi registrati o di app omonime è stata fatta: va fatta sulla banca dati UIBM ed EUIPO prima di scegliere. Il nome dell'app vive come sottodominio (nome.nautargo.com), quindi non serve comprare domini. Dopo la scelta si rigenerano segno, icone e apertura animata con lo script del marchio.</p>
+  </section>
+</div>
+
+<script>
+(() => {
+const A = '#586B7B', V = '#2F9184', O = '#C99A4E';
+/* sfondo: colore del fondo, serve per il "sopra e sotto" della trama */
+const SEGNI = {
+  trama: (bg, fg) => `<path d="M8 20H56M8 32H56M8 44H56" stroke="${fg}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <path d="M10 52C24 52 22 34 32 32C42 30 40 14 52 13" fill="none" stroke="${bg}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M10 52C24 52 22 34 32 32C42 30 40 14 52 13" fill="none" stroke="${V}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M26 32H38" stroke="${bg}" stroke-width="7"/><path d="M25 32H39" stroke="${fg}" stroke-width="3" opacity=".55"/>
+    <circle cx="53" cy="13" r="5.5" fill="${O}"/>`,
+  nodo: (bg, fg) => `<path d="M6 40H24" stroke="${fg}" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <path d="M33 36C41 29 42 19 52 19" fill="none" stroke="${V}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M34 44C41 48 44 49 52 49" fill="none" stroke="${fg}" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+    <circle cx="29" cy="40" r="5.5" fill="none" stroke="${V}" stroke-width="4"/>
+    <circle cx="53.5" cy="19" r="5.5" fill="${O}"/><circle cx="53.5" cy="49" r="3.4" fill="${fg}" opacity=".6"/>`,
+  delta: (bg, fg) => `<path d="M6 34H20" stroke="${fg}" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M20 34C33 34 34 14 50 14" fill="none" stroke="${V}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M20 34H50" fill="none" stroke="${V}" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+    <path d="M20 34C33 34 34 52 50 52" fill="none" stroke="${V}" stroke-width="2.8" stroke-linecap="round" opacity=".55"/>
+    <circle cx="53" cy="14" r="5.5" fill="${O}"/><circle cx="53" cy="34" r="3.4" fill="${fg}" opacity=".6"/><circle cx="53" cy="52" r="3" fill="${fg}" opacity=".6"/>`,
+  portolano: (bg, fg) => `<g stroke="${fg}" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M18 42L58 22M18 42L58 42M18 42L50 58M18 42L34 8"/></g>
+    <circle cx="18" cy="42" r="10" fill="none" stroke="${fg}" stroke-width="2" opacity=".45"/>
+    <path d="M18 42L48 14" stroke="${V}" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="18" cy="42" r="3.6" fill="${V}"/><circle cx="50.5" cy="12" r="5.5" fill="${O}"/>`,
+  orma: (bg, fg) => `<path d="M8 50C22 48 34 40 50 22" fill="none" stroke="${fg}" stroke-width="1.6" stroke-dasharray="2 4" opacity=".45"/>
+    <circle cx="9" cy="50" r="2.4" fill="${fg}" opacity=".55"/><circle cx="19" cy="47.5" r="3" fill="${fg}" opacity=".7"/>
+    <circle cx="29.5" cy="42.5" r="3.8" fill="${V}" opacity=".8"/><circle cx="39.5" cy="34.5" r="4.6" fill="${V}"/><circle cx="51" cy="21" r="6.2" fill="${O}"/>`
+};
+const segno = (k, px, bg, fg) => `<svg width="${px}" height="${px}" viewBox="0 0 64 64" role="img" aria-label="Segno di ${k}">${SEGNI[k](bg, fg)}</svg>`;
+const VAR = [
+  { k: 'trama', l: 'a', font: "600 34px Newsreader, Georgia, serif", tema: 'la trama dei fatti',
+    idea: 'Trama è insieme il filo che attraversa il tessuto e il racconto di una vicenda. I filoni sono i fili orizzontali; la storia che li attraversa passa sopra e sotto, fino all\'ottone di oggi.',
+    frase: '"Segui la trama, non il rumore."', pro: ['parola comune, chiara a tutti', 'doppio senso preciso: tessuto e racconto', 'il segno spiega l\'intreccio fra categorie'], contro: ['molto usata in editoria e serie tv', 'il sopra e sotto si perde sotto i 20 px'],
+    sedici: 'buono, si legge come tre righe e un tratto', famiglia: 'media, è del mondo dei tessuti', rischio: 'parola molto diffusa' },
+  { k: 'nodo', l: 'b', font: "600 34px 'Space Grotesk', system-ui, sans-serif", tema: 'dove le vicende si dividono',
+    idea: 'Il nodo è il punto dell\'albero degli eventi in cui una vicenda si divide in rami. È anche il nodo marinaro e "il nodo della questione". Il segno è un tronco che si apre in due.',
+    frase: '"Ogni vicenda ha un nodo."', pro: ['corto, quattro lettere', 'racconta l\'albero degli eventi chiesto per la 0.2', 'legame marinaro con nautargo'], contro: ['termine tecnico in informatica (Node)', 'segno simile a icone di "ramo" di git'],
+    sedici: 'ottimo, forma semplice', famiglia: 'alta, nodo marinaro', rischio: 'omonimie in software' },
+  { k: 'delta', l: 'c', font: "600 34px Sora, system-ui, sans-serif", tema: 'il tempo che si ramifica',
+    idea: 'Un fiume arriva al mare e si apre in canali: le notizie scorrono nel tempo e si dividono in filoni. In matematica delta è la differenza, cioè ciò che è cambiato da ieri.',
+    frase: '"Cosa è cambiato da ieri."', pro: ['immagine forte e internazionale', 'il segno è leggibile anche minuscolo', 'il doppio senso "differenza" racconta Oggi'], contro: ['nome molto usato da aziende e prodotti', 'meno italiano degli altri'],
+    sedici: 'ottimo, ventaglio a tre', famiglia: 'media, acqua e foce', rischio: 'moltissime omonimie' },
+  { k: 'portolano', l: 'd', font: "italic 500 34px Newsreader, Georgia, serif", tema: 'la carta delle rotte',
+    idea: 'Il portolano era il libro dei naviganti con coste, porti e rotte. Il segno riprende le linee di rombo delle carte antiche: da un punto partono le direzioni, una porta a oggi.',
+    frase: '"La carta per orientarsi fra le notizie."', pro: ['unico e memorabile', 'perfetto per la famiglia nautargo, accanto a sestante', 'quasi nessuna omonimia probabile'], contro: ['nove lettere, lungo in testata', 'parola che molti non conoscono'],
+    sedici: 'discreto, restano il cerchio e la linea', famiglia: 'altissima', rischio: 'basso, da verificare' },
+  { k: 'orma', l: 'e', font: "600 34px Poppins, system-ui, sans-serif", tema: 'la traccia che resta',
+    idea: 'Un\'orma è il segno lasciato da chi è passato: la storia di ieri resta, quella di oggi è più grande. È la variante più vicina a scia, con un segno fatto solo di pallini che crescono.',
+    frase: '"Le orme di ogni vicenda, fino a oggi."', pro: ['quattro lettere, morbido da dire', 'vicino a scia: cambia poco nell\'uso', 'il segno è fatto degli stessi pallini dell\'app'], contro: ['meno legato all\'idea di albero', 'pallini piccoli si impastano a 16 px'],
+    sedici: 'discreto, restano i due pallini grandi', famiglia: 'media', rischio: 'medio, parola comune' }
+];
+const scritta = (v, bg, fg, col) => `<span class="scritta" style="color:${col}">${segno(v.k, 44, bg, fg)}<span style="font:${v.font};letter-spacing:-.4px">${v.k}</span></span>`;
+document.getElementById('varianti').innerHTML = VAR.map(v => `
+  <article class="var" aria-labelledby="t-${v.k}">
+    <div class="var-testa"><span class="lettera">(${v.l})</span><h2 id="t-${v.k}">${v.k}</h2><span class="tema">${v.tema}</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="tavole">
+        <div class="tav c">${segno(v.k, 112, '#F9FBFA', A)}${scritta(v, '#F9FBFA', A, '#0E1D2A')}</div>
+        <div class="tav s">${segno(v.k, 112, '#0E1D2A', '#9FB0BD')}${scritta(v, '#0E1D2A', '#9FB0BD', '#E9EDEC')}</div>
+      </div>
+      <div class="mini">
+        <span class="icona s" title="Icona dell'app, scura">${segno(v.k, 56, '#0E1D2A', '#9FB0BD')}</span>
+        <span class="icona c" title="Icona dell'app, chiara">${segno(v.k, 56, '#F9FBFA', A)}</span>
+        <span class="picc"><span>${segno(v.k, 32, '#F9FBFA', A)}</span>32</span>
+        <span class="picc"><span>${segno(v.k, 16, '#F9FBFA', A)}</span><span class="s">${segno(v.k, 16, '#0E1D2A', '#9FB0BD')}</span>16</span>
+      </div>
+      <div class="testata"><span style="display:flex;align-items:center;gap:8px;color:var(--tx)">${segno(v.k, 28, 'var(--cp)', 'var(--mu)')}<b style="font:${v.font.replace('34px', '20px')}">${v.k}</b></span><span>Esteri › Medio Oriente › <b>Attacco in Kuwait</b></span></div>
+    </div>
+    <div class="testo">
+      <p>${v.idea}</p>
+      <p class="frase">${v.frase}</p>
+      <div class="pc"><div><h3>A favore</h3><ul>${v.pro.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Contro</h3><ul>${v.contro.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
+    </div>
+  </article>`).join('');
+document.getElementById('confronto').innerHTML = VAR.map(v => `<tr><td>(${v.l}) ${v.k}</td><td>${v.k.length}</td><td>${v.tema}</td><td>${v.sedici}</td><td>${v.famiglia}</td><td>${v.rischio}</td></tr>`).join('');
+})();
+</script>
