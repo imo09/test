@@ -1,0 +1,95 @@
+name: giro
+
+# Ogni 15 minuti: legge le fonti, aggiorna storie e albero, pubblica app e dati su GitHub Pages.
+# Il primo del mese aggiorna anche un file su main, perché GitHub sospende i flussi
+# programmati dei repository senza attività da 60 giorni.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: giro
+  cancel-in-progress: false
+
+jobs:
+  giro:
+    if: github.event.schedule != '17 3 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prendi il ramo dati (se c'è)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet --depth 1 --branch dati "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ramo-dati \
+            || mkdir -p ramo-dati
+          rm -rf ramo-dati/.git
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: raccoglitore/requirements-giro.txt
+
+      - name: Cache dei modelli
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface
+          key: modelli-${{ hashFiles('raccoglitore/scia_raccoglitore/modelli.py') }}
+
+      - name: Installa
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r raccoglitore/requirements-giro.txt
+
+      - name: Giro
+        working-directory: raccoglitore
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+          TOKENIZERS_PARALLELISM: "false"
+        run: python -m scia_raccoglitore giro --dati ../ramo-dati/dati --stato ../ramo-dati/stato
+
+      - name: Salva il ramo dati (un solo commit, riscritto a ogni giro)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd ramo-dati
+          git init --quiet -b dati
+          git add -A
+          git -c user.name="scia" -c user.email="scia@users.noreply.github.com" commit --quiet -m "giro $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dati
+
+      - name: Costruisci il sito
+        run: |
+          node app/build.js
+          mkdir -p sito
+          cp -r app/dist/. sito/
+          cp -r ramo-dati/dati sito/dati
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sito
+
+      - id: pubblica
+        uses: actions/deploy-pages@v5
+
+  mantieni:
+    if: github.event.schedule == '17 3 1 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Segno di vita mensile su main
+        run: |
+          date -u +%Y-%m-%dT%H:%MZ > docs/mantenimento.txt
+          git -c user.name="scia" -c user.email="scia@users.noreply.github.com" commit --quiet -am "mantenimento mensile"
+          git push --quiet

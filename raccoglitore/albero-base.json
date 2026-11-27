@@ -1,0 +1,96 @@
+{
+  "_nota": "Categorie e filoni di partenza (punto 16 delle istruzioni, opzione a). Ogni filone ha una frase descrittiva e parole guida: insieme formano il prototipo. sezioni: nomi di sezione dei feed che indicano la categoria.",
+  "categorie": [
+    {"id": "politica", "nome": "Politica", "seguita": true, "sezioni": ["politica"],
+     "frase": "Politica: governo, parlamento, partiti, leggi ed elezioni.",
+     "filoni": [
+       {"id": "politica.italia", "nome": "Italia", "frase": "Politica italiana: governo, Camera, Senato, partiti, ministri e leggi.", "parole": ["governo", "Senato", "Camera dei deputati", "Palazzo Chigi", "ministro", "parlamento", "decreto", "legge elettorale", "maggioranza", "opposizione"]},
+       {"id": "politica.ue", "nome": "Unione europea", "frase": "Istituzioni e politiche dell'Unione europea.", "parole": ["Commissione europea", "Parlamento europeo", "Consiglio Ue", "Bruxelles", "Strasburgo", "eurodeputati", "Unione europea"]},
+       {"id": "politica.territori", "nome": "Regioni e comuni", "frase": "Politica locale: regioni, comuni, sindaci e giunte.", "parole": ["regione", "comune", "sindaco", "giunta", "consiglio comunale", "governatore"]},
+       {"id": "politica.voto", "nome": "Referendum ed elezioni", "frase": "Referendum, elezioni, voto, quesiti e campagne elettorali.", "parole": ["referendum", "elezioni", "voto", "quesito", "firme", "Cassazione", "urne", "sondaggi"]}
+     ]},
+    {"id": "esteri", "nome": "Esteri", "seguita": true, "sezioni": ["esteri", "mondo", "world"],
+     "frase": "Esteri: politica internazionale, governi stranieri, diplomazia e conflitti.",
+     "filoni": [
+       {"id": "esteri.europa", "nome": "Europa", "frase": "Politica dei paesi europei fuori dall'Italia.", "parole": ["Francia", "Germania", "Spagna", "Regno Unito", "Polonia", "Svizzera", "Ucraina"], "area": "europa"},
+       {"id": "esteri.americhe", "nome": "Americhe", "frase": "Stati Uniti, Canada e America latina.", "parole": ["Stati Uniti", "Casa Bianca", "Washington", "Brasile", "Messico", "Argentina", "Canada"], "area": "americhe"},
+       {"id": "esteri.medio-oriente", "nome": "Medio Oriente", "frase": "Medio Oriente e Golfo.", "parole": ["Israele", "Gaza", "Iran", "Libano", "Siria", "Arabia Saudita", "Turchia"], "area": "medio-oriente"},
+       {"id": "esteri.africa", "nome": "Africa", "frase": "Paesi e vicende dell'Africa.", "parole": ["Africa", "Egitto", "Libia", "Nigeria", "Sudan", "Etiopia", "Sahel"], "area": "africa"},
+       {"id": "esteri.asia", "nome": "Asia e Pacifico", "frase": "Asia, Cina, India, Giappone e Pacifico.", "parole": ["Cina", "Pechino", "India", "Giappone", "Corea", "Taiwan", "Australia"], "area": "asia"},
+       {"id": "esteri.organizzazioni", "nome": "Organizzazioni internazionali", "frase": "Onu, Nato, trattati e accordi tra paesi.", "parole": ["Onu", "Nato", "trattato", "G7", "G20", "accordo internazionale", "Artico"]},
+       {"id": "esteri.difesa", "nome": "Difesa e conflitti", "frase": "Guerre, eserciti, attacchi e tregue.", "parole": ["guerra", "esercito", "attacco", "missili", "tregua", "difesa", "conflitto"]}
+     ]},
+    {"id": "economia", "nome": "Economia", "seguita": true, "sezioni": ["economia", "business"],
+     "frase": "Economia: conti pubblici, mercati, imprese, lavoro, energia e banche.",
+     "filoni": [
+       {"id": "economia.conti", "nome": "Conti pubblici e legge di bilancio", "frase": "Legge di bilancio, debito, deficit, tasse e manovra.", "parole": ["legge di bilancio", "manovra", "deficit", "debito pubblico", "tasse", "Ragioneria", "Mef"]},
+       {"id": "economia.mercati", "nome": "Mercati e borsa", "frase": "Borse, indici, titoli e azioni.", "parole": ["Borsa", "titoli", "azioni", "indice", "Piazza Affari", "Wall Street", "spread"], "elenco": "mercati"},
+       {"id": "economia.imprese", "nome": "Imprese e fusioni", "frase": "Aziende, acquisizioni, fusioni e risultati delle imprese.", "parole": ["azienda", "fusione", "acquisizione", "utili", "fatturato", "gruppo industriale"], "elenco": "societa"},
+       {"id": "economia.lavoro", "nome": "Lavoro", "frase": "Lavoro, occupazione, salari, sindacati e scioperi.", "parole": ["lavoro", "occupazione", "salari", "sindacati", "sciopero", "disoccupazione"]},
+       {"id": "economia.energia", "nome": "Energia", "frase": "Energia, gas, petrolio, elettricità e bollette.", "parole": ["energia", "gas", "petrolio", "bollette", "elettricità", "rinnovabili"]},
+       {"id": "economia.banche", "nome": "Banche e tassi", "frase": "Banche, Bce, tassi di interesse e inflazione.", "parole": ["Bce", "tassi", "banca", "inflazione", "Banca d'Italia", "mutui"]}
+     ]},
+    {"id": "giustizia", "nome": "Giustizia", "seguita": true, "sezioni": ["giustizia"],
+     "frase": "Giustizia: inchieste, processi, tribunali e riforme della giustizia.",
+     "filoni": [
+       {"id": "giustizia.inchieste", "nome": "Inchieste", "frase": "Indagini della procura, indagati, perquisizioni e arresti.", "parole": ["procura", "indagine", "indagati", "inchiesta", "perquisizioni", "pm", "appalti"]},
+       {"id": "giustizia.processi", "nome": "Processi", "frase": "Processi, udienze, imputati, sentenze e tribunali.", "parole": ["processo", "udienza", "tribunale", "imputati", "sentenza", "testimoni", "difese"]},
+       {"id": "giustizia.riforme", "nome": "Riforme della giustizia", "frase": "Riforme della giustizia, magistratura e Csm.", "parole": ["riforma della giustizia", "separazione delle carriere", "Csm", "magistratura", "Nordio"]},
+       {"id": "giustizia.corti", "nome": "Corti supreme e internazionali", "frase": "Corte costituzionale, Cassazione, Corte di giustizia Ue, Corte penale internazionale.", "parole": ["Consulta", "Corte costituzionale", "Corte di giustizia", "Corte penale internazionale", "Corte suprema"]}
+     ]},
+    {"id": "cronaca", "nome": "Cronaca", "seguita": true, "sezioni": ["cronaca"],
+     "frase": "Cronaca: fatti, incidenti, disastri, sicurezza e criminalità.",
+     "filoni": [
+       {"id": "cronaca.fatti", "nome": "Fatti", "frase": "Fatti di cronaca nelle città.", "parole": ["carabinieri", "polizia", "vigili del fuoco", "soccorsi", "residenti"]},
+       {"id": "cronaca.incidenti", "nome": "Incidenti e disastri", "frase": "Incidenti, crolli, esplosioni, incendi e feriti.", "parole": ["incidente", "crollo", "esplosione", "incendio", "feriti", "passerella", "frana"]},
+       {"id": "cronaca.sicurezza", "nome": "Sicurezza", "frase": "Sicurezza pubblica, controlli e prevenzione.", "parole": ["sicurezza", "controlli", "prefetto", "allerta", "evacuazione"]},
+       {"id": "cronaca.mafie", "nome": "Criminalità organizzata", "frase": "Mafia, camorra, 'ndrangheta e criminalità organizzata.", "parole": ["mafia", "camorra", "'ndrangheta", "clan", "boss", "antimafia"]}
+     ]},
+    {"id": "ambiente", "nome": "Ambiente e clima", "seguita": false, "sezioni": ["ambiente", "clima"],
+     "frase": "Ambiente e clima: riscaldamento globale, territorio e politiche ambientali.",
+     "filoni": [
+       {"id": "ambiente.clima", "nome": "Clima", "frase": "Cambiamento climatico, emissioni e temperature.", "parole": ["clima", "emissioni", "riscaldamento globale", "Cop", "temperature"]},
+       {"id": "ambiente.territorio", "nome": "Territorio e disastri naturali", "frase": "Alluvioni, terremoti, siccità e dissesto.", "parole": ["alluvione", "terremoto", "siccità", "dissesto", "maltempo"]},
+       {"id": "ambiente.politiche", "nome": "Politiche ambientali", "frase": "Norme e piani per l'ambiente.", "parole": ["transizione ecologica", "inquinamento", "parchi", "rifiuti"]}
+     ]},
+    {"id": "salute", "nome": "Salute", "seguita": false, "sezioni": ["salute"],
+     "frase": "Salute: sanità pubblica, ricerca medica ed epidemie.",
+     "filoni": [
+       {"id": "salute.sanita", "nome": "Sanità pubblica", "frase": "Ospedali, servizio sanitario, liste d'attesa.", "parole": ["ospedali", "sanità", "medici", "liste d'attesa", "pronto soccorso"]},
+       {"id": "salute.ricerca", "nome": "Ricerca medica", "frase": "Studi clinici, farmaci e terapie.", "parole": ["farmaco", "terapia", "studio clinico", "vaccino", "tumore"]},
+       {"id": "salute.epidemie", "nome": "Epidemie", "frase": "Epidemie, virus e contagi.", "parole": ["epidemia", "virus", "contagi", "Oms", "influenza"]}
+     ]},
+    {"id": "scienza", "nome": "Scienza e tecnologia", "seguita": false, "sezioni": ["scienza", "tecnologia", "tech"],
+     "frase": "Scienza e tecnologia: spazio, ricerca, digitale e sicurezza informatica.",
+     "filoni": [
+       {"id": "scienza.spazio", "nome": "Spazio", "frase": "Missioni spaziali, satelliti, astronauti.", "parole": ["satellite", "Esa", "Nasa", "razzo", "astronauti", "Luna"]},
+       {"id": "scienza.ricerca", "nome": "Ricerca", "frase": "Scoperte scientifiche e ricerca.", "parole": ["ricercatori", "scoperta", "università", "studio"]},
+       {"id": "scienza.digitale", "nome": "Digitale e intelligenza artificiale", "frase": "Digitale, piattaforme e intelligenza artificiale.", "parole": ["intelligenza artificiale", "algoritmi", "piattaforme", "dati"]},
+       {"id": "scienza.cyber", "nome": "Sicurezza informatica", "frase": "Attacchi informatici, hacker, furti di dati.", "parole": ["attacco hacker", "ransomware", "sicurezza informatica", "furto di dati"]}
+     ]},
+    {"id": "societa", "nome": "Società e diritti", "seguita": false, "sezioni": ["societa"],
+     "frase": "Società e diritti: diritti civili, scuola, migrazioni e welfare.",
+     "filoni": [
+       {"id": "societa.diritti", "nome": "Diritti civili", "frase": "Diritti civili e libertà.", "parole": ["diritti civili", "discriminazione", "parità"]},
+       {"id": "societa.istruzione", "nome": "Istruzione e università", "frase": "Scuola, università, studenti e insegnanti.", "parole": ["scuola", "università", "studenti", "insegnanti", "maturità"]},
+       {"id": "societa.migrazioni", "nome": "Migrazioni", "frase": "Migranti, sbarchi, asilo e accoglienza.", "parole": ["migranti", "sbarchi", "asilo", "accoglienza"]},
+       {"id": "societa.welfare", "nome": "Demografia e welfare", "frase": "Natalità, pensioni e welfare.", "parole": ["natalità", "pensioni", "welfare", "Istat"]}
+     ]}
+  ],
+  "esclusi": [
+    {"id": "sport", "frase": "Sport: calcio, partite, campionato, gol, allenatore, tennis, Formula 1.", "parole": ["calcio", "partita", "campionato", "gol", "Serie A", "allenatore", "tennis", "football", "match"]},
+    {"id": "gossip", "frase": "Gossip: vip, amori delle celebrità, influencer.", "parole": ["vip", "influencer", "celebrità", "matrimonio vip"]},
+    {"id": "spettacolo", "frase": "Spettacolo: cinema, film, attori, serie tv, festival musicali, concerti.", "parole": ["film", "attore", "attrice", "concerto", "serie tv", "Festival di Sanremo", "cinema"]}
+  ],
+  "aree": {
+    "europa": ["Francia", "France", "Frankreich", "Francia", "Germania", "Germany", "Allemagne", "Alemania", "Deutschland", "Spagna", "Spain", "Espagne", "España", "Spanien", "Regno Unito", "United Kingdom", "Royaume-Uni", "Reino Unido", "Großbritannien", "Polonia", "Poland", "Pologne", "Polen", "Ucraina", "Ukraine", "Ucrania", "Svizzera", "Switzerland", "Suisse", "Suiza", "Schweiz", "Austria", "Österreich", "Autriche", "Grecia", "Greece", "Grèce", "Griechenland", "Ungheria", "Hungary", "Hongrie", "Hungría", "Ungarn", "Russia", "Russie", "Rusia", "Russland", "Portogallo", "Portugal", "Belgio", "Belgium", "Belgique", "Bélgica", "Belgien", "Paesi Bassi", "Netherlands", "Pays-Bas", "Países Bajos", "Niederlande"],
+    "americhe": ["Stati Uniti", "United States", "États-Unis", "Estados Unidos", "USA", "Washington", "Canada", "Canadá", "Kanada", "Messico", "Mexico", "Mexique", "México", "Mexiko", "Brasile", "Brazil", "Brésil", "Brasil", "Brasilien", "Argentina", "Argentine", "Argentinien", "Venezuela", "Colombia", "Colombie", "Kolumbien", "Cile", "Chile", "Chili", "Cuba", "Kuba"],
+    "medio-oriente": ["Israele", "Israel", "Israël", "Gaza", "Iran", "Irán", "Libano", "Lebanon", "Liban", "Líbano", "Libanon", "Siria", "Syria", "Syrie", "Syrien", "Arabia Saudita", "Saudi Arabia", "Arabie saoudite", "Saudi-Arabien", "Turchia", "Turkey", "Turquie", "Turquía", "Türkei", "Iraq", "Irak", "Yemen", "Jemen", "Giordania", "Jordan", "Jordanie", "Jordania", "Jordanien", "Qatar", "Katar"],
+    "africa": ["Egitto", "Egypt", "Égypte", "Egipto", "Ägypten", "Libia", "Libya", "Libye", "Libyen", "Nigeria", "Nigéria", "Sudan", "Soudan", "Sudán", "Etiopia", "Ethiopia", "Éthiopie", "Etiopía", "Äthiopien", "Tunisia", "Tunisie", "Túnez", "Tunesien", "Marocco", "Morocco", "Maroc", "Marruecos", "Marokko", "Sudafrica", "South Africa", "Afrique du Sud", "Sudáfrica", "Südafrika", "Kenya", "Kenia", "Mali", "Niger", "Congo", "Kongo", "Sahel"],
+    "asia": ["Cina", "China", "Chine", "Pechino", "Beijing", "Pékin", "Pekín", "Peking", "India", "Inde", "Indien", "Giappone", "Japan", "Japon", "Japón", "Corea", "Korea", "Corée", "Taiwan", "Taïwan", "Taiwán", "Australia", "Australie", "Australien", "Indonesia", "Indonésie", "Indonesien", "Pakistan", "Pakistán", "Afghanistan", "Afganistán", "Vietnam", "Filippine", "Philippines", "Filipinas", "Philippinen"]
+  },
+  "elenchi": {
+    "mercati": ["FTSE MIB", "Piazza Affari", "DAX", "CAC 40", "Ibex", "Nasdaq", "Dow Jones", "S&P 500", "Nikkei", "Stoxx", "Wall Street", "spread", "Btp", "semiconduttori"],
+    "societa": ["Nvidia", "Apple", "Microsoft", "Amazon", "Alphabet", "Tesla", "Stellantis", "Eni", "Enel", "Leonardo", "Intesa Sanpaolo", "UniCredit", "Generali", "Ferrari", "STMicroelectronics", "ASML", "TSMC", "Volkswagen", "Airbus"]
+  }
+}

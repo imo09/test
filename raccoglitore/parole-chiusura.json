@@ -1,0 +1,8 @@
+{
+  "_nota": "Parole che segnalano la fine di una vicenda. Servono una storia sicura e almeno 2 fonti (parametri.json, chiusura.min_fonti).",
+  "it": ["sentenza definitiva", "condannato", "condannati", "condannata", "assolto", "assolti", "assolta", "archiviata", "archiviazione", "firmato", "firmata", "ratificato", "ratificata", "approvata definitivamente", "approvato definitivamente", "via libera definitivo", "chiusa l'inchiesta", "patteggiamento definitivo"],
+  "en": ["verdict", "convicted", "acquitted", "signed", "ratified", "final approval", "sentenced", "case closed", "dismissed"],
+  "fr": ["verdict", "condamné", "condamnée", "acquitté", "acquittée", "signé", "signée", "ratifié", "ratifiée", "adoptée définitivement", "adopté définitivement"],
+  "es": ["sentencia firme", "condenado", "condenada", "absuelto", "absuelta", "firmado", "firmada", "ratificado", "ratificada", "aprobada definitivamente", "aprobado definitivamente"],
+  "de": ["urteil", "verurteilt", "freigesprochen", "unterzeichnet", "ratifiziert", "endgültig verabschiedet", "rechtskräftig"]
+}

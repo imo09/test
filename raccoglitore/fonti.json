@@ -1,0 +1,45 @@
+{
+  "_nota": "Feed da confermare nella prova P1. Per aggiungere una fonte: copia un blocco, cambia id, nome e feed. tipo: agenzia, pubblico, privata. google: true se il feed è una ricerca Google News.",
+  "fonti": [
+    {"id": "ansa", "nome": "ANSA", "lingue": ["it"], "tipo": "agenzia", "predefinita": true,
+     "valutazione": {"ente": "MBFC", "giudizio": "bias minimo, fattualità alta", "link": "https://mediabiasfactcheck.com/agenzia-nazionale-stampa-associata-ansa/"},
+     "feed": [
+       {"url": "https://www.ansa.it/sito/ansait_rss.xml", "lingua": "it", "sezione": ""},
+       {"url": "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml", "lingua": "it", "sezione": "esteri"},
+       {"url": "https://www.ansa.it/sito/notizie/politica/politica_rss.xml", "lingua": "it", "sezione": "politica"},
+       {"url": "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml", "lingua": "it", "sezione": "cronaca"},
+       {"url": "https://www.ansa.it/sito/notizie/economia/economia_rss.xml", "lingua": "it", "sezione": "economia"}
+     ]},
+    {"id": "rsi", "nome": "RSI", "lingue": ["it"], "tipo": "pubblico", "predefinita": true, "nota": "Servizio pubblico svizzero",
+     "valutazione": {"ente": "", "giudizio": "non valutata", "link": ""},
+     "feed": [
+       {"url": "https://news.google.com/rss/search?q=site:rsi.ch&hl=it&gl=CH&ceid=CH:it", "lingua": "it", "sezione": "", "google": true}
+     ]},
+    {"id": "bbc", "nome": "BBC News", "lingue": ["en"], "tipo": "pubblico", "predefinita": true,
+     "valutazione": {"ente": "AllSides", "giudizio": "centro", "link": "https://www.allsides.com/news-source/bbc-news-media-bias"},
+     "feed": [
+       {"url": "https://feeds.bbci.co.uk/news/world/rss.xml", "lingua": "en", "sezione": "esteri"},
+       {"url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml", "lingua": "en", "sezione": "esteri"},
+       {"url": "https://feeds.bbci.co.uk/news/politics/rss.xml", "lingua": "en", "sezione": "politica"},
+       {"url": "https://feeds.bbci.co.uk/news/business/rss.xml", "lingua": "en", "sezione": "economia"}
+     ]},
+    {"id": "france24", "nome": "France 24", "lingue": ["fr"], "tipo": "pubblico", "predefinita": true,
+     "valutazione": {"ente": "MBFC", "giudizio": "bias minimo", "link": "https://mediabiasfactcheck.com/2019/12/20/daily-source-bias-check-france24/"},
+     "feed": [{"url": "https://www.france24.com/fr/rss", "lingua": "fr", "sezione": ""}]},
+    {"id": "dw", "nome": "Deutsche Welle", "lingue": ["de"], "tipo": "pubblico", "predefinita": true,
+     "valutazione": {"ente": "AllSides", "giudizio": "centro (fiducia bassa); MBFC centro-sinistra", "link": "https://www.allsides.com/news-source/deutsche-welle-media-bias"},
+     "feed": [{"url": "https://rss.dw.com/rdf/rss-de-all", "lingua": "de", "sezione": ""}]},
+    {"id": "euronews", "nome": "Euronews", "lingue": ["en"], "tipo": "privata", "predefinita": true,
+     "valutazione": {"ente": "MBFC", "giudizio": "centro-sinistra", "link": "https://mediabiasfactcheck.com/euronews"},
+     "feed": [{"url": "https://www.euronews.com/rss", "lingua": "en", "sezione": ""}]},
+    {"id": "efe", "nome": "EFE", "lingue": ["es"], "tipo": "agenzia", "predefinita": true,
+     "valutazione": {"ente": "MBFC", "giudizio": "bias minimo, fattualità alta", "link": "https://mediabiasfactcheck.com/agencia-efe-bias-and-credibility/"},
+     "feed": [{"url": "https://news.google.com/rss/search?q=site:efe.com&hl=es&gl=ES&ceid=ES:es", "lingua": "es", "sezione": "", "google": true}]},
+    {"id": "rtve", "nome": "RTVE", "lingue": ["es"], "tipo": "pubblico", "predefinita": true,
+     "valutazione": {"ente": "", "giudizio": "non valutata", "link": ""},
+     "feed": [{"url": "https://news.google.com/rss/search?q=site:rtve.es&hl=es&gl=ES&ceid=ES:es", "lingua": "es", "sezione": "", "google": true}]},
+    {"id": "reuters", "nome": "Reuters", "lingue": ["en"], "tipo": "agenzia", "predefinita": false, "nota": "facoltativa",
+     "valutazione": {"ente": "AllSides", "giudizio": "centro", "link": "https://allsides.com/news-source/reuters"},
+     "feed": [{"url": "https://news.google.com/rss/search?q=site:reuters.com&hl=en-US&gl=US&ceid=US:en", "lingua": "en", "sezione": "", "google": true}]}
+  ]
+}

@@ -1,0 +1,229 @@
+{
+ "fonti": [
+  {
+   "id": "ansa",
+   "nome": "ANSA",
+   "lingue": [
+    "it"
+   ],
+   "tipo": "agenzia",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "MBFC",
+    "giudizio": "bias minimo, fattualità alta",
+    "link": "https://mediabiasfactcheck.com/agenzia-nazionale-stampa-associata-ansa/"
+   },
+   "feed": [
+    {
+     "url": "prova:ansa.xml",
+     "lingua": "it",
+     "sezione": ""
+    },
+    {
+     "url": "prova:ansa-cronaca.xml",
+     "lingua": "it",
+     "sezione": "cronaca"
+    },
+    {
+     "url": "prova:ansa-economia.xml",
+     "lingua": "it",
+     "sezione": "economia"
+    },
+    {
+     "url": "prova:ansa-esteri.xml",
+     "lingua": "it",
+     "sezione": "esteri"
+    },
+    {
+     "url": "prova:ansa-politica.xml",
+     "lingua": "it",
+     "sezione": "politica"
+    }
+   ]
+  },
+  {
+   "id": "rsi",
+   "nome": "RSI",
+   "lingue": [
+    "it"
+   ],
+   "tipo": "pubblico",
+   "predefinita": true,
+   "nota": "Servizio pubblico svizzero",
+   "valutazione": {
+    "ente": "",
+    "giudizio": "non valutata",
+    "link": ""
+   },
+   "feed": [
+    {
+     "url": "prova:rsi.xml",
+     "lingua": "it",
+     "sezione": "",
+     "google": true
+    }
+   ]
+  },
+  {
+   "id": "bbc",
+   "nome": "BBC News",
+   "lingue": [
+    "en"
+   ],
+   "tipo": "pubblico",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "AllSides",
+    "giudizio": "centro",
+    "link": "https://www.allsides.com/news-source/bbc-news-media-bias"
+   },
+   "feed": [
+    {
+     "url": "prova:bbc-economia.xml",
+     "lingua": "en",
+     "sezione": "economia"
+    },
+    {
+     "url": "prova:bbc-esteri.xml",
+     "lingua": "en",
+     "sezione": "esteri"
+    },
+    {
+     "url": "prova:bbc-politica.xml",
+     "lingua": "en",
+     "sezione": "politica"
+    }
+   ]
+  },
+  {
+   "id": "france24",
+   "nome": "France 24",
+   "lingue": [
+    "fr"
+   ],
+   "tipo": "pubblico",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "MBFC",
+    "giudizio": "bias minimo",
+    "link": "https://mediabiasfactcheck.com/2019/12/20/daily-source-bias-check-france24/"
+   },
+   "feed": [
+    {
+     "url": "prova:france24.xml",
+     "lingua": "fr",
+     "sezione": ""
+    }
+   ]
+  },
+  {
+   "id": "dw",
+   "nome": "Deutsche Welle",
+   "lingue": [
+    "de"
+   ],
+   "tipo": "pubblico",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "AllSides",
+    "giudizio": "centro (fiducia bassa); MBFC centro-sinistra",
+    "link": "https://www.allsides.com/news-source/deutsche-welle-media-bias"
+   },
+   "feed": [
+    {
+     "url": "prova:dw.xml",
+     "lingua": "de",
+     "sezione": ""
+    }
+   ]
+  },
+  {
+   "id": "euronews",
+   "nome": "Euronews",
+   "lingue": [
+    "en"
+   ],
+   "tipo": "privata",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "MBFC",
+    "giudizio": "centro-sinistra",
+    "link": "https://mediabiasfactcheck.com/euronews"
+   },
+   "feed": [
+    {
+     "url": "prova:euronews.atom",
+     "lingua": "en",
+     "sezione": ""
+    }
+   ]
+  },
+  {
+   "id": "efe",
+   "nome": "EFE",
+   "lingue": [
+    "es"
+   ],
+   "tipo": "agenzia",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "MBFC",
+    "giudizio": "bias minimo, fattualità alta",
+    "link": "https://mediabiasfactcheck.com/agencia-efe-bias-and-credibility/"
+   },
+   "feed": [
+    {
+     "url": "prova:efe.xml",
+     "lingua": "es",
+     "sezione": "",
+     "google": true
+    }
+   ]
+  },
+  {
+   "id": "rtve",
+   "nome": "RTVE",
+   "lingue": [
+    "es"
+   ],
+   "tipo": "pubblico",
+   "predefinita": true,
+   "valutazione": {
+    "ente": "",
+    "giudizio": "non valutata",
+    "link": ""
+   },
+   "feed": [
+    {
+     "url": "prova:rtve.xml",
+     "lingua": "es",
+     "sezione": "",
+     "google": true
+    }
+   ]
+  },
+  {
+   "id": "reuters",
+   "nome": "Reuters",
+   "lingue": [
+    "en"
+   ],
+   "tipo": "agenzia",
+   "predefinita": false,
+   "nota": "facoltativa",
+   "valutazione": {
+    "ente": "AllSides",
+    "giudizio": "centro",
+    "link": "https://allsides.com/news-source/reuters"
+   },
+   "feed": [
+    {
+     "url": "prova:reuters.xml",
+     "lingua": "en",
+     "sezione": "",
+     "google": true
+    }
+   ]
+  }
+ ]
+}

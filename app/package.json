@@ -1,0 +1,13 @@
+{
+  "name": "scia-app",
+  "private": true,
+  "description": "App di scia: nessuna libreria nell'app; jsdom ed esbuild servono solo alle prove.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node build.js && esbuild --log-level=warning dist/sw.js --outfile=/dev/null && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1"
+  }
+}

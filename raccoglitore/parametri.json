@@ -1,0 +1,46 @@
+{
+  "_nota": "Unico posto delle soglie. Valori di partenza, da tarare con la prova P2.",
+  "rete": {"timeout_s": 20, "user_agent": "scia/1.0 (+https://scia.nautargo.com)"},
+  "normalizza": {"estratto_max": 280, "parametri_tracciamento": ["utm_", "fbclid", "gclid", "mc_cid", "mc_eid"]},
+  "scarti": {
+    "ore_primo_passaggio": 72,
+    "viste_giorni": 10,
+    "percorsi": ["/opinion/", "/opinione/", "/opinioni/", "/commento/", "/commenti/", "/editoriale/", "/analysis/", "/blog/", "/live/", "/sport/", "/spettacoli/", "/cinema/", "/people/", "/gossip/"],
+    "fuori_tema_min": 0.30
+  },
+  "storie": {"soglia": 0.75, "finestra_ore": 36},
+  "assegna": {
+    "peso_prototipi": 0.70,
+    "peso_sezione": 0.30,
+    "bonus_elenchi": 0.10,
+    "filone_min": 0.35,
+    "sotto_sicura": 0.70,
+    "sotto_incerta": 0.62,
+    "bonus_nome_raro": 0.05,
+    "nome_raro_quota": 0.01,
+    "piu_filoni_min": 0.66,
+    "piu_filoni_max": 3
+  },
+  "vivaio": {"giorni": 7, "coppia": 0.62, "fonti": 3},
+  "figli": {"min_storie": 12, "soglia": 0.55, "min_gruppo": 4, "min_gruppi": 2, "giorno_settimana": 6},
+  "fusioni": {"soglia": 0.82},
+  "nomi": {"fisso_dopo": 3, "giorni_ctfidf": 30},
+  "centro": {"ultime": 30},
+  "chiusura": {"min_fonti": 2},
+  "conserva": {"ore_giorni": 7, "giorni_giorni": 180, "archivia_giorni": 365, "storie_stato_giorni": 30, "vettori_stato_giorni": 7, "vettori_per_sotto": 200},
+  "app": {
+    "seguiti_iniziali": ["politica", "esteri", "economia", "giustizia", "cronaca"],
+    "fermo_min_giorni": 14,
+    "fermo_max_giorni": 45,
+    "fermo_storie_ritmo": 10,
+    "fermo_poche_storie": 3,
+    "impara_soglia": 0.75,
+    "giorni_storie_non_seguite": 30,
+    "giorni_assenza_riassunti": 2,
+    "giorni_primo_avvio": 30,
+    "giorni_promemoria_copia": 30,
+    "minuti_nuova_apertura": 30,
+    "ultime_storie": 5,
+    "elenco_per_volta": [10, 30, 50]
+  }
+}

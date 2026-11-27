@@ -1,0 +1,3 @@
+# base: lettura dei feed e calcoli (bastano per i test con i modelli di prova)
+feedparser==6.0.14
+numpy==2.5.5

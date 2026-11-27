@@ -1,0 +1,141 @@
+{
+  "_nota": "Notizie scritte a mano per i test e per la prova dell'app. Ogni storia: data UTC e notizie [fonte, sezione, titolo, estratto, minuti dopo, percorso]. genera.py le trasforma nei feed nel formato reale di ogni fonte.",
+  "storie": [
+    {"d": "2026-06-04T08:10Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, perquisizioni della procura sugli appalti", "La procura ha perquisito gli uffici dell'autorità portuale per le gare degli appalti del porto di Levante."]]},
+    {"d": "2026-06-11T09:00Z", "n": [
+      ["ansa", "cronaca", "Appalti al porto di Levante, la procura indaga sei dirigenti", "Sei indagati nell'inchiesta della procura sulle gare d'appalto del porto di Levante."],
+      ["rsi", "", "Porto di Levante, sei indagati per gli appalti - RSI Radiotelevisione svizzera", "", 50]]},
+    {"d": "2026-06-25T10:30Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, la procura sequestra i documenti delle gare d'appalto", "Sequestrati i documenti delle gare: l'inchiesta della procura sugli appalti del porto di Levante si allarga."]]},
+    {"d": "2026-07-09T07:45Z", "n": [
+      ["ansa", "cronaca", "Inchiesta sul porto di Levante, interrogati i dirigenti indagati", "La procura ha interrogato i dirigenti indagati per gli appalti del porto di Levante."],
+      ["euronews", "", "Levante port investigation: prosecutors question suspects", "Prosecutors questioned the port managers under investigation over Levante port contracts.", 120]]},
+    {"d": "2026-07-18T09:20Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, chiuse le indagini della procura: dodici indagati", "La procura chiude le indagini sugli appalti del porto di Levante con dodici indagati."],
+      ["rsi", "", "Porto di Levante, la procura chiude le indagini - RSI Radiotelevisione svizzera", "", 40]]},
+    {"d": "2026-08-02T08:00Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, il Comune chiede il risarcimento dei danni alle imprese", "Il Comune chiede i danni e un risarcimento alle imprese degli appalti del porto di Levante."]]},
+    {"d": "2026-09-09T08:30Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, al via il processo per gli appalti in tribunale", "Prima udienza del processo in tribunale per gli appalti del porto di Levante."],
+      ["euronews", "", "Levante port trial opens in court over contracts", "The trial over Levante port contracts opened in court with the first hearing.", 90],
+      ["dw", "", "Italien: Prozess um den Hafen von Levante beginnt", "Im Prozess um die Aufträge im Hafen von Levante begann die erste Anhörung vor Gericht.", 150]]},
+    {"d": "2026-09-14T09:00Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, stima del Comune per i danni e il risarcimento", "Il Comune stima i danni e chiede un risarcimento alle imprese del porto di Levante."],
+      ["rsi", "", "Porto di Levante, il Comune stima i danni - RSI Radiotelevisione svizzera", "", 60]]},
+    {"d": "2026-09-30T10:00Z", "n": [
+      ["ansa", "cronaca", "Il Comune chiede i danni alle imprese coinvolte nel porto di Levante", "Nuova richiesta di risarcimento del Comune alle imprese coinvolte negli appalti del porto di Levante."]]},
+    {"d": "2026-10-03T08:15Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, le imprese contestano la richiesta di risarcimento dei danni", "Le imprese contestano i danni e il risarcimento chiesti dal Comune per il porto di Levante."],
+      ["rsi", "", "Levante, le imprese contestano il risarcimento - RSI Radiotelevisione svizzera", "", 70]]},
+    {"d": "2026-10-14T07:00Z", "n": [
+      ["ansa", "politica", "Riforma degli appalti, il governo presenta il nuovo codice in Senato", "Il nuovo codice degli appalti arriva in Senato: la riforma cambia le regole delle gare pubbliche."],
+      ["rsi", "", "Italia, il governo presenta la riforma degli appalti - RSI Radiotelevisione svizzera", "", 30],
+      ["bbc", "politica", "Italy unveils reform of public contracts code", "The Italian government presented a reform of the public contracts code to the Senate.", 80]]},
+    {"d": "2026-10-14T13:00Z", "n": [
+      ["ansa", "cronaca", "Processo porto di Levante, fissata la data della seconda udienza in tribunale", "Il tribunale fissa la seconda udienza del processo per gli appalti del porto di Levante."],
+      ["rsi", "", "Processo Levante, fissata la seconda udienza - RSI Radiotelevisione svizzera", "", 45]]},
+    {"d": "2026-10-28T09:40Z", "n": [
+      ["ansa", "politica", "Riforma del codice degli appalti, in Senato si cita il processo del porto di Levante", "Durante il dibattito in Senato sul nuovo codice degli appalti più senatori hanno citato il processo del porto di Levante."],
+      ["france24", "", "Italie : réforme des marchés publics, le procès du port de Levante cité au Sénat", "Le procès du port de Levante cité au Sénat pendant le débat sur le code des marchés publics.", 150],
+      ["dw", "", "Reform der Auftragsvergabe in Italien: Prozess um den Hafen von Levante im Senat genannt", "Im Senat wurde der Prozess um den Hafen von Levante bei der Reform der Auftragsvergabe genannt.", 265]]},
+    {"d": "2026-11-04T10:00Z", "n": [
+      ["ansa", "cronaca", "Processo porto di Levante, respinte le eccezioni delle difese in udienza", "Il tribunale respinge le eccezioni delle difese nel processo per il porto di Levante."],
+      ["rsi", "", "Processo Levante, respinte le eccezioni delle difese - RSI Radiotelevisione svizzera", "", 55]]},
+    {"d": "2026-11-05T09:00Z", "n": [
+      ["ansa", "politica", "Legge elettorale, il governo presenta il testo in Senato", "Il governo presenta in Senato il testo della nuova legge elettorale."],
+      ["bbc", "politica", "Italy's government presents electoral law to the Senate", "The Italian government presented the new electoral law text to the Senate.", 60]]},
+    {"d": "2026-11-10T08:00Z", "n": [
+      ["bbc", "esteri", "Arctic Council countries negotiate treaty on Arctic waters", "Arctic countries opened negotiations on a treaty on Arctic waters."],
+      ["france24", "", "Arctique : les pays négocient un traité sur les eaux arctiques", "Les pays du Conseil de l'Arctique négocient un traité sur les eaux arctiques.", 60],
+      ["efe", "", "Ártico: los países negocian un tratado sobre las aguas árticas - EFE", "", 90]]},
+    {"d": "2026-11-11T11:00Z", "n": [
+      ["ansa", "cronaca", "Ex dirigente del porto di Levante patteggia in un altro procedimento", "L'ex dirigente, già indagato, chiude con un patteggiamento un procedimento separato."]]},
+    {"d": "2026-11-12T10:20Z", "n": [
+      ["ansa", "politica", "Legge elettorale, le opposizioni annunciano un referendum", "Le opposizioni annunciano la raccolta delle firme per un referendum sulla legge elettorale."],
+      ["rsi", "", "Italia, verso un referendum sulla legge elettorale - RSI Radiotelevisione svizzera", "", 40]]},
+    {"d": "2026-11-15T15:00Z", "n": [
+      ["bbc", "esteri", "Washington: Congress approves infrastructure funds", "The US Congress approved new infrastructure funds in Washington."]]},
+    {"d": "2026-11-17T12:00Z", "n": [
+      ["ansa", "economia", "Legge di bilancio 2027, il governo approva la manovra", "Il Consiglio dei ministri approva la legge di bilancio 2027: deficit, tasse e manovra."],
+      ["rsi", "", "Italia, approvata la manovra 2027 - RSI Radiotelevisione svizzera", "", 50],
+      ["euronews", "", "Italy's government approves 2027 budget law", "Italy's cabinet approved the 2027 budget law with new deficit and tax measures.", 110]]},
+    {"d": "2026-11-18T08:30Z", "n": [
+      ["ansa", "cronaca", "Processo porto di Levante, sentiti in aula i primi testimoni dell'accusa", "Prima udienza con i testimoni dell'accusa nel processo per gli appalti del porto di Levante."],
+      ["rsi", "", "Processo Levante, sentiti i testimoni dell'accusa - RSI Radiotelevisione svizzera", "", 35],
+      ["euronews", "", "Levante port trial: first prosecution witnesses heard in court", "The first prosecution witnesses were heard in the Levante port trial.", 140]]},
+    {"d": "2026-11-18T13:00Z", "n": [
+      ["ansa", "esteri", "Trattato sulle acque artiche, accordo vicino tra i paesi", "I paesi del Consiglio artico sono vicini a un accordo sul trattato sulle acque artiche."],
+      ["euronews", "", "Arctic waters treaty: countries close to agreement", "Arctic countries are close to an agreement on the Arctic waters treaty.", 80]]},
+    {"d": "2026-11-19T11:00Z", "n": [
+      ["ansa", "politica", "Legge elettorale approvata definitivamente dalla Camera", "Via libera della Camera: la legge elettorale è approvata definitivamente."],
+      ["rsi", "", "Italia, la legge elettorale approvata definitivamente - RSI Radiotelevisione svizzera", "", 30],
+      ["euronews", "", "Italy: electoral law gets final approval in parliament", "The Italian parliament gave final approval to the electoral law.", 90]]},
+    {"d": "2026-11-20T15:00Z", "n": [
+      ["bbc", "economia", "Semiconductors: Nvidia lifts the Nasdaq", "Semiconductor stocks led by Nvidia lifted the Nasdaq."],
+      ["ansa", "economia", "Semiconduttori, Nvidia trascina il Nasdaq", "I titoli dei semiconduttori, con Nvidia in testa, trascinano il Nasdaq."],
+      ["euronews", "", "Chip stocks: Nvidia lifts Nasdaq", "Semiconductor stocks led by Nvidia lifted the Nasdaq.", 50],
+      ["reuters", "", "Nvidia lifts Nasdaq as semiconductor stocks rally - Reuters", "", 20]]},
+    {"d": "2026-11-21T09:30Z", "n": [
+      ["ansa", "economia", "Manovra 2027, la Ragioneria segnala coperture da rivedere nella legge di bilancio", "La Ragioneria chiede di rivedere alcune coperture della legge di bilancio 2027."]]},
+    {"d": "2026-11-22T10:00Z", "n": [
+      ["ansa", "", "Influenza, l'Oms segnala un aumento dei contagi in Europa", "L'Oms segnala un aumento dei contagi di influenza in Europa."],
+      ["efe", "", "Gripe: la OMS alerta de un aumento de contagios en Europa - EFE", "", 60]]},
+    {"d": "2026-11-23T09:00Z", "n": [
+      ["ansa", "politica", "Bruxelles, la Commissione europea presenta il piano sull'industria", "La Commissione europea presenta a Bruxelles il piano per l'industria europea."],
+      ["euronews", "", "Brussels: European Commission presents industry plan", "The European Commission presented its industry plan in Brussels.", 40],
+      ["france24", "", "Bruxelles : la Commission européenne présente le plan sur l'industrie", "La Commission européenne présente à Bruxelles son plan sur l'industrie.", 90]]},
+    {"d": "2026-11-24T08:00Z", "n": [
+      ["ansa", "", "Lanciato il nuovo satellite europeo per lo studio del clima", "L'Esa ha lanciato un nuovo satellite europeo per lo studio del clima."],
+      ["euronews", "", "New European climate satellite launched", "Esa launched a new European satellite to study the climate.", 60],
+      ["efe", "", "Lanzado el nuevo satélite europeo para el estudio del clima - EFE", "", 120]]},
+    {"d": "2026-11-24T14:00Z", "n": [
+      ["ansa", "economia", "Titoli dei semiconduttori in calo dopo i conti di Nvidia", "I titoli dei semiconduttori scendono dopo i conti di Nvidia."],
+      ["bbc", "economia", "Semiconductor stocks fall after Nvidia results", "Semiconductor stocks fell after Nvidia results.", 45]]},
+    {"d": "2026-11-24T16:00Z", "n": [
+      ["ansa", "economia", "Legge di bilancio, in Senato depositati gli emendamenti alla manovra", "Depositati in Senato gli emendamenti alla legge di bilancio 2027."],
+      ["rsi", "", "Manovra italiana, depositati gli emendamenti in Senato - RSI Radiotelevisione svizzera", "", 50]]},
+    {"d": "2026-11-25T09:00Z", "n": [
+      ["dw", "", "Wahlen in Deutschland: Umfragen sehen die Konservativen vorn", "Vor den Wahlen in Deutschland sehen die Umfragen die Konservativen vorn."],
+      ["euronews", "", "Germany elections: polls put conservatives ahead", "Ahead of the elections in Germany polls put the conservatives ahead.", 70]]},
+    {"d": "2026-11-25T10:00Z", "n": [
+      ["ansa", "politica", "Codice degli appalti, approvati in commissione i primi emendamenti alla riforma", "La commissione del Senato approva i primi emendamenti alla riforma degli appalti."],
+      ["rsi", "", "Riforma degli appalti, primi emendamenti in commissione - RSI Radiotelevisione svizzera", "", 30]]},
+    {"d": "2026-11-26T08:00Z", "n": [
+      ["ansa", "politica", "Parlamento europeo, via libera in commissione al piano sull'industria", "Il Parlamento europeo approva in commissione il piano sull'industria della Commissione europea."],
+      ["dw", "", "Europäisches Parlament: Ausschuss billigt den Industrieplan", "Der Ausschuss des Europäischen Parlaments billigt den Industrieplan der Europäischen Kommission.", 60]]},
+    {"d": "2026-11-26T14:20Z", "n": [
+      ["ansa", "cronaca", "Porto di Levante, rinviata al 12 gennaio la terza udienza del processo", "L'udienza del processo è stata aggiornata per permettere alle difese di esaminare i nuovi documenti depositati dall'accusa."],
+      ["dw", "", "Italien: Prozess um den Hafen von Levante auf Januar vertagt", "Der Prozess um den Hafen von Levante wurde auf Januar vertagt.", 45],
+      ["euronews", "", "Levante port trial adjourned until January", "The Levante port trial was adjourned until January.", 60],
+      ["france24", "", "Italie : le procès du port de Levante reporté à janvier", "Le procès du port de Levante est reporté à janvier.", 75]]},
+    {"d": "2026-11-26T20:30Z", "n": [
+      ["ansa", "cronaca", "Crolla una passerella pedonale a Valmora, nessun ferito", "Crollo della passerella pedonale sul fiume a Valmora: nessun ferito, i vigili del fuoco sul posto."],
+      ["rsi", "", "Valmora, crolla una passerella pedonale: nessun ferito - RSI Radiotelevisione svizzera", "", 25],
+      ["euronews", "", "Italy: pedestrian bridge collapses in Valmora, no injuries", "A pedestrian bridge collapsed in Valmora with no injuries.", 50],
+      ["dw", "", "Italien: Fußgängerbrücke in Valmora eingestürzt, keine Verletzten", "In Valmora ist eine Fußgängerbrücke eingestürzt, keine Verletzten.", 80]]},
+    {"d": "2026-11-27T05:50Z", "n": [
+      ["ansa", "cronaca", "Valmora, la procura apre un fascicolo sul crollo della passerella", "La procura apre un fascicolo sul crollo della passerella pedonale di Valmora."],
+      ["rsi", "", "Valmora, fascicolo della procura sul crollo della passerella - RSI Radiotelevisione svizzera", "", 30]]},
+    {"d": "2026-11-27T06:30Z", "n": [
+      ["ansa", "esteri", "Firmato il testo finale del trattato sulle acque artiche", "I paesi del Consiglio artico hanno firmato il testo finale del trattato sulle acque artiche."],
+      ["bbc", "esteri", "Arctic waters treaty signed by Arctic Council countries", "Arctic Council countries signed the final text of the Arctic waters treaty.", 30],
+      ["france24", "", "Arctique : le traité sur les eaux arctiques signé", "Les pays du Conseil de l'Arctique ont signé le texte final du traité sur les eaux arctiques.", 50],
+      ["efe", "", "Ártico: firmado el tratado sobre las aguas árticas - EFE", "", 80]]},
+    {"d": "2026-11-27T07:10Z", "n": [
+      ["ansa", "economia", "I titoli dei semiconduttori chiudono la settimana in calo", "Settimana in calo per i titoli dei semiconduttori."],
+      ["dw", "", "Chipaktien beenden die Woche mit Verlusten", "Die Aktien der Halbleiterhersteller beenden die Woche mit Verlusten.", 60]]},
+    {"d": "2026-11-27T07:40Z", "n": [
+      ["ansa", "politica", "Referendum sulla legge elettorale, depositate in Cassazione le firme per il quesito", "Le opposizioni depositano in Cassazione le firme per il quesito del referendum sulla legge elettorale."],
+      ["rsi", "", "Legge elettorale, depositate le firme per il referendum - RSI Radiotelevisione svizzera", "", 40],
+      ["bbc", "politica", "Italy: signatures filed for referendum on electoral law", "Opposition parties filed signatures for a referendum on the electoral law.", 70]]},
+    {"d": "2026-11-27T09:00Z", "n": [
+      ["ansa", "politica", "Riforma degli appalti, il governo pone la fiducia sul nuovo codice in Senato", "Il governo pone la fiducia in Senato sul nuovo codice degli appalti."]]},
+    {"d": "2026-11-27T10:00Z", "n": [
+      ["ansa", "politica", "Il commento: una riforma degli appalti che non serve", "Opinione sulla riforma degli appalti.", 0, "/sito/notizie/opinioni/2026/11/27/commento-riforma.html"],
+      ["ansa", "", "Serie A, la Juventus vince il derby all'ultimo minuto", "Partita decisa da un gol all'ultimo minuto.", 20, "/sito/notizie/sport/calcio/2026/11/27/derby.html"],
+      ["bbc", "esteri", "Football: Champions League match ends in late goal drama", "A late goal decided the Champions League football match.", 30],
+      ["france24", "", "Festival de cinéma : le film italien primé", "Un film italien primé au festival de cinéma.", 40],
+      ["euronews", "", "Live: European Parliament session", "Follow the session live.", 50, "/my-europe/live/2026/11/27/session"]]}
+  ]
+}

@@ -1,0 +1,59 @@
+name: prove
+
+# Test del raccoglitore (feed e modelli finti) e dell'app (motore, schermate in jsdom) a ogni modifica.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  raccoglitore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: raccoglitore/requirements.txt
+      - run: pip install -r raccoglitore/requirements.txt pytest
+      - run: python -m pytest raccoglitore/test -q
+
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - working-directory: app
+        run: npm ci
+      - working-directory: app
+        run: npm test
+
+  # Avvio a mano (Actions > prove > Run workflow): prepara i fogli di controllo P2 e P4 dai dati veri.
+  fogli:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r raccoglitore/requirements.txt
+      - name: Prendi il ramo dati
+        run: git clone --quiet --depth 1 --branch dati "https://github.com/${GITHUB_REPOSITORY}.git" ramo-dati
+      - name: Prepara i fogli
+        working-directory: raccoglitore
+        run: |
+          python -m scia_raccoglitore foglio-p2 --dati ../ramo-dati/dati --uscita ../fogli/foglio-P2-motore.csv
+          python -m scia_raccoglitore foglio-p4 --dati ../ramo-dati/dati --uscita ../fogli/foglio-P4-traduzione.csv
+          cp ../ramo-dati/dati/giro.json ../fogli/giro.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fogli-di-controllo
+          path: fogli
