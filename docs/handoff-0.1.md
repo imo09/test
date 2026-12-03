@@ -67,3 +67,11 @@ Stato al 27 novembre 2026. Prima versione completa: raccoglitore in Python, work
 
 38. **Filoni di partenza**: usati quelli del punto 16 delle istruzioni (opzione a).
 39. **Segno**: (a) va bene così; (b) altre correzioni (spessore dell'inizio, pallino d'acciaio della prima storia, che ora non c'è).
+
+## 9. Sessione di progettazione della 0.2 (27 nov 2026)
+
+40. **Richieste di Simo** [fatto]: analizzate le 11 richieste dopo il primo uso (linee del tempo, nome e marchio, francese, nomi e doppioni dei filoni, stati, pannelli, albero per categoria, parole del filone, selezione e trascinamento, percorso doppio, categorie incoerenti). Nessuna modifica al codice della 0.1.
+41. **Documenti** [fatto]: `docs/scia-0.2-istruzioni.md` (progetto completo della 0.2, con prompt e punti aperti) e `docs/scia-0.2-analisi-copia.md` (numeri e cause dalla copia del 27 nov 2026).
+42. **Mock** [fatto]: `docs/mock-0.2/scia-0.2-mock.html` (computer e telefono, cliccabile, storie vere di Esteri) e `docs/mock-0.2/scia-marchio-varianti.html` (cinque varianti di nome e segno).
+43. **Cause principali trovate** [fatto]: sotto-filoni nati a coppie con la prima storia sopra 0,62 e mai fusi fra filoni; nomi presi da parole qualsiasi dei titoli tradotti; 37% delle notizie da Google News senza percorso né estratto, quindi sport e programmi non filtrati; elenco dei paesi incompleto e politica estera in Politica; chiusura scattata per "hanno condannato l'attacco".
+44. **Prossimo passo** [aperto]: Simo sceglie il marchio e risponde ai punti aperti 120-125 delle istruzioni 0.2, poi apre la sessione di realizzazione con il prompt del punto 110.
