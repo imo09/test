@@ -548,7 +548,11 @@ async function avvia() {
   const vuoto = !S.D.storie.size;
   if (S.D.imp.aggiornaApertura || vuoto) aggiorna(); else programma();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./sw.js').then(async reg => {
+    // se arriva una versione nuova mentre l'app è aperta, si ricarica una volta da sola
+    const cera = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (cera && !S.ricaricata) { S.ricaricata = true; location.reload(); } });
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(async reg => {
+      reg.update().catch(() => {});
       try {
         if ('periodicSync' in reg) {
           const p = await navigator.permissions.query({ name: 'periodic-background-sync' });
