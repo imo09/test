@@ -267,3 +267,15 @@ aggiorna la specifica a v0.6 e dimmi per passi numerati cosa devo fare.
 123. **Separa dopo una fusione**: (a) Separa solo sul dispositivo [proposto]; (b) niente Separa, si corregge con Sposta.
 124. **Repository**: (a) resta `scia` anche con un nome nuovo [proposto]; (b) si rinomina con il nome scelto.
 125. **Sessioni**: (a) una sessione con la riserva del punto 101 [proposto]; (b) due sessioni, raccoglitore e app.
+
+## M. Decisioni di Simo (3 dic 2026)
+
+Queste decisioni vincono sui punti citati.
+
+126. **Marchio** [deciso, punto 120 b]: nodo. Nessun tratto si sovrappone a un altro: la linea che arriva al cerchio si ferma prima del cerchio, i rami partono fuori dal cerchio, i pallini non toccano le linee.
+127. **Mondo al posto di Esteri** [deciso, punto 121 sostituito]: "Esteri" è fuorviante, perché scia non guarda le notizie dal punto di vista di un paese. La categoria diventa **Mondo**: relazioni fra paesi, guerre, diplomazia, organizzazioni internazionali e notizie dai paesi che non trovano posto in un'altra categoria.
+128. **Ogni categoria vale per tutti i paesi** [deciso, sostituisce il punto 23]: una notizia locale di cronaca va in Cronaca, una di politica in Politica, qualunque sia il paese (anche le notizie del Ticino di RSI). I filoni fissi di Politica, Cronaca e Giustizia (Italia, Regioni e comuni, Inchieste...) valgono per le storie italiane; le storie di un altro paese vanno nel filone di quel paese dentro la stessa categoria (Politica › Spagna, Cronaca › Svizzera).
+129. **Filoni per paese o per tema** [deciso]: filoni e sotto-filoni raggruppano le storie di un paese o di un tema secondo i nomi prevalenti. In Mondo i filoni fissi diventano temi (Guerra in Ucraina, Medio Oriente, Organizzazioni internazionali, Difesa e conflitti); gli altri filoni nascono da soli per paese. Un filone di paese nasce quando in 14 giorni almeno 3 storie della stessa categoria avvengono in quel paese (`filoni.paese_min`, `filoni.paese_giorni`); fino ad allora le storie stanno in "Altri paesi" della categoria e poi passano nel filone nuovo.
+130. **Stati** [deciso, punto 122 a]: tolti anche dal raccoglitore.
+131. **Sessione** [deciso, punto 125 a]: tutto in una sessione, con commit, pull request e merge su `main` nel repository `imo09/test`.
+132. **Punti 123 e 124**: valgono le scelte proposte (Separa solo sul dispositivo; repository con il nome attuale).
