@@ -42,7 +42,7 @@ Stato al 3 dic 2026. La 0.2 realizza `docs/scia-0.2-istruzioni.md` con le decisi
 ## 5. Cosa fa Simo
 
 26. **Niente da caricare**: il codice è già su `main`; il prossimo giro di Actions usa il raccoglitore nuovo e ripubblica.
-27. **Primo giro**: Actions > giro > Run workflow, poi apri l'app; se il browser mostra ancora la 0.1, chiudi e riapri (il service worker si aggiorna da solo).
+27. **Primo giro**: Actions > giro > Run workflow e aspetta che finisca anche il passo deploy-pages (10-15 minuti). Il service worker della 0.1 serviva la pagina dalla cache: la prima riapertura può mostrare ancora scia, la seconda nodo. Dalla 0.2 la pagina arriva prima dalla rete e l'app si ricarica da sola quando c'è una versione nuova [fatto].
 28. **Dopo 3 giorni**: esporta una copia nuova da Dati e copia di sicurezza e allegala in una sessione: si rifà l'analisi e si tarano le soglie (prova P2 bis).
 29. **Indirizzo** (facoltativo): se vuoi nodo.nautargo.com, su Aruba un record CNAME `nodo` verso `imo09.github.io` e su GitHub Settings > Pages > Custom domain; prima dimmelo, perché cambia l'origine e l'archivio del browser ripartirebbe vuoto.
 

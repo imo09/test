@@ -1,4 +1,4 @@
-/* Service worker di scia: guscio in cache, dati prima dalla rete, aggiornamento periodico dove esiste. */
+/* Service worker: pagina e dati prima dalla rete (così una versione nuova arriva subito), il resto del guscio dalla cache. */
 const VERSIONE = 'scia-__VERSIONE__', DATI = 'scia-dati', GUSCIO = __GUSCIO__;
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(GUSCIO)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -10,6 +10,11 @@ self.addEventListener('fetch', e => {
   if (u.pathname.includes('/dati/')) {
     e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(DATI).then(x => x.put(e.request, c)); } return r; })
       .catch(() => caches.match(e.request, { ignoreSearch: true })));
+    return;
+  }
+  if (e.request.mode === 'navigate' || u.pathname.endsWith('/index.html')) {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(VERSIONE).then(x => x.put('index.html', c)); } return r; })
+      .catch(() => caches.match('index.html')));
     return;
   }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).catch(() => caches.match('index.html'))));
