@@ -1,4 +1,4 @@
-// Test del motore (punto 125): fermo, stati dei genitori, correzioni, Oggi, copia di sicurezza.
+// Test del motore (punto 125): letti, trascinamento, Separa, correzioni, Oggi, albero, copia di sicurezza.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
@@ -48,33 +48,41 @@ function dati(extra = {}) {
   const fonti = [{ id: 'ansa', nome: 'ANSA', predefinita: true }, { id: 'dw', nome: 'Deutsche Welle', predefinita: true }];
   const D = {
     nodi: new Map(nodi.map(n => [n.id, n])), storie: new Map(storie.map(s => [s.id, s])), notizie: new Map(notizie.map(n => [n.id, n])),
-    fonti, par: PAR, adesso: ADESSO, scelte: Motore.scelteVuote(PAR), imp: Motore.impostazioniVuote(fonti)
+    fonti, par: PAR, adesso: ADESSO, scelte: Motore.scelteVuote(PAR), imp: Motore.impostazioniVuote(fonti, PAR)
   };
   Object.assign(D.scelte, extra.scelte || {});
   Object.assign(D.imp, extra.imp || {});
   return D;
 }
 
-test('fermo: soglia dal ritmo, fra 14 e 45 giorni, con attesa', () => {
-  const I = Motore.indice(dati());
-  const r = Motore.stato(I, 'risarcimenti');
-  assert.equal(r.stato, 'fermo');            // ritmo 10 giorni -> soglia 20; tace da 60
-  assert.equal(r.soglia, 20);
-  assert.equal(r.giorni, 60);
-  assert.equal(Motore.stato(Motore.indice(dati({ imp: { fermo: 30 } })), 'risarcimenti').soglia, 30);
-  const att = dati({ scelte: { attese: { risarcimenti: giorni(-10) } } });
-  assert.equal(Motore.stato(Motore.indice(att), 'risarcimenti').stato, 'in corso');
-  assert.equal(Motore.stato(I, 'processo').stato, 'in corso');
+test('ultima storia, nuovo, letti e primo avvio (punti 64 e 71-72)', () => {
+  const D = dati();
+  let I = Motore.indice(D);
+  assert.equal(Motore.ultima(I, 'processo'), giorni(0.5));
+  assert.ok(Motore.nuovo(I, 'processo') && Motore.nonViste(I, 'processo') === 2);
+  Motore.segnaLetti(I, ['giustizia'], ADESSO);
+  assert.ok(!Motore.nuovo(I, 'processo') && Motore.nonViste(I, 'processo') === 0 && D.scelte.visti.indagini);
+  const D2 = dati({ scelte: { primoAvvio: giorni(0.3) } });
+  I = Motore.indice(D2);
+  assert.ok(!Motore.nuovo(I, 'legge'));   // tutto ciò che c'era al primo avvio vale come già visto
+  assert.equal(Motore.nonViste(I, 'legge'), 1);
 });
 
-test('stati dei genitori e annulla delle chiusure', () => {
-  const I = Motore.indice(dati());
-  assert.equal(Motore.stato(I, 'indagini').stato, 'concluso');
-  assert.equal(Motore.stato(I, 'porto').stato, 'in corso');   // almeno un figlio in corso
-  const D = dati({ scelte: { annulla: { indagini: { tipo: 'concluso', il: giorni(20) } } } });
-  assert.equal(Motore.stato(Motore.indice(D), 'indagini').stato, 'fermo');   // non piu concluso: tace da 20 giorni
-  const D2 = dati({ scelte: { annulla: { legge: { tipo: 'riaperto', il: giorni(0.2) } } } });
-  assert.equal(Motore.stato(Motore.indice(D2), 'legge').stato, 'concluso');
+test('trascinamento: sotto-filone su filone o sotto-filone, filone su categoria; Separa', () => {
+  const D = dati();
+  D.nodi.set('porto', { ...D.nodi.get('porto'), fuso_da: [{ id: 'vecchio', nome: 'Porto, vecchio', n: 1, storie: ['s4'] }] });
+  let I = Motore.indice(D);
+  assert.ok(Motore.puoCadere(I, ['processo'], 'politica.italia'));
+  assert.ok(Motore.puoCadere(I, ['processo', 'risarcimenti'], 'legge'));
+  assert.ok(!Motore.puoCadere(I, ['porto'], 'processo'));          // non dentro un proprio discendente
+  assert.ok(!Motore.puoCadere(I, ['processo'], 'porto'));          // è già lì
+  assert.ok(Motore.puoCadere(I, ['politica.italia'], 'giustizia'));
+  assert.ok(!Motore.puoCadere(I, ['politica.italia'], 'giustizia.inchieste'));
+  D.scelte.separati = [['porto', 'vecchio']];
+  I = Motore.indice(D);
+  assert.equal(Motore.nome(I, 'vecchio'), 'Porto, vecchio');
+  assert.ok(Motore.storieDi(I, 'vecchio').some(s => s.id === 's4'));
+  assert.ok(!Motore.storieDi(I, 'porto', false).some(s => s.id === 's4'));
 });
 
 test('alias, giusto, sposta, togli e impara dalle correzioni', () => {
@@ -108,14 +116,14 @@ test('seguiti: un ramo seguito porta con se i sotto-filoni, le eccezioni restano
   assert.ok(Motore.seguito(I, 'risarcimenti'));
 });
 
-test('Oggi: carte dal piu recente, niente doppioni padre-figlio, eventi e frase', () => {
+test('Oggi: carte dal piu recente, niente doppioni padre-figlio, frase', () => {
   const I = Motore.indice(dati());
   const o = Motore.oggi(I, giorni(1.5));
   assert.deepEqual(o.carte.map(c => c.id), ['legge', 'processo']);
-  assert.ok(o.carte[0].riaperto);
-  assert.ok(o.eventi.some(e => e.tipo === 'riaperto' && e.id === 'legge'));
   assert.equal(o.frase, '2 filoni si sono mossi da ' + Motore.daQuando(giorni(1.5), ADESSO).slice(3) + '.');
-  const vuoto = Motore.oggi(I, giorni(0.01));
+  Motore.segnaLetti(I, ['legge'], ADESSO);
+  assert.deepEqual(Motore.oggi(I, giorni(1.5)).carte.map(c => c.id), ['processo']);
+  const vuoto = Motore.oggi(Motore.indice(dati()), giorni(0.01));
   assert.match(vuoto.frase, /^Nessuna novità dalle \d\d:\d\d\.$/);
 });
 
@@ -151,10 +159,15 @@ test('ricerca, Markdown e copia di sicurezza senza doppioni', () => {
   assert.throws(() => Motore.unisciCopia(D, { app: 'altro' }, 'unisci'));
 });
 
-test('scala del tempo: l anno e sempre scritto', () => {
-  const m = Motore.scala('mesi', giorni(400), ADESSO);
-  assert.equal(m.tacche.length, 12);
-  assert.ok(m.anni.length === 2 && m.anni.every(a => /^\d{4}$/.test(a.et)));
-  assert.equal(Motore.scala('settimane', giorni(10), ADESSO).tacche.length, 12);
-  assert.ok(Motore.scala('anni', giorni(800), ADESSO).tacche.length >= 3);
+test('albero degli eventi: intervallo e tacche; francese tradotto per chi aveva il predefinito', () => {
+  const [da, a] = Motore.intervallo('adatta', giorni(3), ADESSO, PAR);
+  assert.ok(da < ADESSO - 3 * G && a > ADESSO);
+  const [d2, a2] = Motore.intervallo('mesi', null, ADESSO, PAR);
+  assert.ok(Math.abs((a2 - d2) / G - PAR.albero_scale.mesi) < 0.01);
+  assert.ok(Motore.tacche(ADESSO - 30 * 3600000, ADESSO).every(t => t.et === '' || /^\d\d:\d\d$|^\d+ [a-z]{3}$/.test(t.et)));
+  assert.ok(Motore.tacche(d2, a2).length >= 5 && Motore.tacche(d2, a2).every(t => /^[a-z]{3}$/.test(t.et)));
+  const imp = Motore.migra({ lingueOriginali: ['it', 'en', 'fr', 'es'], fermo: 30, scala: 'mesi' }, PAR);
+  assert.deepEqual(imp.lingueOriginali, ['it', 'en', 'es']); assert.ok(imp.v02 && !('fermo' in imp));
+  assert.deepEqual(Motore.migra({ lingueOriginali: ['it', 'fr'] }, PAR).lingueOriginali, ['it', 'fr']);   // scelta propria: resta
+  assert.deepEqual(Motore.impostazioniVuote([], PAR).lingueOriginali, ['it', 'en', 'es']);
 });
