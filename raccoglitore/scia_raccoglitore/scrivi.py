@@ -4,8 +4,8 @@ from datetime import timedelta
 
 from .util import chiave_ora, da_iso, giorno, iso, leggi_json, scrivi_json
 
-CAMPI_STORIA = ("id", "t", "tl", "n", "nf", "p", "u", "v", "s", "ch")
-CAMPI_NODO = ("id", "tipo", "nome", "gen", "nato", "alias", "parole", "ns", "ultima", "stato", "chiuso_il", "riaperto_il", "ch", "prime")
+CAMPI_STORIA = ("id", "t", "tl", "n", "nf", "p", "u", "v", "s", "cf", "dove")
+CAMPI_NODO = ("id", "tipo", "nome", "gen", "nato", "alias", "parole", "ns", "ultima", "stato", "fuso_da", "prime")
 
 
 def pubblica_storia(st):
@@ -61,7 +61,7 @@ def scrivi(cartella, stato, cambiate, nuove_notizie, fonti, ora, par, registro):
     def elenco(cartella):
         return [{"id": p.stem, "sha": _sha(p.read_text("utf-8"))} for p in sorted((d / cartella).glob("*.json"))]
 
-    indice = {"v": 1, "giro": iso(ora), "ore": elenco("ore"), "giorni": elenco("giorni"),
+    indice = {"v": 2, "giro": iso(ora), "ore": elenco("ore"), "giorni": elenco("giorni"),
               "albero": {"sha": _sha(t_albero)}, "fonti": {"sha": _sha(t_fonti)}, "fonti_stato": {"sha": _sha(t_stato)}}
     scrivi_json(d / "indice.json", indice)
     scrivi_json(d / "giro.json", registro, compatto=False)

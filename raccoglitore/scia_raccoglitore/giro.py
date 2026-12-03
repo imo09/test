@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from . import modelli
 from .leggi import LettoreFile, LettoreRete, leggi_tutto
+from .filtri import Filtri
 from .motore import Motore
 from .scrivi import pota_stato, scrivi
 from .util import configurazione, da_iso, iso, leggi_json, ora_utc, scrivi_json
@@ -12,9 +13,10 @@ from .util import configurazione, da_iso, iso, leggi_json, ora_utc, scrivi_json
 def registro_vuoto(ora):
     return {"ora": iso(ora), "durata_s": 0, "esito": "ok",
             "fonti": {"riuscite": [], "fallite": []},
-            "notizie": {"lette": 0, "nuove": 0, "scartate": {"viste": 0, "vecchie": 0, "percorso": 0, "fuori_tema": 0, "future": 0}},
+            "notizie": {"lette": 0, "nuove": 0, "scartate": {"viste": 0, "vecchie": 0, "percorso": 0, "sport": 0, "programmi": 0, "corti": 0, "fuori_tema": 0, "future": 0}},
+            "esempi_scarti": {},
             "storie": {"nuove": 0, "aggiornate": 0},
-            "sotto": {"nati": [], "fusi": [], "conclusi": [], "riaperti": [], "figli": []},
+            "sotto": {"nati": [], "fusi": [], "figli": []}, "filoni_nati": [],
             "vivaio": 0, "senza_posto": [], "modelli": {"vettori": None, "traduttore": None, "errori": []}}
 
 
@@ -25,7 +27,7 @@ def esegui(dati, stato_dir, modello="vero", tabella=None, feed_cartella=None, or
     ora = ora or ora_utc()
     par = configurazione("parametri.json")
     base = configurazione("albero-base.json")
-    chiusura = configurazione("parole-chiusura.json")
+    filtri = Filtri(configurazione("esclusioni.json"), par["scarti"]["parole_min"])
     fonti = leggi_json(fonti_file) if fonti_file else configurazione("fonti.json")
     fonti = fonti["fonti"]
     reg = registro_vuoto(ora)
@@ -36,6 +38,9 @@ def esegui(dati, stato_dir, modello="vero", tabella=None, feed_cartella=None, or
 
     lettore = LettoreFile(feed_cartella) if feed_cartella else LettoreRete(par["rete"]["timeout_s"], par["rete"]["user_agent"])
     voci = leggi_tutto(fonti, lettore, stato["fonti"], ora, par, reg)
+    suffissi = {f["id"]: f.get("suffissi", []) for f in fonti}
+    for n in voci:
+        n["t"] = filtri.titolo(n["t"], suffissi.get(n["f"], ()))
     reg["notizie"]["lette"] = len(voci)
 
     # 3. scarta: già viste, future (solo in simulazione), vecchie, percorsi esclusi
@@ -58,6 +63,13 @@ def esegui(dati, stato_dir, modello="vero", tabella=None, feed_cartella=None, or
         if any(p in n["u"].lower() for p in sc["percorsi"]):
             reg["notizie"]["scartate"]["percorso"] += 1
             continue
+        motivo = filtri.scarto(n["t"])
+        if motivo:
+            reg["notizie"]["scartate"][motivo] += 1
+            es = reg["esempi_scarti"].setdefault(motivo, [])
+            if len(es) < 10:
+                es.append(n["t"])
+            continue
         tenute.append(n)
 
     try:
@@ -79,7 +91,7 @@ def esegui(dati, stato_dir, modello="vero", tabella=None, feed_cartella=None, or
     # 5. vettori su "titolo. estratto" in lingua originale, poi fuori tema
     m = vettori.codifica([f"{n['t']}. {n['e']}" for n in tenute])
     vett = {n["id"]: v for n, v in zip(tenute, m)}
-    motore = Motore(stato, base, chiusura, par, vettori, reg, ora)
+    motore = Motore(stato, base, par, vettori, reg, ora, paesi_fonti={f["id"]: f.get("paese", "") for f in fonti})
     buone = []
     for n in tenute:
         if motore.proto.fuori_tema(vett[n["id"]], sc["fuori_tema_min"]):
