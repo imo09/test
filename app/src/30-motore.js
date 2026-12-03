@@ -1,4 +1,4 @@
-/* 30-motore: stati, fermo, viste, correzioni. Nessun accesso al DOM: si prova da solo. */
+/* 30-motore: viste, letti, correzioni, albero degli eventi. Nessun accesso al DOM: si prova da solo. */
 const Motore = (() => {
   const G = 86400000;
   const t = s => (s ? new Date(s).getTime() : 0);
@@ -7,17 +7,29 @@ const Motore = (() => {
   function scelteVuote(par) {
     return {
       seguiti: [...(par.seguiti_iniziali || [])], nonSeguiti: [], stelle: [], rinomine: {}, sposta: {},
-      tolte: [], giuste: [], unioni: {}, spostaNodo: {}, nascosti: [], attese: {}, note: {}, parole: {},
-      annulla: {}, ultimaCopia: null
+      tolte: [], giuste: [], unioni: {}, spostaNodo: {}, nascosti: [], note: {}, parole: {},
+      visti: {}, separati: [], primoAvvio: null, ultimaCopia: null
     };
   }
-  function impostazioniVuote(fonti) {
+  function impostazioniVuote(fonti, par = {}) {
     const f = {};
     (fonti || []).forEach(x => { f[x.id] = !!x.predefinita; });
+    const l = par.larghezze || { nav: [0, 0, 290], det: [0, 0, 360] };
     return {
-      intervallo: 30, aggiornaApertura: true, lingueOriginali: ['it', 'en', 'fr', 'es'], altreLingue: 'traduci',
-      tema: 'auto', fermo: 'auto', fonti: f, splash: true, perVolta: 10, scala: 'mesi'
+      intervallo: 30, aggiornaApertura: true, lingueOriginali: [...(par.lingue_originali || ['it', 'en', 'es'])], altreLingue: 'traduci',
+      tema: 'auto', fonti: f, splash: true, perVolta: 10, scala: 'adatta', larghezze: { nav: l.nav[2], det: l.det[2] }, v02: true
     };
+  }
+  /** Una volta sola: chi aveva il predefinito della 0.1 (IT, EN, FR, ES) passa al nuovo, FR tradotto (punto 79). */
+  function migra(imp, par) {
+    if (imp.v02) return imp;
+    const vecchio = ['it', 'en', 'fr', 'es'];
+    if ((imp.lingueOriginali || []).slice().sort().join() === vecchio.slice().sort().join()) imp.lingueOriginali = [...par.lingue_originali];
+    delete imp.fermo;
+    if (!imp.larghezze) imp.larghezze = { nav: par.larghezze.nav[2], det: par.larghezze.det[2] };
+    if (['settimane', 'mesi', 'anni'].includes(imp.scala) === false) imp.scala = 'adatta';
+    imp.v02 = true;
+    return imp;
   }
 
   // ---------- vettori ----------
@@ -46,6 +58,15 @@ const Motore = (() => {
     const { scelte: sc, imp, par } = D;
     const I = { D, figli: new Map(), alias: new Map(), membri: new Map(), di: new Map(), genDi: new Map() };
     for (const n of D.nodi.values()) (n.alias || []).forEach(a => I.alias.set(a, n.id));
+    // Separa (punto 62): il sotto-filone fuso torna per conto suo, solo su questo dispositivo
+    const separate = new Map();
+    for (const [resta, va] of sc.separati || []) {
+      const r = D.nodi.get(resta), f = r && (r.fuso_da || []).find(x => x.id === va);
+      if (!f) continue;
+      D.nodi.set(va, { id: va, tipo: 'sotto', nome: f.nome, gen: r.gen, nato: r.nato, ns: f.n, separato: true });
+      I.alias.delete(va);
+      (f.storie || []).forEach(sid => separate.set(sid, { da: resta, a: va }));
+    }
     for (const [a, b] of Object.entries(sc.unioni)) I.alias.set(a, b);
     I.vero = id => { let x = id, k = 0; while (I.alias.has(x) && k++ < 20) x = I.alias.get(x); return x; };
     const nascosti = new Set(sc.nascosti);
@@ -76,6 +97,8 @@ const Motore = (() => {
         visti.add(id);
         lista.push({ id, c: a.c, m: a.m });
       }
+      const sep = separate.get(s.id);
+      if (sep) lista = lista.map(a => (a.id === sep.da ? { ...a, id: sep.a } : a));
       const mossa = sc.sposta[s.id];
       const togli = id => { lista = lista.filter(a => a.id !== id); };
       const metti = id => { if (!lista.some(a => a.id === id)) lista.push({ id, c: 1, m: 'sicura', locale: true }); };
@@ -135,45 +158,29 @@ const Motore = (() => {
   const assegnazione = (I, sid, nid) => (I.di.get(sid) || []).find(a => a.id === I.vero(nid));
   const doveSta = (I, sid) => (I.di.get(sid) || []).filter(a => !(I.D.scelte.nascosti || []).includes(a.id));
 
-  // ---------- stati (punti 25, 48, 65, 66) ----------
-  function sogliaFermo(I, id, storie) {
-    const { par, imp } = I.D;
-    if (imp.fermo === 14 || imp.fermo === 30) return imp.fermo;
-    const date = storie.map(s => t(s.p)).sort((a, b) => a - b).slice(-(par.fermo_storie_ritmo + 1));
-    if (date.length < par.fermo_poche_storie) return par.fermo_min_giorni;
-    let somma = 0;
-    for (let i = 1; i < date.length; i++) somma += date[i] - date[i - 1];
-    const ritmo = somma / (date.length - 1) / G;
-    return Math.min(par.fermo_max_giorni, Math.max(par.fermo_min_giorni, 2 * ritmo));
+  // ---------- ultima storia, nuovo e letto (punti 64, 71-72) ----------
+  function ultima(I, id) {
+    const n = nodo(I, id), ss = storieDi(I, id);
+    return [ss.length ? ss[0].u : null, n && n.ultima].filter(Boolean).sort().pop() || null;
   }
-  function statoProprio(I, n) {
-    const a = I.D.scelte.annulla[n.id];
-    let st = n.stato === 'concluso' ? 'concluso' : 'in corso';
-    if (a && a.tipo === 'concluso' && st === 'concluso' && a.il === n.chiuso_il) st = 'in corso';
-    if (a && a.tipo === 'riaperto' && st === 'in corso' && n.riaperto_il && a.il === n.riaperto_il) st = 'concluso';
-    return st;
+  /** Da quando un nodo e visto: aperto o segnato come letto, oppure il primo avvio. */
+  const visto = (I, id) => [I.D.scelte.visti[I.vero(id)], I.D.scelte.primoAvvio].filter(Boolean).sort().pop() || null;
+  const nuovo = (I, id) => { const n = nodo(I, id); return !!(n && n.tipo === 'sotto' && n.nato && t(n.nato) > t(visto(I, id))); };
+  const nonViste = (I, id) => storieDi(I, id, false).filter(s => t(s.u) > t(visto(I, id))).length;
+  function segnaLetti(I, ids, adesso = I.D.adesso) {
+    const v = I.D.scelte.visti, il = new Date(adesso).toISOString();
+    for (const id of ids) [I.vero(id), ...discendenti(I, I.vero(id))].forEach(x => { v[x] = il; });
   }
-  /** {stato: 'in corso'|'fermo'|'concluso', giorni, soglia, ultima} */
-  function stato(I, id, adesso = I.D.adesso) {
-    const n = nodo(I, id);
-    if (!n) return { stato: 'in corso' };
-    const sotto = figli(I, n.id).filter(f => f.tipo !== 'categoria');
-    if (sotto.length && n.tipo !== 'sotto' || (n.tipo === 'sotto' && haFigliSotto(I, n.id))) {
-      const st = sotto.map(f => stato(I, f.id, adesso));
-      const ultima = st.map(x => x.ultima).filter(Boolean).sort().pop() || null;
-      if (st.some(x => x.stato === 'in corso')) return { stato: 'in corso', ultima };
-      if (st.some(x => x.stato === 'fermo')) return { stato: 'fermo', ultima, giorni: Math.min(...st.filter(x => x.giorni != null).map(x => x.giorni)) };
-      if (st.length && st.every(x => x.stato === 'concluso')) return { stato: 'concluso', ultima, chiuso: n.chiuso_il };
-      return { stato: 'in corso', ultima };
-    }
-    const storie = storieDi(I, n.id, false);
-    const ultima = [storie.length ? storie[0].u : null, n.ultima].filter(Boolean).sort().pop() || null;
-    if (statoProprio(I, n) === 'concluso') return { stato: 'concluso', ultima, chiuso: n.chiuso_il };
-    const giorni = ultima ? Math.floor((adesso - t(ultima)) / G) : 0;
-    const soglia = sogliaFermo(I, n.id, storie);
-    const attesa = I.D.scelte.attese[n.id];
-    if (giorni > soglia && !(attesa && t(attesa) > adesso)) return { stato: 'fermo', giorni, soglia, ultima };
-    return { stato: 'in corso', giorni, soglia, ultima };
+  /** Regole del trascinamento (punto 68): sotto-filone su filone o sotto-filone, filone su categoria. */
+  function puoCadere(I, ids, meta) {
+    const m = nodo(I, meta);
+    return !!m && ids.length > 0 && ids.every(id => {
+      const n = nodo(I, id);
+      if (!n || n.id === m.id || discendenti(I, n.id).includes(m.id) || I.genDi.get(n.id) === m.id) return false;
+      if (n.tipo === 'sotto') return m.tipo === 'filone' || m.tipo === 'sotto';
+      if (n.tipo === 'filone') return m.tipo === 'categoria';
+      return false;
+    });
   }
 
   // ---------- seguiti e preferiti ----------
@@ -226,23 +233,17 @@ const Motore = (() => {
     return `Nessuna novità dal ${r.getDate()} ${MESI_M[r.getMonth()]} alle ${hhmm(r)}.`;
   }
   function oggi(I, rif, adesso = I.D.adesso) {
-    const lim = rif ? t(rif) : adesso - 2 * G;
-    const carte = [], eventi = [];
+    const carte = [];
     for (const id of I.genDi.keys()) {
       const n = I.D.nodi.get(id);
       if (n.tipo !== 'sotto' || I.D.scelte.nascosti.includes(id) || !seguito(I, id)) continue;
-      const nuove = storieDi(I, id, false).filter(s => t(s.u) > lim);
-      const st = statoProprio(I, n);
-      if (nuove.length) {
-        carte.push({ id, s: nuove[0], quante: nuove.length, nuovo: t(n.nato) > lim,
-                     riaperto: !!n.riaperto_il && t(n.riaperto_il) > lim && st === 'in corso' });
-      }
-      if (n.chiuso_il && t(n.chiuso_il) > lim && st === 'concluso') eventi.push({ tipo: 'concluso', id, il: n.chiuso_il });
-      if (n.riaperto_il && t(n.riaperto_il) > lim && st === 'in corso') eventi.push({ tipo: 'riaperto', id, il: n.riaperto_il });
+      const da = t(I.D.scelte.visti[id]) || (rif ? t(rif) : adesso - 2 * G);  // Oggi guarda le aperture, non il primo avvio
+      const nuove = storieDi(I, id, false).filter(s => t(s.u) > da);
+      if (nuove.length) carte.push({ id, s: nuove[0], quante: nuove.length, nuovo: nuovo(I, id) });
     }
     const conFigli = new Set(carte.flatMap(c => antenati(I, c.id)));
     const tenute = carte.filter(c => !conFigli.has(c.id)).sort((a, b) => t(b.s.u) - t(a.s.u));
-    return { carte: tenute, eventi: eventi.sort((a, b) => t(b.il) - t(a.il)), frase: frase(tenute.length, rif, adesso) };
+    return { carte: tenute, frase: frase(tenute.length, rif, adesso) };
   }
 
   // ---------- frasi dei nodi ----------
@@ -260,33 +261,7 @@ const Motore = (() => {
     if (orig.has(n.l) || imp.altreLingue !== 'traduci' || !n.it || !n.it.t) return { t: n.t, l: n.l };
     return { t: n.it.t, l: 'it', tradotto: n.l, originale: n.t };
   }
-  /** Frase-risposta di un nodo: {testo, forte, coda} senza HTML. */
-  function fraseNodo(I, id, adesso = I.D.adesso, quando) {
-    const n = nodo(I, id), st = stato(I, id, adesso), storie = storieDi(I, id);
-    if (!storie.length) return { testo: 'Ancora nessuna storia.' };
-    const ultima = storie[0], q = quando(ultima.u);
-    const nf = fontiVisibili(I, ultima);
-    const prima = notizieVisibili(I, ultima)[0];
-    const coda = prima ? `(${fonteNome(I, prima.f)}${nf > 1 ? ` e ${nf === 2 ? 'un\'altra fonte' : 'altre ' + (nf - 1) + ' fonti'}` : ''}).` : '';
-    const tit = titolo(I, ultima).t;
-    if (st.stato === 'concluso') return { testo: `Concluso il ${dataTxt(st.chiuso || ultima.u)}. Ultima storia: `, forte: minuscolaIniziale(tit), coda: '.' };
-    if (st.stato === 'fermo') return { testo: `Fermo da ${st.giorni} giorni, più del doppio del suo ritmo. Ultima storia ${q}: `, forte: minuscolaIniziale(tit), coda: '.' };
-    if (n.tipo === 'sotto' && !haFigliSotto(I, n.id)) {
-      const dal = storie[storie.length - 1].p;
-      const giorni = Math.max(1, Math.floor((adesso - t(dal)) / G));
-      return { testo: `In corso da ${giorni === 1 ? '1 giorno' : giorni + ' giorni'}. Ultima storia ${q}, raccontata da ${nf === 1 ? '1 fonte' : nf + ' fonti'}.` };
-    }
-    const dove = figli(I, n.id).find(f => (I.membri.get(f.id) || new Set()).has(ultima.id));
-    return { testo: `Ultima storia ${q}${dove ? ', in ' + nome(I, dove.id) : ''}: `, forte: minuscolaIniziale(tit), coda: ' ' + coda };
-  }
   const dataTxt = s => { const d = new Date(s); return `${d.getDate()} ${MESI_M[d.getMonth()]} ${d.getFullYear()}`; };
-  // minuscola solo se l'inizio non e un nome proprio ("Porto di Levante, ..." resta com'e)
-  const minuscolaIniziale = s => {
-    if (!s || !/^[A-ZÀ-Ý][a-zà-ý]/.test(s)) return s;
-    const p = s.split(/\s+/).slice(1, 4);
-    return p.some(w => /^[A-ZÀ-Ý]/.test(w)) ? s : s[0].toLowerCase() + s.slice(1);
-  };
-
   // ---------- conteggi ----------
   function conteggi(I, id) {
     const dd = discendenti(I, I.vero(id)).map(x => I.D.nodi.get(x));
@@ -318,9 +293,9 @@ const Motore = (() => {
 
   // ---------- esportazioni e copia di sicurezza (punti 71-72) ----------
   function markdown(I, id) {
-    const n = nodo(I, id), c = conteggi(I, id), st = stato(I, id);
+    const n = nodo(I, id), c = conteggi(I, id);
     const righe = [`# ${nome(I, id)}`, '', `${antenati(I, id).map(a => nome(I, a)).join(' › ')}`, '',
-      `${maiuscolaIniziale(st.stato)} - ${c.storie} storie - ${c.fonti} fonti${c.dal ? ' - dal ' + dataTxt(c.dal) : ''}`];
+      `${c.storie} storie - ${c.fonti} fonti${c.dal ? ' - dal ' + dataTxt(c.dal) : ''}`];
     const nota = I.D.scelte.note[n.id];
     if (nota) righe.push('', `> ${nota.replace(/\n/g, '\n> ')}`);
     righe.push('', '## Storie');
@@ -330,7 +305,6 @@ const Motore = (() => {
     }
     return righe.join('\n') + '\n';
   }
-  const maiuscolaIniziale = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
   /** Storie da tenere: rami seguiti o con stella per sempre, le altre per N giorni. */
   function daTenere(I, s, adesso = I.D.adesso) {
@@ -341,7 +315,7 @@ const Motore = (() => {
   function copia(I, adesso = I.D.adesso) {
     const storie = [...I.D.storie.values()].filter(s => daTenere(I, s, adesso)).map(({ _v, ...s }) => s);
     const ids = new Set(storie.flatMap(s => s.n || []));
-    return { app: 'scia', v: 1, creato: new Date(adesso).toISOString(), scelte: I.D.scelte, impostazioni: I.D.imp,
+    return { app: 'scia', v: 2, creato: new Date(adesso).toISOString(), scelte: I.D.scelte, impostazioni: I.D.imp,
              storie, notizie: [...I.D.notizie.values()].filter(n => ids.has(n.id)) };
   }
   function unisciCopia(D, c, modo) {
@@ -351,44 +325,50 @@ const Motore = (() => {
     const u = (x, y) => [...new Set([...(x || []), ...(y || [])])];
     const scelte = { ...a };
     for (const k of ['seguiti', 'nonSeguiti', 'stelle', 'tolte', 'giuste', 'nascosti']) scelte[k] = u(a[k], b[k]);
-    for (const k of ['rinomine', 'sposta', 'unioni', 'spostaNodo', 'attese', 'note', 'parole', 'annulla']) scelte[k] = { ...(b[k] || {}), ...(a[k] || {}) };
+    for (const k of ['rinomine', 'sposta', 'unioni', 'spostaNodo', 'note', 'parole']) scelte[k] = { ...(b[k] || {}), ...(a[k] || {}) };
+    scelte.visti = { ...(b.visti || {}) };
+    for (const [k, v] of Object.entries(a.visti || {})) if (!scelte.visti[k] || v > scelte.visti[k]) scelte.visti[k] = v;
+    const sep = new Set((a.separati || []).map(x => x.join('|')));
+    scelte.separati = [...(a.separati || []), ...(b.separati || []).filter(x => !sep.has(x.join('|')))];
     scelte.seguiti = scelte.seguiti.filter(x => !(a.nonSeguiti || []).includes(x) || (b.seguiti || []).includes(x));
     return { scelte, imp: D.imp, storie: c.storie || [], notizie: c.notizie || [] };
   }
 
-  /** Corsie della linea del tempo: intervallo e tacche per Settimane, Mesi, Anni. */
-  function scala(tipo, inizio, adesso) {
-    const a = new Date(adesso);
-    let da, a2, tacche = [];
-    if (tipo === 'settimane') {
-      da = new Date(a); da.setHours(0, 0, 0, 0); da.setDate(da.getDate() - ((da.getDay() + 6) % 7) - 7 * 11);
-      a2 = new Date(da); a2.setDate(a2.getDate() + 7 * 12);
-      for (let d = new Date(da); d < a2; d.setDate(d.getDate() + 7)) tacche.push({ t: d.getTime(), et: `${d.getDate()} ${MESI_M[d.getMonth()]}` });
-    } else if (tipo === 'anni') {
-      const y0 = Math.min(new Date(inizio || adesso).getFullYear(), a.getFullYear() - 1);
-      da = new Date(y0, 0, 1); a2 = new Date(a.getFullYear() + 1, 0, 1);
-      for (let y = y0; y <= a.getFullYear(); y++) tacche.push({ t: new Date(y, 0, 1).getTime(), et: String(y) });
+  /** Albero degli eventi (punto 55): intervallo [da, a] per la scala; Adatta va dalla prima storia a oggi. */
+  function intervallo(scala, prima, adesso, par) {
+    const fine = t(adesso);
+    if (scala === 'adatta' || !par.albero_scale[scala]) {
+      const span = Math.max(fine - (t(prima) || fine), 2 * G);
+      return [fine - span * 1.06, fine + span * 0.05];
+    }
+    const span = par.albero_scale[scala] * G;
+    return [fine - span * 0.96, fine + span * 0.04];
+  }
+  /** Tacche dell'asse: ore, giorni, settimane o mesi secondo l'ampiezza; forte = inizio di giorno o mese. */
+  function tacche(da, a) {
+    const ore = (a - da) / 3600000, out = [];
+    const d = new Date(da);
+    if (ore <= 40) {
+      d.setMinutes(0, 0, 0); while (d.getHours() % 3) d.setHours(d.getHours() + 1);
+      for (; d <= a; d.setHours(d.getHours() + 3)) if (d >= da) out.push({ t: d.getTime(), et: d.getHours() ? hhmm(d) : `${d.getDate()} ${MESI_M[d.getMonth()]}`, forte: !d.getHours() });
+    } else if (ore <= 24 * 9) {
+      d.setHours(0, 0, 0, 0);
+      for (; d <= a; d.setHours(d.getHours() + 6)) if (d >= da) out.push({ t: d.getTime(), et: d.getHours() ? '' : `${d.getDate()} ${MESI_M[d.getMonth()]}`, forte: !d.getHours() });
+    } else if (ore <= 24 * 75) {
+      d.setHours(0, 0, 0, 0);
+      for (; d <= a; d.setDate(d.getDate() + 1)) if (d >= da) out.push({ t: d.getTime(), et: d.getDay() === 1 ? `${d.getDate()} ${MESI_M[d.getMonth()]}` : '', forte: d.getDay() === 1 });
     } else {
-      const i = new Date(inizio || adesso);
-      let m0 = new Date(i.getFullYear(), i.getMonth(), 1);
-      const min = new Date(a.getFullYear(), a.getMonth() - 11, 1);
-      if (m0 < min) m0 = min;
-      if ((a.getFullYear() - m0.getFullYear()) * 12 + a.getMonth() - m0.getMonth() < 3) m0 = new Date(a.getFullYear(), a.getMonth() - 3, 1);
-      da = m0; a2 = new Date(a.getFullYear(), a.getMonth() + 1, 1);
-      for (let d = new Date(da); d < a2; d.setMonth(d.getMonth() + 1)) tacche.push({ t: d.getTime(), et: MESI_M[d.getMonth()] });
+      d.setDate(1); d.setHours(0, 0, 0, 0);
+      for (; d <= a; d.setMonth(d.getMonth() + 1)) if (d >= da) out.push({ t: d.getTime(), et: MESI_M[d.getMonth()], forte: true });
     }
-    const anni = [];
-    for (let y = new Date(da).getFullYear(); y <= new Date(a2 - 1).getFullYear(); y++) {
-      anni.push({ da: Math.max(da.getTime(), new Date(y, 0, 1).getTime()), a: Math.min(a2.getTime(), new Date(y + 1, 0, 1).getTime()), et: String(y) });
-    }
-    return { da: da.getTime(), a: a2.getTime(), tacche, anni };
+    return out;
   }
 
   return {
-    scelteVuote, impostazioniVuote, indice, nodo, nome, figli, discendenti, antenati, categoria, haFigliSotto,
-    storieDi, assegnazione, doveSta, stato, statoProprio, sogliaFermo, seguito, statoSegui, segui, stella, cambiaStella,
-    oggi, frase, daQuando, fraseNodo, titolo, notizieVisibili, fontiVisibili, fonteNome, conteggi, cerca, markdown,
-    daTenere, copia, unisciCopia, scala, vettore, coseno, storiaVisibile
+    scelteVuote, impostazioniVuote, migra, indice, nodo, nome, figli, discendenti, antenati, categoria, haFigliSotto,
+    storieDi, assegnazione, doveSta, ultima, visto, nuovo, nonViste, segnaLetti, puoCadere, seguito, statoSegui, segui, stella, cambiaStella,
+    oggi, frase, daQuando, titolo, notizieVisibili, fontiVisibili, fonteNome, conteggi, cerca, markdown,
+    daTenere, copia, unisciCopia, intervallo, tacche, vettore, coseno, storiaVisibile
   };
 })();
 if (typeof module === 'object') module.exports = Motore;

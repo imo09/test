@@ -504,7 +504,8 @@ class Motore:
     def _fondi(self, vecchio, giovane):
         nodi = self.s["nodi"]
         vecchio["alias"] = sorted(set(vecchio["alias"] + [giovane["id"]] + giovane["alias"]))
-        vecchio["fuso_da"] = vecchio.get("fuso_da", []) + giovane.get("fuso_da", []) + [{"id": giovane["id"], "nome": giovane["nome"], "n": giovane["ns"]}]
+        vecchio["fuso_da"] = vecchio.get("fuso_da", []) + giovane.get("fuso_da", []) + [{"id": giovane["id"], "nome": giovane["nome"], "n": giovane["ns"],
+                                                                                     "storie": [x[0] for x in giovane.get("_vs", [])]}]
         vecchio.pop("_nf", None)
         ids = {x[0] for x in vecchio.get("_vs", [])}
         vecchio["_vs"] = sorted(vecchio.get("_vs", []) + [x for x in giovane.get("_vs", []) if x[0] not in ids],

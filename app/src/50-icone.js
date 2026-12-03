@@ -37,6 +37,9 @@ const ICONE = {
   riaperto: '<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v5h5"/>',
   bandiera: '<path d="M5 21V4M5 4h12l-2.5 4 2.5 4H5"/>',
   avvio: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  letti: '<path d="M2 12l4 4 9-9"/><path d="M10 15l1 1 9-9"/>',
+  unisci: '<path d="M6 4v5a6 6 0 0 0 6 6h6M18 15l-3-3M18 15l-3 3M6 20v-4"/>',
+  separa: '<path d="M4 7h6l4 10h6M4 17h6M17 14l3 3-3 3M17 4l3 3-3 3"/>',
   cestino: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   // categorie
   colonnato: '<path d="M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',
@@ -56,7 +59,7 @@ function ico(nome, px = 16, extra = '') {
 }
 
 const CATEGORIE = {
-  politica: { k: 1, ico: 'colonnato' }, esteri: { k: 2, ico: 'globo' }, economia: { k: 3, ico: 'grafico' },
+  politica: { k: 1, ico: 'colonnato' }, mondo: { k: 2, ico: 'globo' }, economia: { k: 3, ico: 'grafico' },
   giustizia: { k: 4, ico: 'bilancia' }, cronaca: { k: 5, ico: 'segnaposto' }, ambiente: { k: 6, ico: 'foglia' },
   salute: { k: 7, ico: 'croce' }, scienza: { k: 8, ico: 'chip' }, societa: { k: 9, ico: 'persone' }
 };
