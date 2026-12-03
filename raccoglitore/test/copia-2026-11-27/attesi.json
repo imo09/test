@@ -1,0 +1,55 @@
+{
+ "_nota": "Gruppi che devono finire insieme e coppie che non devono stare insieme (analisi della copia, punti 13-17). Titoli come appaiono nel campo t della storia o della notizia italiana. Esclusa la coppia maltempo e Youtrend: nella copia la notizia Youtrend ha il vettore di un'altra storia, quindi non si può provare.",
+ "insieme": {
+  "kuwait": [
+   "Attacco in Kuwait, anche due italiani",
+   "Tajani, 'governo vicino a famiglie vittime italiane in Kuwait",
+   "Iran nega attacchi al Kuwait",
+   "Tajani, 'ci lamenteremo con l'ambasciata dell'Iran",
+   "Saccoccio e Lo Russo"
+  ],
+  "bilancio": [
+   "Macron, 'non ci sarà accordo sul bilancio Ue",
+   "Merz, il bilancio Ue proposto",
+   "Ungheria, 'zero chance di un accordo su bilancio Ue",
+   "Meloni, 'niente tagli nel prossimo bilancio Ue",
+   "Il bilancio spacca l'Europa"
+  ],
+  "decos": [
+   "Pablo Hernandez de Cos",
+   "De Cos della Spagna",
+   "Strada spianata per De Cos",
+   "Raggiunta intesa su Bce con de Cos"
+  ]
+ },
+ "vietate": [
+  [
+   "Vendita San Siro",
+   "rapimento in un supermercato"
+  ],
+  [
+   "Da Poste italiane un timbro",
+   "Garlasco, Alberto Stasi"
+  ],
+  [
+   "Ok dal Senato alla fiducia sul decreto ex Ilva",
+   "La Camera approva il decreto scuola"
+  ],
+  [
+   "Anziana morta dopo scippo",
+   "Chiara Tramontano"
+  ],
+  [
+   "Anm, 'noi per il dialogo",
+   "Sasso: 'Assassini"
+  ],
+  [
+   "Ergastolo al killer del capotreno",
+   "'Io annientata"
+  ],
+  [
+   "EssilorLuxottica",
+   "Cappellano"
+  ]
+ ]
+}

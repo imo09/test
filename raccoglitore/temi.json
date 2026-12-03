@@ -1,0 +1,377 @@
+{
+ "_nota": "Temi per i nomi dei sotto-filoni (istruzioni 0.2, punto 37). nome: forma italiana usata nel nome; parole: come compare nei titoli, in originale o tradotto. Le parole valgono come inizio di parola.",
+ "temi": [
+  {
+   "nome": "Legge elettorale",
+   "parole": [
+    "legge elettorale",
+    "electoral law",
+    "loi électorale",
+    "ley electoral",
+    "Wahlrecht"
+   ]
+  },
+  {
+   "nome": "Elezioni",
+   "parole": [
+    "elezion",
+    "voto ",
+    "al voto",
+    "urne",
+    "election",
+    "élection",
+    "eleccion",
+    "elecciones",
+    "Wahl",
+    "presidenziali",
+    "legislative",
+    "29N"
+   ]
+  },
+  {
+   "nome": "Attacco",
+   "parole": [
+    "attacc",
+    "attentat",
+    "raid",
+    "drone",
+    "attack",
+    "attaque",
+    "ataque",
+    "Angriff",
+    "bombard"
+   ]
+  },
+  {
+   "nome": "Guerra",
+   "parole": [
+    "guerra",
+    "war ",
+    "guerre",
+    "Krieg",
+    "offensiva",
+    "fronte"
+   ]
+  },
+  {
+   "nome": "Bilancio",
+   "parole": [
+    "bilancio",
+    "budget",
+    "presupuesto",
+    "Haushalt"
+   ]
+  },
+  {
+   "nome": "Manovra",
+   "parole": [
+    "manovra",
+    "legge di bilancio"
+   ]
+  },
+  {
+   "nome": "Vertice",
+   "parole": [
+    "vertice",
+    "summit",
+    "sommet",
+    "cumbre",
+    "Gipfel"
+   ]
+  },
+  {
+   "nome": "Naufragio",
+   "parole": [
+    "naufrag",
+    "affond",
+    "cargo",
+    "shipwreck",
+    "naufragio",
+    "naufrage"
+   ]
+  },
+  {
+   "nome": "Tempesta",
+   "parole": [
+    "tempest",
+    "uragano",
+    "storm",
+    "tempête",
+    "tormenta",
+    "Sturm"
+   ]
+  },
+  {
+   "nome": "Maltempo",
+   "parole": [
+    "maltempo",
+    "alluvion",
+    "allerta meteo",
+    "inondazion",
+    "flood"
+   ]
+  },
+  {
+   "nome": "Terremoto",
+   "parole": [
+    "terremot",
+    "sisma",
+    "scossa",
+    "earthquake",
+    "séisme",
+    "terremoto",
+    "Erdbeben"
+   ]
+  },
+  {
+   "nome": "Incendio",
+   "parole": [
+    "incend",
+    "rogo",
+    "fire ",
+    "incendie",
+    "Brand"
+   ]
+  },
+  {
+   "nome": "Processo",
+   "parole": [
+    "processo",
+    "udienza",
+    "trial",
+    "procès",
+    "juicio",
+    "Prozess"
+   ]
+  },
+  {
+   "nome": "Inchiesta",
+   "parole": [
+    "inchiesta",
+    "indagin",
+    "indagat",
+    "procura",
+    "investigation",
+    "enquête",
+    "investigación",
+    "Ermittlung"
+   ]
+  },
+  {
+   "nome": "Sciopero",
+   "parole": [
+    "sciopero",
+    "strike",
+    "grève",
+    "huelga",
+    "Streik"
+   ]
+  },
+  {
+   "nome": "Sbarchi",
+   "parole": [
+    "sbarchi",
+    "migranti",
+    "cayuco",
+    "migrants",
+    "migrantes",
+    "pateras"
+   ]
+  },
+  {
+   "nome": "Nomina",
+   "parole": [
+    "nomina",
+    "nominat",
+    "presidente della Bce",
+    "appointed",
+    "nommé",
+    "nombrado"
+   ]
+  },
+  {
+   "nome": "Dazi",
+   "parole": [
+    "dazi",
+    "tariff",
+    "droits de douane",
+    "aranceles",
+    "Zölle"
+   ]
+  },
+  {
+   "nome": "Riforma",
+   "parole": [
+    "riforma",
+    "reform",
+    "réforme",
+    "reforma"
+   ]
+  },
+  {
+   "nome": "Omicidio",
+   "parole": [
+    "omicid",
+    "uccis",
+    "killed",
+    "meurtre",
+    "asesinato",
+    "Mord"
+   ]
+  },
+  {
+   "nome": "Femminicidio",
+   "parole": [
+    "femminicid",
+    "femicid",
+    "feminicid"
+   ]
+  },
+  {
+   "nome": "Accordo",
+   "parole": [
+    "accordo",
+    "intesa",
+    "deal",
+    "accord",
+    "acuerdo",
+    "Abkommen"
+   ]
+  },
+  {
+   "nome": "Tregua",
+   "parole": [
+    "tregua",
+    "cessate il fuoco",
+    "ceasefire",
+    "cessez-le-feu",
+    "alto el fuego"
+   ]
+  },
+  {
+   "nome": "Proteste",
+   "parole": [
+    "protest",
+    "manifestazion",
+    "corteo",
+    "manifestation",
+    "Demonstration"
+   ]
+  },
+  {
+   "nome": "Governo",
+   "parole": [
+    "governo",
+    "crisi di governo",
+    "government",
+    "gouvernement",
+    "gobierno",
+    "Regierung"
+   ]
+  },
+  {
+   "nome": "Esplosione",
+   "parole": [
+    "esplosion",
+    "explosion",
+    "explosión"
+   ]
+  },
+  {
+   "nome": "Epidemia",
+   "parole": [
+    "epidemi",
+    "contagi",
+    "outbreak",
+    "ebola",
+    "virus"
+   ]
+  },
+  {
+   "nome": "Borsa",
+   "parole": [
+    "borsa",
+    "borse",
+    "spread",
+    "stock",
+    "Bourse"
+   ]
+  },
+  {
+   "nome": "Inflazione",
+   "parole": [
+    "inflazion",
+    "inflation",
+    "inflación"
+   ]
+  },
+  {
+   "nome": "Tassi",
+   "parole": [
+    "tassi",
+    "rate hike",
+    "taux"
+   ]
+  },
+  {
+   "nome": "Esercitazioni",
+   "parole": [
+    "esercitazion",
+    "drills",
+    "exercices militaires"
+   ]
+  },
+  {
+   "nome": "Referendum",
+   "parole": [
+    "referendum",
+    "référendum",
+    "referéndum"
+   ]
+  },
+  {
+   "nome": "Arresti",
+   "parole": [
+    "arrest",
+    "arresti",
+    "detenidos",
+    "interpellations"
+   ]
+  },
+  {
+   "nome": "Sanità",
+   "parole": [
+    "sanità",
+    "ospedal",
+    "health",
+    "santé",
+    "sanidad"
+   ]
+  },
+  {
+   "nome": "Clima",
+   "parole": [
+    "clima",
+    "Cop3",
+    "climate",
+    "climat"
+   ]
+  },
+  {
+   "nome": "Cyberattacco",
+   "parole": [
+    "cyber",
+    "hacker",
+    "informatic",
+    "cibernetic"
+   ]
+  },
+  {
+   "nome": "Satelliti",
+   "parole": [
+    "satellit",
+    "satellite"
+   ]
+  }
+ ]
+}

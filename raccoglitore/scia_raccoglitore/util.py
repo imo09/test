@@ -74,7 +74,7 @@ def senza_accenti(s):
 PAROLA = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9][A-Za-zÀ-ÖØ-öø-ÿ0-9'’]*")
 LEGANTI = {"di", "del", "della", "dei", "delle", "degli", "da", "de", "la", "le", "lo", "san", "e", "d'", "dell'"}
 VUOTE = set("""il lo la i gli le un una uno di a da in con su per tra fra e o ma che non si del della dei delle degli al allo alla ai agli alle dal dalla dai dalle nel nella nei nelle sul sulla sui sulle è sono ha hanno anche come più dopo prima oggi ieri contro sotto sopra tutto tutti suo sua loro questo questa quello quella ci ne
-the a an of to in on for with and or but is are was were be by at from as that this it its after over new says said will has have not
+the a an of to in on for with and or but is are was were be by at from as that this it its after over new says said will has have not what who how why when where here there watch live
 le la les un une des de du et en au aux dans pour par sur avec est sont qui que ne pas plus
 el la los las un una unos unas de del y en con por para se es son que al lo
 der die das ein eine einer und in im mit von zu zum zur auf für ist sind nach bei dem den des nicht""".split())

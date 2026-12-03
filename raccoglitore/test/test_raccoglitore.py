@@ -11,7 +11,7 @@ sys.path.insert(0, str(QUI))
 
 from scia_raccoglitore import giro, modelli, prove  # noqa: E402
 from scia_raccoglitore.leggi import LettoreFile, pulisci_url, voci  # noqa: E402
-from scia_raccoglitore.motore import Motore, gruppi_medi, ha_chiusura, parole_chiusura  # noqa: E402
+from scia_raccoglitore.motore import Motore, gruppi_medi  # noqa: E402
 from scia_raccoglitore.util import b64, configurazione, iso, nomi_maiuscoli, taglia  # noqa: E402
 import simula  # noqa: E402
 
@@ -96,18 +96,15 @@ def test_traduzioni_segnalate(sim):
     assert all("it" not in n for n in notizie.values() if n["l"] == "it")
 
 
-def test_sotto_filoni_figli_chiusura_riapertura(sim):
+def test_sotto_filoni_figli_senza_stati(sim):
     _, storie, nodi = _carica(sim[0])
     sotto = [n for n in nodi.values() if n["tipo"] == "sotto"]
-    porto = next(n for n in sotto if n["nome"].startswith("Porto di Levante"))
+    porto = next(n for n in sotto if "Porto di Levante" in n["nome"] and n.get("gen", "").count(".") == 1)
     figli = [n for n in sotto if n.get("gen") == porto["id"]]
     assert len(figli) >= 2 and all(f.get("prime") for f in figli)
-    trattato = next(n for n in sotto if "acque" in n["nome"].lower())
-    assert trattato["stato"] == "concluso" and trattato["chiuso_il"].startswith("2026-11-27")
-    legge = next(n for n in sotto if n["nome"].startswith("Legge elettorale"))
-    assert legge["stato"] == "in_corso" and legge.get("riaperto_il")
-    ch = storie[trattato["ch"]]
-    assert ch["ch"] is True and ch["nf"] >= 2
+    assert all(n.get("stato", "attivo") in ("attivo", "archiviato") for n in nodi.values())
+    assert all(not ({"chiuso_il", "riaperto_il", "ch"} & set(n)) for n in nodi.values())
+    assert all("ch" not in s for s in storie.values())
 
 
 def test_storia_incerta_e_vivaio(sim):
@@ -128,7 +125,7 @@ def test_formati_sezione_f(sim):
     for n in notizie.values():
         assert set(n) <= {"id", "f", "l", "u", "t", "e", "it", "d"} and len(n["e"]) <= 281
     for s in storie.values():
-        assert set(s) <= {"id", "t", "tl", "n", "nf", "p", "u", "v", "s", "ch"}
+        assert set(s) <= {"id", "t", "tl", "n", "nf", "p", "u", "v", "s", "cf", "dove"}
         assert len(np.frombuffer(__import__("base64").b64decode(s["v"]), dtype=np.int8)) == 384
         for x in s["s"]:
             assert x["m"] in ("sicura", "incerta", "vivaio", "sciolta") and x["id"] in nodi
@@ -176,8 +173,7 @@ def test_traduzione_che_fallisce(tmp_path):
 def _motore(stato=None):
     stato = stato or {"viste": {}, "fonti": {}, "notizie": {}, "storie": {}, "nodi": {}}
     reg = giro.registro_vuoto(ORA)
-    m = Motore(stato, configurazione("albero-base.json"), configurazione("parole-chiusura.json"), PAR, VETT, reg, ORA)
-    m._freq_tot, m._titoli_mese = {}, 1
+    m = Motore(stato, configurazione("albero-base.json"), PAR, VETT, reg, ORA)
     return m
 
 
@@ -189,7 +185,7 @@ def _vettore(seme, base=None, rumore=0.0):
 
 def _storia(m, sid, v, giorno, titolo="Storia di prova", fil="giustizia.inchieste", nf=1):
     d = iso(ORA - timedelta(days=giorno))
-    st = {"id": sid, "t": titolo, "tl": "it", "n": [sid + "n"], "nf": nf, "p": d, "u": d, "v": b64(v), "s": [], "ch": False,
+    st = {"id": sid, "t": titolo, "tl": "it", "n": [sid + "n"], "nf": nf, "p": d, "u": d, "v": b64(v), "s": [],
           "_fil": fil, "_cat": fil.split(".")[0]}
     m.s["notizie"][sid + "n"] = {"id": sid + "n", "f": "ansa", "l": "it", "u": "u", "t": titolo, "e": "", "d": d, "_v": b64(v)}
     m.s["storie"][sid] = st
@@ -224,10 +220,10 @@ def test_fusione_conserva_alias():
     m = _motore()
     a = _vettore(5)
     for k, giorno in (("na", 10), ("nb", 2)):
-        n = m._nodo(k, "sotto", k, "giustizia.processi")
+        n = m._nodo(k, "sotto", k, "giustizia.processi" if k == "na" else "cronaca.fatti")
         n["nato"] = iso(ORA - timedelta(days=giorno))
         m.s["nodi"][k] = n
-        st = _storia(m, "s" + k, _vettore(50 + giorno, a, 0.05), giorno)
+        st = _storia(m, "s" + k, _vettore(50 + giorno, a, 0.05), giorno, f"Porto di Levante, Moretti e Valdani {k}", fil="giustizia.processi" if k == "na" else "cronaca.fatti")
         st["s"] = [{"id": k, "c": 0.9, "m": "sicura"}]
         m._entra(st, n, True, "incerta")
     m.fusioni()
@@ -268,20 +264,13 @@ def test_vivaio_coppia_e_tre_fonti():
     assert m.s["storie"]["v4"]["s"][0]["m"] == "sciolta"
 
 
-def test_chiusura_parole_e_fonti():
-    ch = parole_chiusura(configurazione("parole-chiusura.json"))
-    assert ha_chiusura([{"l": "de", "t": "Urteil im Prozess", "e": ""}], ch)
-    assert ha_chiusura([{"l": "en", "t": "Treaty signed", "e": ""}], ch)
-    assert not ha_chiusura([{"l": "it", "t": "Firme raccolte per il quesito", "e": ""}], ch)
-    assert ha_chiusura([{"l": "it", "t": "Accordo firmato", "e": ""}], ch)
-
-
 def test_nomi_dei_sotto_filoni(sim):
     _, _, nodi = _carica(sim[0])
     nomi = [n["nome"] for n in nodi.values() if n["tipo"] == "sotto"]
-    assert any(n.startswith("Porto di Levante") for n in nomi)
+    assert any("Porto di Levante" in n for n in nomi)
     assert any(n.startswith("Legge elettorale") for n in nomi)
     assert "Processo" in nomi
+    assert not any("'" in n and n.split("'")[0][-1:].islower() and n.split("'")[1][:1].islower() for n in nomi)
     assert all(n and n != "Senza nome" for n in nomi)
 
 

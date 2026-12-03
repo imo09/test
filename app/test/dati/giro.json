@@ -23,10 +23,14 @@
    "viste": 95,
    "vecchie": 0,
    "percorso": 0,
+   "sport": 0,
+   "programmi": 0,
+   "corti": 0,
    "fuori_tema": 0,
    "future": 0
   }
  },
+ "esempi_scarti": {},
  "storie": {
   "nuove": 0,
   "aggiornate": 0
@@ -34,11 +38,10 @@
  "sotto": {
   "nati": [],
   "fusi": [],
-  "conclusi": [],
-  "riaperti": [],
   "figli": []
  },
- "vivaio": 2,
+ "filoni_nati": [],
+ "vivaio": 3,
  "senza_posto": [],
  "modelli": {
   "vettori": "prova",
