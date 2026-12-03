@@ -1,4 +1,4 @@
-/* 50-icone: icone a tratto (griglia 24 px), categorie e segno di scia. */
+/* 50-icone: icone a tratto (griglia 24 px), categorie e segno di nodo. */
 
 const ICONE = {
   indietro: '<path d="M15 6l-6 6 6 6"/>',
@@ -70,16 +70,14 @@ function quadratino(cat, px = 24) {
   return `<span class="quad k${c.k}" style="width:${px}px;height:${px}px" aria-hidden="true">${ico(c.ico, Math.round(px * 0.58))}</span>`;
 }
 
-/* Segno: timeline chiara al centro, ramo basso spesso che si ricollega alla timeline
-   e sale sinuoso al ramo alto, fino al pallino di oggi. I colori seguono il tema. */
-const SEGNO_D = 'M5.00 50.10L5.49 50.02L5.98 49.95L6.46 49.87L6.92 49.81L7.38 49.74L7.83 49.68L8.27 49.61L8.70 49.56L9.13 49.50L9.55 49.44L9.97 49.39L10.38 49.34L10.78 49.29L11.18 49.25L11.57 49.20L11.96 49.16L12.35 49.11L12.73 49.07L13.12 49.03L13.50 49.00L13.87 48.96L14.25 48.92L14.62 48.89L15.18 48.85L17.32 48.52L19.48 47.91L21.45 47.03L23.25 45.94L24.90 44.68L26.42 43.28L27.84 41.77L29.18 40.17L30.44 38.49L31.64 36.76L32.80 35.00L33.93 33.25L35.05 31.51L36.17 29.82L37.29 28.21L38.44 26.68L39.60 25.28L40.79 24.02L42.01 22.93L43.28 22.01L44.58 21.28L45.95 20.75L47.41 20.42L49.17 20.29A2.3 2.3 0 0 0 48.83 15.71L46.73 15.87L44.60 16.35L42.62 17.12L40.80 18.14L39.12 19.35L37.58 20.73L36.16 22.23L34.82 23.83L33.56 25.51L32.36 27.24L31.20 29.00L30.07 30.75L28.95 32.49L27.83 34.18L26.71 35.79L25.56 37.32L24.40 38.72L23.20 39.97L21.96 41.04L20.68 41.91L19.35 42.56L17.97 42.99L16.53 43.19L14.82 43.15L14.62 43.11L14.25 43.08L13.87 43.04L13.50 43.00L13.12 42.97L12.73 42.93L12.35 42.89L11.96 42.84L11.57 42.80L11.18 42.75L10.78 42.71L10.38 42.66L9.97 42.61L9.55 42.56L9.13 42.50L8.70 42.44L8.27 42.39L7.83 42.32L7.38 42.26L6.92 42.19L6.46 42.13L5.98 42.05L5.49 41.98L5.00 41.90A4.1 4.1 0 0 0 5.00 50.10Z';
-const SEGNO_CENTRO = 'M5 46.0C9 46.0 12 46.0 15 46.0C31 46.0 33 18.0 49 18.0';
+/* Segno di nodo (punto 126): tronco, nodo e due rami che non si toccano; il ramo alto arriva a oggi.
+   Tracciati da app/marchio/segno-dati.txt (generati da segno.py). I colori seguono il tema. */
+const SEGNO_D = { tronco: 'M6.0 40.0H17.0', alto: 'M37.5 31.5C40.5 28.0 42.0 23.0 45.0 22.0', basso: 'M38.0 47.5C41.0 49.0 43.0 50.0 46.0 50.0' };
+const SEGNO_CENTRO = { cx: 29, cy: 40, r: 5.5, oggi: [54, 17.5, 5.5], fine: [53.5, 50, 3.4] };
 function segno(px = 28, animato = false) {
-  const id = 'm' + Math.random().toString(36).slice(2, 7);
-  const nastro = animato
-    ? `<mask id="${id}"><path d="${SEGNO_CENTRO}" class="traccia" pathLength="1" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask><path d="${SEGNO_D}" fill="var(--segno)" mask="url(#${id})"/>`
-    : `<path d="${SEGNO_D}" fill="var(--segno)"/>`;
-  return `<svg class="segno" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true">` +
-    `<g class="linea"><path d="M4 32H60" stroke="var(--segno-linea)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="32" r="1.9" fill="var(--segno-linea)"/><circle cx="55" cy="32" r="1.9" fill="var(--segno-linea)"/></g>` +
-    `${nastro}<circle class="p p2" cx="54.5" cy="18" r="5.4" fill="var(--o)"/></svg>`;
+  const t = animato ? ' class="traccia" pathLength="1"' : '', c = SEGNO_CENTRO;
+  return `<svg class="segno" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round">` +
+    `<path${t} d="${SEGNO_D.tronco}" stroke="var(--segno-linea)" stroke-width="4"/><path${t} d="${SEGNO_D.basso}" stroke="var(--segno-linea)" stroke-width="3.5"/>` +
+    `<circle${t} cx="${c.cx}" cy="${c.cy}" r="${c.r}" stroke="var(--v)" stroke-width="4"/><path${t} d="${SEGNO_D.alto}" stroke="var(--v)" stroke-width="4.5"/>` +
+    `<circle class="p p1" cx="${c.fine[0]}" cy="${c.fine[1]}" r="${c.fine[2]}" fill="var(--segno-linea)"/><circle class="p p2" cx="${c.oggi[0]}" cy="${c.oggi[1]}" r="${c.oggi[2]}" fill="var(--o)"/></svg>`;
 }

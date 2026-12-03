@@ -5,7 +5,7 @@
   --a:#586B7B;--af:#E4E9EC;--al:#B9C4CB;--r:#B4544A;--se:#E1E8E6;--in:#0E1D2A;--it:#F9FBFA;
   --k1b:#DDE7F3;--k1:#2F5A8A;--k2b:#E4E3F6;--k2:#4E4AA0;--k3b:#E9EDD5;--k3:#5E6B1F;--k4b:#EFE3F2;--k4:#74407F;--k5b:#F6E1EA;--k5:#9A3B5F;
   --k6b:#DCEEE2;--k6:#2E6B45;--k7b:#D8EDF5;--k7:#1C6E8F;--k8b:#F0E5DA;--k8:#7A5230;--k9b:#E3E7EB;--k9:#4A5866;
-  --segno:#0E1D2A;--segno-linea:#B9C4CB;--ombra:0 8px 24px rgba(14,29,42,.16);
+  --segno:#0E1D2A;--segno-linea:#586B7B;--ombra:0 8px 24px rgba(14,29,42,.16);
   --serif:Newsreader,Georgia,serif;--ui:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
   color-scheme:light;
 }
@@ -15,7 +15,7 @@
   --a:#8597A6;--af:#1E3142;--al:#3A4F61;--r:#E0857A;--se:#1A3346;--in:#E9EDEC;--it:#0E1D2A;
   --k1b:#1B2D45;--k1:#9DBDE3;--k2b:#25244A;--k2:#ACA9EA;--k3b:#2B3115;--k3:#C3CF8A;--k4b:#33203A;--k4:#D3A9DD;--k5b:#3F1B2A;--k5:#E9A3BE;
   --k6b:#16321F;--k6:#8FD0A6;--k7b:#0F3140;--k7:#8CCDE6;--k8b:#3A2817;--k8:#DDB48E;--k9b:#222B33;--k9:#B3C0CC;
-  --segno:#E9EDEC;--segno-linea:#3E5568;--ombra:0 8px 24px rgba(0,0,0,.45);
+  --segno:#E9EDEC;--segno-linea:#9FB0BD;--ombra:0 8px 24px rgba(0,0,0,.45);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -46,7 +46,7 @@ h1,h2,h3,p{margin:0}
 /* testata */
 .testata{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;gap:8px;padding:0 6px 0 16px;background:var(--ca);border-bottom:1px solid var(--li)}
 .t-logo{display:flex;align-items:center;gap:8px;min-height:44px}
-.nome-app{font:600 21px/1 Poppins,var(--ui);letter-spacing:-.01em}
+.nome-app{font:600 21px/1 var(--ui);letter-spacing:-.02em}
 .t-stato{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;font-size:13px;color:var(--mu)}
 .t-imp,.btn-icona{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;flex:none}
 .t-indietro{display:flex;align-items:center;gap:6px;min-height:44px;font-size:17px;font-weight:500;min-width:0;flex:1 1 auto}
@@ -329,15 +329,15 @@ body[data-rotta="impostazioni"] .barra,body[data-rotta="fonti"] .barra,body[data
 @keyframes sale{from{transform:translateY(30px);opacity:.5}}
 
 /* apertura animata */
-#avvio{position:fixed;inset:0;z-index:100;background:#0E1D2A;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease;--segno:#E9EDEC;--segno-linea:#3E5568;--o:#E8A867}
+#avvio{position:fixed;inset:0;z-index:100;background:#0E1D2A;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease;--segno:#E9EDEC;--segno-linea:#9FB0BD;--o:#E8A867;--v:#3FA597}
 #avvio.via{opacity:0}
 .av-corpo{display:flex;flex-direction:column;align-items:center;gap:18px}
-.av-nome{font:600 46px/1 Poppins,sans-serif;color:#E9EDEC;letter-spacing:-.01em}
+.av-nome{font:600 46px/1 'Space Grotesk',sans-serif;color:#E9EDEC;letter-spacing:-.01em}
 .av-by{font:500 13px var(--ui);color:#9FB0BD} .av-by b{color:#E9EDEC}
 #avvio .linea{opacity:0;animation:svela .45s ease .05s forwards}
 #avvio .traccia{stroke-dasharray:1;stroke-dashoffset:1;animation:traccia 1.05s cubic-bezier(.4,0,.2,1) .35s forwards}
 #avvio .p{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.3,1.5,.5,1) forwards}
-#avvio .p2{animation-delay:1.35s}
+#avvio .p1{animation-delay:1.2s} #avvio .p2{animation-delay:1.35s}
 #avvio .av-nome,#avvio .av-by{opacity:0;transform:translateY(8px);animation:svela .6s ease forwards}
 #avvio .av-nome{animation-delay:1.55s} #avvio .av-by{animation-delay:1.85s}
 @keyframes traccia{to{stroke-dashoffset:0}} @keyframes pop{to{transform:scale(1)}} @keyframes svela{to{opacity:1;transform:none}}

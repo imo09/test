@@ -4,12 +4,12 @@ const INFO = {
   esplora: { t: 'Tutto quello che arriva dalle fonti, già in ordine. Segui un ramo per vederlo in Oggi.', g: 2 },
   preferiti: { t: 'La stella tiene a portata di mano filoni e storie, anche di rami che non segui.', g: 3 },
   linea: { titolo: "Come leggere l'albero degli eventi", legenda: true, g: 3 },
-  parole: { t: 'Le storie poco sicure che contengono una di queste parole restano qui. scia le ricava dai nomi nei titoli.', g: 4 },
+  parole: { t: 'Le storie poco sicure che contengono una di queste parole restano qui. nodo le ricava dai nomi nei titoli.', g: 4 },
   storia: { t: 'Notizie di fonti diverse sullo stesso fatto, raggruppate in automatico. Il titolo è sempre quello di una fonte.', g: 2 },
   aggiornamento: { t: "Le fonti si leggono ogni 15 minuti. Ad app chiusa, Android aggiorna quando può; iPhone all'apertura.", g: 5 },
   lingue: { t: 'Le lingue in originale restano come sono; le altre si traducono in automatico, sempre segnalate.', g: 5 },
   fonti: { t: 'Servizi pubblici e agenzie di stampa, con feed pubblici. Il giudizio di AllSides o Media Bias/Fact Check informa, non filtra.', g: 5 },
-  togli: { t: 'Togli da qui toglie la storia solo da questo filone. scia impara: le storie molto simili non entreranno più qui.', g: 4 }
+  togli: { t: 'Togli da qui toglie la storia solo da questo filone. nodo impara: le storie molto simili non entreranno più qui.', g: 4 }
 };
 
 const PAROLE = [
@@ -23,12 +23,12 @@ const PAROLE = [
 
 const CAPITOLI = [
   null,
-  { n: '02', t: 'Come scia mette in ordine le notizie', p: [
-    ['A cosa serve', 'Seguire nel tempo le notizie serie senza ordinarle a mano: scia raggruppa, assegna e dà un nome alle vicende da sola.'],
+  { n: '02', t: 'Come nodo mette in ordine le notizie', p: [
+    ['A cosa serve', 'Seguire nel tempo le notizie serie senza ordinarle a mano: nodo raggruppa, assegna e dà un nome alle vicende da sola.'],
     ['Come funziona', 'Ogni 15 minuti un programma legge i feed delle fonti. Le notizie di fonti diverse sullo stesso fatto diventano una storia; la storia va nel sotto-filone più vicino, dentro una categoria e un filone. Quando due storie senza casa si somigliano, o una storia è raccontata da almeno 3 fonti, nasce un sotto-filone nuovo. Ogni domenica i sotto-filoni grandi si dividono in figli, se le storie formano gruppi chiari.'],
     ['Opzioni', 'Puoi seguire o smettere di seguire qualsiasi ramo da Esplora o dal menu del nodo. I nomi si possono cambiare con Rinomina.'],
     ['Esempio', 'Tre testate raccontano il rinvio di un\'udienza: diventa una storia con 3 fonti, che entra nel sotto-filone Processo della vicenda Porto di Levante.'],
-    ['Attenzione', 'I titoli sono sempre quelli veri di una fonte: scia non scrive riassunti. Il raggruppamento può sbagliare; il contorno tratteggiato segnala le storie messe in automatico con poca sicurezza.']
+    ['Attenzione', 'I titoli sono sempre quelli veri di una fonte: nodo non scrive riassunti. Il raggruppamento può sbagliare; il contorno tratteggiato segnala le storie messe in automatico con poca sicurezza.']
   ] },
   { n: '03', t: 'Seguiti, preferiti e letti', p: [
     ['A cosa serve', 'Tenere vicino ciò che ti interessa e sapere a colpo d\'occhio cosa è arrivato da quando hai guardato l\'ultima volta.'],
@@ -39,7 +39,7 @@ const CAPITOLI = [
   ] },
   { n: '04', t: 'Correggere una storia', p: [
     ['A cosa serve', 'Rimettere a posto una storia finita nel filone sbagliato, con gesti piccoli.'],
-    ['Come funziona', 'Sulla storia incerta, Giusto la rende sicura per te. Sposta la porta in un altro nodo; sul computer puoi trascinarla sull\'esploratore. Togli da qui la toglie solo da quel filone. scia impara sul dispositivo: una storia nuova molto simile a una che hai spostato va anche lei nel posto nuovo.'],
+    ['Come funziona', 'Sulla storia incerta, Giusto la rende sicura per te. Sposta la porta in un altro nodo; sul computer puoi trascinarla sull\'esploratore. Togli da qui la toglie solo da quel filone. nodo impara sul dispositivo: una storia nuova molto simile a una che hai spostato va anche lei nel posto nuovo.'],
     ['Opzioni', 'Nel menu del nodo: Rinomina, Unisci con, Sposta in, Segna come letto, Segui o Non seguire, Nascondi, Esporta in Markdown. Le parole del filone si possono modificare.'],
     ['Esempio', 'Sposti in Processo una storia sul patteggiamento: la prossima storia simile andrà da sola in Processo.'],
     ['Attenzione', 'Le correzioni restano su questo dispositivo. Per non perderle, esporta una copia di sicurezza ogni tanto.']
@@ -54,7 +54,7 @@ const CAPITOLI = [
 ];
 
 const PASSI_FEED = [
-  'Apri il repository scia su GitHub e il file raccoglitore/fonti.json.',
+  'Apri il repository dell\'app su GitHub e il file raccoglitore/fonti.json.',
   'Tocca la matita (Modifica) in alto a destra.',
   'Copia un blocco di una fonte esistente e cambia id, nome, lingue e indirizzo del feed.',
   'In fondo tocca Commit changes: dal giro successivo la fonte compare qui, spenta o accesa come hai scritto in predefinita.'

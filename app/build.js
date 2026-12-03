@@ -25,8 +25,8 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="theme-color" content="#F9FBFA">
-<meta name="description" content="scia mette in ordine da sola le notizie serie, lungo una linea del tempo.">
-<title>scia</title>
+<meta name="description" content="nodo mette in ordine da solo le notizie serie, in un albero degli eventi.">
+<title>nodo</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,7 +48,7 @@ for (const f of fs.readdirSync(path.join(QUI, 'font'))) fs.copyFileSync(path.joi
 const icone = ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 icone.forEach(f => fs.copyFileSync(path.join(QUI, 'marchio', f), path.join(DIST, f)));
 fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
-  name: 'scia', short_name: 'scia', lang: 'it', start_url: './', scope: './', display: 'standalone',
+  name: 'nodo', short_name: 'nodo', lang: 'it', start_url: './', scope: './', display: 'standalone',
   background_color: '#0E1D2A', theme_color: '#0E1D2A', description: 'Le notizie serie, in ordine, lungo una linea del tempo.',
   icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]

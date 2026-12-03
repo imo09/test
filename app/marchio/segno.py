@@ -1,19 +1,18 @@
-"""Genera il segno di scia: tre corsie, la linea del tempo al centro e la scia che sale.
+"""Genera il segno di nodo (istruzioni 0.2, punto 126): un tronco che arriva a un nodo e si apre in due rami.
 
-Uso: python segno.py  (scrive gli SVG nella stessa cartella)
-Il ramo basso nasce più grosso, si assottiglia e con un solo tratto continuo
-attraversa la linea del tempo e sale alla corsia alta, dove finisce sul pallino ottone (oggi).
+Uso: python segno.py  (scrive gli SVG nella stessa cartella e segno-dati.txt per app/src/50-icone.js)
+Nessun tratto si sovrappone a un altro: il tronco si ferma prima del cerchio, i rami partono fuori dal cerchio
+e finiscono prima dei pallini. La funzione distanze() lo controlla a ogni generazione.
 """
 import math, pathlib
 
-BASSO, CENTRO, ALTO = 46.0, 32.0, 18.0
-# centro della scia come curve di Bézier cubiche
-CURVE = [
-    ((5, BASSO), (9, BASSO), (12, BASSO), (15, BASSO)),
-    # un solo tratto continuo: attraversa la linea del tempo senza fermarsi
-    ((15, BASSO), (31, BASSO), (33, ALTO), (49, ALTO)),
-]
-W_INIZIO, W_CORPO = 8.2, 4.6
+NODO, R_NODO, S_NODO = (29.0, 40.0), 5.5, 4.0           # cerchio: centro, raggio, spessore
+TRONCO = ((6.0, 40.0), (17.0, 40.0)), 4.0                 # da, a, spessore
+ALTO = ((37.5, 31.5), (40.5, 28.0), (42.0, 23.0), (45.0, 22.0)), 4.5   # ramo verso oggi
+BASSO = ((38.0, 47.5), (41.0, 49.0), (43.0, 50.0), (46.0, 50.0)), 3.5  # ramo che resta
+OGGI, R_OGGI = (54.0, 17.5), 5.5
+FINE, R_FINE = (53.5, 50.0), 3.4
+SPAZIO_MIN = 1.5
 
 
 def bez(p, t):
@@ -22,60 +21,40 @@ def bez(p, t):
     return a * x0 + b * x1 + c * x2 + d * x3, a * y0 + b * y1 + c * y2 + d * y3
 
 
-def punti(n=24):
-    out = []
-    for i, c in enumerate(CURVE):
-        for k in range(n + 1):
-            if i and k == 0:
-                continue
-            out.append(bez(c, k / n))
-    return out
+def distanze():
+    """Spazio minimo fra il bordo di ogni tratto e gli altri elementi: deve restare positivo."""
+    anello = lambda p: abs(math.dist(p, NODO) - R_NODO)
+    m = []
+    (t0, t1), st = TRONCO
+    m.append(anello(t1) - S_NODO / 2 - st / 2)
+    for curva, sp, (c, r) in ((ALTO[0], ALTO[1], (OGGI, R_OGGI)), (BASSO[0], BASSO[1], (FINE, R_FINE))):
+        pts = [bez(curva, k / 40) for k in range(41)]
+        m.append(min(anello(p) for p in pts) - S_NODO / 2 - sp / 2)
+        m.append(min(math.dist(p, c) for p in pts) - r - sp / 2)
+    alto = [bez(ALTO[0], k / 40) for k in range(41)]
+    basso = [bez(BASSO[0], k / 40) for k in range(41)]
+    m.append(min(math.dist(a, b) for a in alto for b in basso) - ALTO[1] / 2 - BASSO[1] / 2)
+    return min(m)
 
 
-def contorno():
-    pts = punti()
-    lun = [0.0]
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        lun.append(lun[-1] + math.hypot(x1 - x0, y1 - y0))
-    tot, sx, dx = lun[-1], [], []
-    for i, (x, y) in enumerate(pts):
-        a, b = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
-        tx, ty = b[0] - a[0], b[1] - a[1]
-        n = math.hypot(tx, ty) or 1
-        nx, ny = -ty / n, tx / n
-        f = min(lun[i] / (tot * 0.40), 1)          # assottigliamento nella prima parte
-        w = W_INIZIO + (W_CORPO - W_INIZIO) * (1 - (1 - f) ** 2)
-        sx.append((x + nx * w / 2, y + ny * w / 2))
-        dx.append((x - nx * w / 2, y - ny * w / 2))
-    # punta arrotondata all'inizio, taglio tondo alla fine
-    r0, r1 = W_INIZIO / 2, W_CORPO / 2
-    d = f"M{sx[0][0]:.2f} {sx[0][1]:.2f}"
-    d += "".join(f"L{x:.2f} {y:.2f}" for x, y in sx[1:])
-    d += f"A{r1} {r1} 0 0 0 {dx[-1][0]:.2f} {dx[-1][1]:.2f}"
-    d += "".join(f"L{x:.2f} {y:.2f}" for x, y in reversed(dx[:-1]))
-    d += f"A{r0} {r0} 0 0 0 {sx[0][0]:.2f} {sx[0][1]:.2f}Z"
-    return d
+def curva(p):
+    return f"M{p[0][0]} {p[0][1]}C{p[1][0]} {p[1][1]} {p[2][0]} {p[2][1]} {p[3][0]} {p[3][1]}"
 
 
-def linea_centro():
-    """Centro della scia come tracciato semplice (serve all'animazione di apertura)."""
-    c = CURVE
-    return (f"M{c[0][0][0]} {c[0][0][1]}" + "".join(
-        f"C{p[1][0]} {p[1][1]} {p[2][0]} {p[2][1]} {p[3][0]} {p[3][1]}" for p in c))
-
-
+TRATTI = {"tronco": f"M{TRONCO[0][0][0]} {TRONCO[0][0][1]}H{TRONCO[0][1][0]}", "alto": curva(ALTO[0]), "basso": curva(BASSO[0])}
 COLORI = {
-    "chiaro": dict(scia="#0E1D2A", tempo="#B9C4CB", oggi="#C99A4E"),
-    "scuro": dict(scia="#E9EDEC", tempo="#3E5568", oggi="#E8A867"),
+    "chiaro": dict(passato="#586B7B", ramo="#2F9184", oggi="#C99A4E"),
+    "scuro": dict(passato="#9FB0BD", ramo="#3FA597", oggi="#E8A867"),
 }
 
 
 def gruppo(col):
-    return (f'<path d="M4 {CENTRO}H60" stroke="{col["tempo"]}" stroke-width="2.4" stroke-linecap="round"/>'
-            f'<circle cx="11" cy="{CENTRO}" r="1.9" fill="{col["tempo"]}"/>'
-            f'<circle cx="55" cy="{CENTRO}" r="1.9" fill="{col["tempo"]}"/>'
-            f'<path d="{contorno()}" fill="{col["scia"]}"/>'
-            f'<circle cx="54.5" cy="{ALTO}" r="5.4" fill="{col["oggi"]}"/>')
+    return (f'<path d="{TRATTI["tronco"]}" stroke="{col["passato"]}" stroke-width="{TRONCO[1]}" stroke-linecap="round" fill="none"/>'
+            f'<path d="{TRATTI["basso"]}" stroke="{col["passato"]}" stroke-width="{BASSO[1]}" stroke-linecap="round" fill="none"/>'
+            f'<circle cx="{NODO[0]}" cy="{NODO[1]}" r="{R_NODO}" stroke="{col["ramo"]}" stroke-width="{S_NODO}" fill="none"/>'
+            f'<path d="{TRATTI["alto"]}" stroke="{col["ramo"]}" stroke-width="{ALTO[1]}" stroke-linecap="round" fill="none"/>'
+            f'<circle cx="{FINE[0]}" cy="{FINE[1]}" r="{R_FINE}" fill="{col["passato"]}"/>'
+            f'<circle cx="{OGGI[0]}" cy="{OGGI[1]}" r="{R_OGGI}" fill="{col["oggi"]}"/>')
 
 
 def segno(tema):
@@ -83,12 +62,11 @@ def segno(tema):
 
 
 def icona(tema, scala=0.80, fondo=None):
-    col = COLORI[tema]
     fondo = fondo or ("#F9FBFA" if tema == "chiaro" else "#0E1D2A")
     s = 512 * scala / 64
     o = (512 - 64 * s) / 2
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="{fondo}"/>'
-            f'<g transform="translate({o:.2f} {o:.2f}) scale({s:.4f})">{gruppo(col)}</g></svg>\n')
+            f'<g transform="translate({o:.2f} {o:.2f}) scale({s:.4f})">{gruppo(COLORI[tema])}</g></svg>\n')
 
 
 def maschera():
@@ -99,12 +77,13 @@ def maschera():
 
 
 if __name__ == "__main__":
+    assert distanze() >= SPAZIO_MIN, f"tratti troppo vicini: {distanze():.2f}"
     qui = pathlib.Path(__file__).parent
-    (qui / "scia-segno-su-chiaro.svg").write_text(segno("chiaro"))
-    (qui / "scia-segno-su-scuro.svg").write_text(segno("scuro"))
-    (qui / "scia-icona.svg").write_text(icona("scuro"))
-    (qui / "scia-icona-chiara.svg").write_text(icona("chiaro"))
+    (qui / "nodo-segno-su-chiaro.svg").write_text(segno("chiaro"))
+    (qui / "nodo-segno-su-scuro.svg").write_text(segno("scuro"))
+    (qui / "nodo-icona.svg").write_text(icona("scuro"))
+    (qui / "nodo-icona-chiara.svg").write_text(icona("chiaro"))
     (qui / "favicon.svg").write_text(icona("scuro", 0.92))
-    (qui / "scia-icona-maschera.svg").write_text(maschera())
-    (qui / "segno-dati.txt").write_text(f"contorno={contorno()}\ncentro={linea_centro()}\n")
-    print("ok")
+    (qui / "nodo-icona-maschera.svg").write_text(maschera())
+    (qui / "segno-dati.txt").write_text("".join(f"{k}={v}\n" for k, v in TRATTI.items()))
+    print(f"ok, spazio minimo fra i tratti {distanze():.2f}")

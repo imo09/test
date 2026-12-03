@@ -273,7 +273,7 @@ function vistaImpostazioni() {
     `<section class="carta imp"><div class="imp-riga">${ico('avvio', 20)}<h2>Animazione di apertura</h2><span class="spinta"></span>${interruttore('splash', imp.splash, 'Animazione di apertura')}</div></section>` +
     `<nav class="carta lista" aria-label="Altre impostazioni"><a class="imp-link" href="#/fonti">${ico('fonte', 20)}<strong>Fonti</strong><span class="spinta"></span><span class="mu">${attive} di ${(S.D.fonti || []).length} attive</span>${ico('avanti', 18)}</a>` +
     `<a class="imp-link" href="#/guida">${ico('libro', 20)}<strong>Guida</strong><span class="spinta"></span>${ico('avanti', 18)}</a><a class="imp-link" href="#/dati">${ico('scarica', 20)}<strong>Dati e copia di sicurezza</strong><span class="spinta"></span>${ico('avanti', 18)}</a></nav>` +
-    `<p class="mu piccolo centro">scia 0.2 - by nautargo</p>`;
+    `<p class="mu piccolo centro">nodo 0.2 - by nautargo</p>`;
 }
 
 // ---------- Fonti (mock 11, con "via Google News") ----------
@@ -295,10 +295,10 @@ function vistaGuida(n) {
   if (n && CAPITOLI[n - 1]) {
     const c = CAPITOLI[n - 1];
     return `<div class="sch-testa col"><span class="mono mu">${c.n}</span><h1>${esc(c.t)}</h1></div>` + c.p.map(([t, p]) => `<section class="carta guida-par"><h2>${esc(t)}</h2><p class="serif">${esc(p)}</p></section>`).join('') +
-      `<nav class="guida-nav">${n > 2 ? `<a class="link-o" href="#/guida/${n - 1}">${ico('indietro', 16)}${esc(CAPITOLI[n - 2].t)}</a>` : '<a class="link-o" href="#/guida">' + ico('indietro', 16) + 'Le parole di scia</a>'}<span class="spinta"></span>${CAPITOLI[n] ? `<a class="link-o" href="#/guida/${n + 1}">${esc(CAPITOLI[n].t)}${ico('avanti', 16)}</a>` : ''}</nav>`;
+      `<nav class="guida-nav">${n > 2 ? `<a class="link-o" href="#/guida/${n - 1}">${ico('indietro', 16)}${esc(CAPITOLI[n - 2].t)}</a>` : '<a class="link-o" href="#/guida">' + ico('indietro', 16) + 'Le parole di nodo</a>'}<span class="spinta"></span>${CAPITOLI[n] ? `<a class="link-o" href="#/guida/${n + 1}">${esc(CAPITOLI[n].t)}${ico('avanti', 16)}</a>` : ''}</nav>`;
   }
   return titoloSchermata('Guida') +
-    `<section class="carta guida"><button type="button" class="guida-testa" data-az="parole-guida" aria-expanded="${S.paroleAperte}"><h2>Le parole di scia</h2><span class="spinta"></span>${ico(S.paroleAperte ? 'su' : 'giu', 18)}</button>` +
+    `<section class="carta guida"><button type="button" class="guida-testa" data-az="parole-guida" aria-expanded="${S.paroleAperte}"><h2>Le parole di nodo</h2><span class="spinta"></span>${ico(S.paroleAperte ? 'su' : 'giu', 18)}</button>` +
     (S.paroleAperte ? PAROLE.map(p => `<div class="parola-guida"><span class="pg-ico">${p.ico ? ico(p.ico, 22) : '<span class="pallino grande" aria-hidden="true"></span>'}</span><div><strong>${p.p}</strong><p class="serif">${esc(p.t)}</p></div></div>`).join('') : '') + '</section>' +
     `<nav class="carta lista">${CAPITOLI.slice(1).map((c, i) => `<a class="imp-link" href="#/guida/${i + 2}"><span class="mono mu">${c.n}</span><span>${esc(c.t)}</span><span class="spinta"></span>${ico('avanti', 18)}</a>`).join('')}</nav>`;
 }
@@ -342,7 +342,7 @@ function testata() {
     azioni = (i >= 0 ? `<span class="mono mu">${i + 1} di ${ctx.length}</span>` : '') + `<button type="button" class="btn-icona${st ? ' tx-o' : ''}" data-az="stella" data-id="${r.id}" aria-pressed="${st}" aria-label="${st ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}">${ico('stella', 22, st ? 'pieno' : '')}</button>` +
       `<button type="button" class="btn-icona" data-az="menu-storia" data-id="${r.id}" data-x="${r.da || ''}" aria-label="Altre azioni">${ico('altro', 22)}</button>`;
   }
-  return `<a class="t-logo${dettaglio ? ' su-pc' : ''}" href="#/oggi" aria-label="scia, vai a Oggi">${segno(30)}<span class="nome-app">scia</span></a>` +
+  return `<a class="t-logo${dettaglio ? ' su-pc' : ''}" href="#/oggi" aria-label="nodo, vai a Oggi">${segno(30)}<span class="nome-app">nodo</span></a>` +
     (dettaglio ? `<a class="t-indietro solo-tel" href="#/${ind.href}">${ico('indietro', 22)}<span class="ell">${esc(ind.t)}</span></a>` : '') +
     `<nav class="t-briciole solo-pc" aria-label="Percorso">${briciole}</nav><span class="spinta"></span>` +
     `<label class="ricerca t-cerca solo-pc">${ico('cerca', 18)}<input type="search" id="cerca-pc" placeholder="Cerca filoni, storie, luoghi" aria-label="Cerca filoni, storie, luoghi" value="${esc(S.q)}" autocomplete="off"></label>` +

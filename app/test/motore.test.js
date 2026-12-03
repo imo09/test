@@ -170,4 +170,5 @@ test('albero degli eventi: intervallo e tacche; francese tradotto per chi aveva 
   assert.deepEqual(imp.lingueOriginali, ['it', 'en', 'es']); assert.ok(imp.v02 && !('fermo' in imp));
   assert.deepEqual(Motore.migra({ lingueOriginali: ['it', 'fr'] }, PAR).lingueOriginali, ['it', 'fr']);   // scelta propria: resta
   assert.deepEqual(Motore.impostazioniVuote([], PAR).lingueOriginali, ['it', 'en', 'es']);
+  assert.deepEqual(Motore.migraScelte({ seguiti: ['politica', 'esteri'], attese: {} }).seguiti, ['politica', 'mondo']);
 });

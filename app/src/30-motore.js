@@ -21,6 +21,12 @@ const Motore = (() => {
     };
   }
   /** Una volta sola: chi aveva il predefinito della 0.1 (IT, EN, FR, ES) passa al nuovo, FR tradotto (punto 79). */
+  /** Scelte della 0.1: Esteri diventa Mondo. */
+  function migraScelte(sc) {
+    for (const k of ['seguiti', 'nonSeguiti', 'stelle', 'nascosti']) sc[k] = (sc[k] || []).map(x => (x === 'esteri' ? 'mondo' : x));
+    delete sc.attese; delete sc.annulla;
+    return sc;
+  }
   function migra(imp, par) {
     if (imp.v02) return imp;
     const vecchio = ['it', 'en', 'fr', 'es'];
@@ -319,7 +325,7 @@ const Motore = (() => {
              storie, notizie: [...I.D.notizie.values()].filter(n => ids.has(n.id)) };
   }
   function unisciCopia(D, c, modo) {
-    if (!c || c.app !== 'scia') throw new Error('Il file non è una copia di scia.');
+    if (!c || !['scia', 'nodo'].includes(c.app)) throw new Error('Il file non è una copia di nodo.');
     if (modo === 'sostituisci') return { scelte: { ...scelteVuote(D.par), ...c.scelte }, imp: { ...D.imp, ...c.impostazioni }, storie: c.storie || [], notizie: c.notizie || [] };
     const a = D.scelte, b = c.scelte || {};
     const u = (x, y) => [...new Set([...(x || []), ...(y || [])])];
@@ -365,7 +371,7 @@ const Motore = (() => {
   }
 
   return {
-    scelteVuote, impostazioniVuote, migra, indice, nodo, nome, figli, discendenti, antenati, categoria, haFigliSotto,
+    scelteVuote, impostazioniVuote, migra, migraScelte, indice, nodo, nome, figli, discendenti, antenati, categoria, haFigliSotto,
     storieDi, assegnazione, doveSta, ultima, visto, nuovo, nonViste, segnaLetti, puoCadere, seguito, statoSegui, segui, stella, cambiaStella,
     oggi, frase, daQuando, titolo, notizieVisibili, fontiVisibili, fonteNome, conteggi, cerca, markdown,
     daTenere, copia, unisciCopia, intervallo, tacche, vettore, coseno, storiaVisibile

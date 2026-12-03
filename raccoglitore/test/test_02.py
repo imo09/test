@@ -153,3 +153,14 @@ def test_copia_gruppi_coppie_e_nomi():
     assert nomi and not any("dell'" in n or "FACTBOX" in n for n in nomi)
     kuwait = m.s["nodi"][next(iter(_sotto(_trova(m, "Attacco in Kuwait"))))]
     assert "Kuwait" in kuwait["nome"]
+
+
+def test_migrazione_dalla_0_1():
+    stato = {"viste": {}, "fonti": {}, "notizie": {}, "storie": {"s1": {"id": "s1", "s": [{"id": "esteri.africa", "c": 0, "m": "vivaio"}], "_fil": "esteri.africa"}},
+             "nodi": {"esteri": {"id": "esteri", "tipo": "categoria", "gen": None, "stato": "in_corso"},
+                      "esteri.africa": {"id": "esteri.africa", "tipo": "filone", "gen": "esteri", "stato": "in_corso"},
+                      "nx": {"id": "nx", "tipo": "sotto", "gen": "esteri.africa", "stato": "concluso", "chiuso_il": "2026-11-27T10:00:00Z"}}}
+    m = Motore(stato, configurazione("albero-base.json"), PAR, VETT, giro.registro_vuoto(ORA), ORA)
+    assert "esteri" not in m.s["nodi"] and "esteri.africa" not in m.s["nodi"] and "mondo" in m.s["nodi"]
+    assert m.s["nodi"]["nx"]["gen"] == "mondo.altri" and m.s["nodi"]["nx"]["stato"] == "attivo" and "chiuso_il" not in m.s["nodi"]["nx"]
+    assert m.s["storie"]["s1"]["s"][0]["id"] == "mondo.altri"

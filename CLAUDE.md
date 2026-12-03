@@ -1,6 +1,6 @@
-# scia - regole per chi lavora su questo repository
+# nodo (già scia) - regole per chi lavora su questo repository
 
-1. **Prima di ogni sessione**: leggi `docs/scia-istruzioni.md` e l'ultimo handoff (`docs/handoff-0.1.md`).
+1. **Prima di ogni sessione**: leggi `docs/scia-istruzioni.md` e l'ultimo handoff (`docs/handoff-0.2.md`).
 2. **Ambito**: fai solo ciò che la sessione chiede, nessuna modifica non sollecitata.
 3. **Codice**: a parità di risultato, la soluzione con meno codice.
 4. **Soglie**: nessuna soglia nel codice, tutto in `raccoglitore/parametri.json` (la sezione `app` arriva nell'app tramite `app/build.js`).
@@ -12,5 +12,5 @@
     - app: `cd app && npm ci && npm test`
     - sintassi: `python -m py_compile` sui file Python, esbuild sul JavaScript (già dentro `npm test`)
 9. **Dati di prova**: `python raccoglitore/test/simula.py CARTELLA` simula i giri sui feed finti; copia `CARTELLA/dati` in `app/test/dati` quando cambia il formato. I feed finti si rigenerano con `python raccoglitore/test/feed/genera.py` da `notizie.json`.
-10. **Marchio**: il segno si genera con `python app/marchio/segno.py`; i tracciati vanno anche in `app/src/50-icone.js` (`SEGNO_D`, `SEGNO_CENTRO`, da `segno-dati.txt`).
+10. **Marchio**: il segno di nodo si genera con `python app/marchio/segno.py` (controlla che i tratti non si tocchino); i tracciati vanno anche in `app/src/50-icone.js` (`SEGNO_D`, `SEGNO_CENTRO`, da `segno-dati.txt`); le icone PNG si rifanno dagli SVG.
 11. **Fine sessione**: aggiorna l'handoff (etichette [fatto], [deciso], [proposto], [aperto], [da verificare]) e di' a Simo, per passi numerati, cosa deve fare lui.

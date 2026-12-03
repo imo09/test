@@ -1,8 +1,10 @@
-# scia - istruzioni di realizzazione (v0.5, 27/11/2026)
+# nodo (già scia) - istruzioni di realizzazione (v0.6, 3/12/2026)
 
 App **nautargo** che mette in ordine da sola le notizie serie: politica, esteri, economia, giustizia, cronaca e pochi altri ambiti. Le raccoglie dai feed aperti delle testate, le raggruppa in storie e le appende a un albero di categorie, filoni e sotto-filoni, lungo una linea del tempo.
 
 Lettori: chi realizza (tutto il documento) e Simo (sezioni A e T, più i passi a lui indirizzati).
+
+Novità della v0.6 (0.2 realizzata): nome e marchio nodo, categoria Mondo e filoni per paese, niente stati, albero degli eventi, letti e selezione, pannelli ridimensionabili. Dettagli e motivi in `docs/scia-0.2-istruzioni.md` e `docs/scia-0.2-analisi-copia.md`; dove questo file e quelli divergono, vale questo file.
 
 Legenda: **[deciso]** scelto da Simo. **[proposto]** scelta di questo documento: chi esegue la realizza così finché Simo non la cambia. **[da verificare]** da controllare sulla fonte ufficiale o con una prova prima di fissarla nel codice.
 
@@ -11,7 +13,7 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 ## A. Quadro
 
 1. **Obiettivo** [deciso]: seguire nel tempo le notizie serie, dalla politica all'economia alla cronaca. Gerarchia verso il basso (Categoria > Filone > Sotto-filone > Storia), tempo verso destra.
-2. **Nome e marchio** [deciso]: scia, minuscolo, senza sottotitolo. Marchio "Cambio di corsia": pallino acciaio = prima storia, una s che cambia corsia = il filone nel tempo, pallino ottone = oggi. Segno e icone in `marchio/`, avvio animato in `marchio/avvio.html` (traccia della s, poi i pallini, poi il nome; fermo con "riduci movimento").
+2. **Nome e marchio** [deciso, 3 dic 2026]: nodo, minuscolo. Segno: un tronco che arriva a un nodo e si apre in due rami, quello alto arriva al pallino ottone (oggi); nessun tratto tocca un altro. Generato da `app/marchio/segno.py`; scritta in Space Grotesk 600. Indirizzo, repository e chiavi interne restano scia finché Simo non li cambia.
 3. **L'app lavora da sola** [deciso]: raggruppa, assegna, crea sotto-filoni, chiude e riapre. L'utente segue, mette stelle e corregge di rado, con gesti piccoli. L'operatività umana non deve prevalere.
 4. **Storia d'uso (collaudo)**: "Apro scia la mattina: leggo che 4 filoni si sono mossi. Tocco Processo, vedo la storia di ieri raccontata da 3 fonti, confronto i titoli e apro l'articolo. Senza aver creato nulla a mano, trovo già il sotto-filone nuovo della passerella crollata. In 30 secondi so a che punto sono."
 5. **Destinazione** [deciso]: personale ora, pubblica dopo le prove. **Prezzo** [deciso]: gratis, senza pubblicità.
@@ -33,7 +35,7 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 
 16. **Categoria**: il grande tema, solo ambiti seri [deciso]. Nove predefinite, ognuna con il suo colore e la sua icona (punto 103); Giustizia e Cronaca sono separate [deciso]. Seguite all'avvio: Politica, Esteri, Economia [deciso], Giustizia, Cronaca; le altre quattro stanno in Esplora con Segui. Filoni di partenza [proposto]:
     - (a) Politica: Italia, Unione europea, Regioni e comuni, Referendum ed elezioni;
-    - (b) Esteri: Europa, Americhe, Medio Oriente, Africa, Asia e Pacifico, Organizzazioni internazionali, Difesa e conflitti;
+    - (b) Mondo [deciso, al posto di Esteri]: Guerra in Ucraina, Medio Oriente, Organizzazioni internazionali, Difesa e conflitti, più i filoni dei paesi che nascono da soli;
     - (c) Economia: Conti pubblici e legge di bilancio, Mercati e borsa, Imprese e fusioni, Lavoro, Energia, Banche e tassi;
     - (d) Giustizia: Inchieste, Processi, Riforme della giustizia, Corti supreme e internazionali;
     - (e) Cronaca: Fatti, Incidenti e disastri, Sicurezza, Criminalità organizzata;
@@ -41,7 +43,7 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
     - (g) Salute: Sanità pubblica, Ricerca medica, Epidemie;
     - (h) Scienza e tecnologia: Spazio, Ricerca, Digitale e intelligenza artificiale, Sicurezza informatica;
     - (i) Società e diritti: Diritti civili, Istruzione e università, Migrazioni, Demografia e welfare.
-17. **Filone**: un'area dentro la categoria (Italia, Unione europea, Mercati e borsa, Inchieste).
+17. **Filone**: un'area dentro la categoria (Italia, Unione europea, Mercati e borsa) oppure un paese (Politica › Spagna, Cronaca › Svizzera). Ogni categoria vale per tutti i paesi [deciso]: i filoni fissi di Politica, Cronaca e Giustizia valgono per l'Italia, le storie di un altro paese vanno nel filone di quel paese, che nasce con almeno 3 storie in 14 giorni (prima stanno in Altri paesi).
 18. **Sotto-filone**: una vicenda precisa, per esempio una singola inchiesta come Garlasco. Può contenere altri sotto-filoni (Indagini, Processo, Risarcimenti); la profondità è libera.
 19. **Storia**: un episodio, cioè le notizie di più fonti sullo stesso fatto. È il pallino sulla linea del tempo.
 20. **Notizia**: titolo, breve estratto e link di una fonte.
@@ -49,7 +51,7 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 22. **Seguiti**: i rami dell'albero che l'utente segue. Oggi mostra solo questi. Chi segue un ramo segue anche i sotto-filoni che vi nasceranno.
 23. **Preferiti**: stella su filoni, sotto-filoni e singole storie, anche di rami non seguiti.
 24. **Esplora**: l'albero intero, seguito o no.
-25. **Stati**: In corso, Fermo, Concluso. Chiusura e riapertura sono automatiche [deciso]: l'evento "riaperto" segnala un concluso che riceve una storia nuova.
+25. **Stati** [deciso, tolti nella 0.2]: niente In corso, Fermo, Concluso, né chiusura e riapertura automatiche. A destra delle righe c'è la data dell'ultima storia; un sotto-filone è nuovo finché non lo apri o lo segni come letto.
 26. **Parole nell'interfaccia**: "storia" e "notizia" non vanno mai confuse; nei testi si parla di filoni anche per i sotto-filoni quando il livello non conta ("4 filoni si sono mossi").
 
 ## D. Architettura
@@ -89,19 +91,19 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 36. **3. Scarta**: notizie già viste; notizie più vecchie di 72 ore al primo passaggio; percorsi di opinione e dirette (`/opinion/`, `/opinione/`, `/commento/`, `/commenti/`, `/editoriale/`, `/analysis/`, `/blog/`, `/live/`) e di ambiti esclusi (`/sport/`, `/spettacoli/`, `/cinema/`, `/people/`, `/gossip/`); notizie fuori tema, con somiglianza sotto 0,30 rispetto a tutte le categorie o più vicine ai prototipi esclusi (sport, gossip, spettacolo) che a qualsiasi categoria.
 37. **4. Traduci**: titoli ed estratti non italiani vengono tradotti in italiano con i modelli OPUS-MT (`en-it`, `fr-it`, `es-it`, `de-it`) [da verificare disponibilità e qualità di ciascuno nella prova P4]. L'originale resta sempre; la traduzione va nel campo `it`.
 38. **5. Vettori**: `paraphrase-multilingual-MiniLM-L12-v2` su "titolo. estratto" in lingua originale, normalizzati e salvati in int8 (384 byte). Analogia: ogni notizia diventa un punto su una mappa dei significati, e notizie con lo stesso senso, anche in lingue diverse, finiscono vicine.
-39. **6. Storie**: una notizia entra nella storia più vicina se la somiglianza con il suo centro è almeno 0,75 e l'ultima notizia della storia ha meno di 36 ore; altrimenti apre una storia nuova. Il titolo della storia è quello della notizia più vicina al centro, preferendo l'italiano; si ricalcola quando entrano notizie nuove.
-40. **7. Categoria e filone**: punteggio = 0,70 per la somiglianza con i prototipi + 0,30 per l'indizio della sezione del feed (per esempio, il feed Politica di ANSA indica Politica). I prototipi stanno in `albero-base.json`: una frase descrittiva e parole guida per filone (Unione europea: Commissione europea, Parlamento europeo, Consiglio Ue, Bruxelles, Strasburgo). Per Esteri un elenco di paesi, in 5 lingue, assegna l'area. Per Economia un elenco di società quotate e indici di borsa (Nvidia, FTSE MIB, DAX e simili) aiuta Mercati e borsa e Imprese e fusioni [proposto]. I filoni di secondo livello non nascono da soli: il raccoglitore annota nel registro i gruppi che non trovano posto.
-41. **8. Sotto-filone**: punteggio con ogni sotto-filone attivo = somiglianza con il suo centro, +0,05 se la storia condivide un nome raro (parola maiuscola non a inizio frase, poco frequente nell'ultimo mese).
+39. **6. Storie**: una notizia entra nella storia più vicina se l'ultima notizia ha meno di 36 ore e il coseno è almeno 0,75, oppure il punteggio combinato (coseno più 0,12 per nome raro in comune, pesato per rarità, meno 0,15 se una delle due ha nomi rari e non ne condividono nessuno) è almeno 0,85. Nomi: parole maiuscole, il soggetto in testa al titolo, numeri con unità e luoghi ricondotti al codice del paese (`luoghi.json`). Prima: esclusioni sul titolo (`esclusioni.json`: sport, programmi, titoli sotto 5 parole, prefissi e suffissi).
+40. **7. Luogo, categoria e filone**: `dove` = paese più citato (o quello della fonte); punteggio = 0,70 prototipi + 0,30 sezione, più elenchi e luoghi dei filoni di Mondo. In Politica, Cronaca, Giustizia e Mondo una storia di un paese estero va nel filone del paese (in Mondo resta nel tema se la somiglianza è almeno 0,45); con `dove` Ue va in Politica › Unione europea. Ogni storia salva il punteggio del filone (`cf`).
+41. **8. Sotto-filone**: punteggio combinato con il centro e i nomi del sotto-filone; da 0,70 sicura, fra 0,62 e 0,70 incerta, sotto vivaio. La fiducia salvata si calcola senza la storia stessa.
     - (a) da 0,70 in su: assegnazione sicura;
     - (b) fra 0,62 e 0,70: incerta, con contorno tratteggiato nell'app;
     - (c) sotto 0,62: la storia va nel vivaio.
 42. **Più filoni** [deciso]: la storia entra anche in ogni altro sotto-filone con punteggio di almeno 0,66, al massimo 3 in tutto, anche di categorie diverse. Esempi: un referendum sulla giustizia in Giustizia e in Politica; la legge di bilancio in Economia e in Politica; un fatto di cronaca in Cronaca e in Giustizia › Inchieste.
-43. **Vivaio**: storie senza casa, per 7 giorni. Nasce un sotto-filone nuovo quando 2 storie del vivaio si somigliano (almeno 0,62) oppure quando una storia ha almeno 3 fonti. Dopo 7 giorni le altre restano "storie sciolte" del filone, visibili in Esplora.
+43. **Vivaio**: storie senza casa, per 7 giorni. A ogni giro provano i sotto-filoni esistenti, poi si raggruppano insieme (collegamento medio sul punteggio combinato, soglia 0,62): ogni gruppo di 2 o più storie, o una storia con almeno 3 fonti, fa nascere un sotto-filone nel filone più frequente; le rimaste riprovano subito i nuovi. Dopo 7 giorni restano storie sciolte.
 44. **Sotto-filoni figli**: ogni domenica, un sotto-filone con almeno 12 storie viene ricontrollato con un raggruppamento gerarchico (collegamento medio, soglia 0,55). Se escono almeno 2 gruppi da 4 storie o più, nascono i figli; le storie restano anche nel genitore.
-45. **Fusioni**: due sotto-filoni dello stesso filone con centri simili almeno 0,82 si fondono; l'id vecchio diventa un alias, così l'app non perde stelle e scelte.
-46. **Nomi**: un sotto-filone nuovo prende il gruppo di parole maiuscole più frequente nei titoli italiani ("Porto di Levante") più la parola più distintiva (c-TF-IDF sui titoli degli ultimi 30 giorni): "Porto di Levante, appalti". Il nome si fissa dopo 3 storie; la rinomina dell'utente è locale e vince sempre.
+45. **Fusioni**: due sotto-filoni attivi negli ultimi 14 giorni si fondono, anche fra filoni e categorie diverse, se i centri hanno coseno almeno 0,75, oppure stesso nome e coseno almeno 0,60, oppure almeno 2 nomi rari in comune e punteggio combinato almeno 0,80. Resta quello con più storie; l'altro diventa alias e finisce in `fuso_da` (con le sue storie, per Separa).
+46. **Nomi**: a regole (`temi.json`, `luoghi.json`): tema e luogo ("Elezioni in Spagna"), tema e nome ("Bilancio Ue"), nome proprio ricorrente, paese, tema, infine l'inizio del titolo più centrale. Luoghi e nomi devono stare in almeno 2 storie, il tema in metà. Mai verbi o parole con l'apostrofo spezzate; i figli prendono il tema che li distingue (Processo). Si fissa dopo 3 storie, si ricalcola dopo una fusione; la rinomina dell'utente vince.
 47. **Centro**: media dei vettori delle ultime 30 storie del sotto-filone.
-48. **Conclusione automatica** [deciso]: se una storia sicura contiene parole di chiusura (`parole-chiusura.json`, in IT EN FR ES DE: sentenza definitiva, condannato, assolto, archiviata, firmato, ratificato, approvata definitivamente, verdict, convicted, acquitted, signed, ratified, e così via) ed è raccontata da almeno 2 fonti, il sotto-filone diventa Concluso, con data e storia di chiusura. Se dopo la chiusura arriva una storia sicura, il sotto-filone si riapre da solo: torna In corso, con l'evento "riaperto" in Oggi. Per entrambi gli eventi c'è Annulla nell'app.
+48. **Conclusione automatica** [tolta nella 0.2]: le parole di chiusura sbagliavano ("hanno condannato l'attacco"); `parole-chiusura.json` non c'è più.
 49. **9. Scrivi**: aggiorna albero, stati e file. Conserva i pezzi orari per 7 giorni e i riassunti giornalieri per 180; i nodi senza storie da 365 giorni passano ad archiviati.
 50. **10. Pubblica**: riscrive il ramo `dati` e pubblica su Pages.
 51. **Registro del giro**: `dati/giro.json` con ora, fonti riuscite e fallite, notizie nuove, storie, sotto-filoni nati, fusi e conclusi, durata.
@@ -113,8 +115,8 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 54. **`dati/ore/AAAA-MM-GGTHH.json`**: `{notizie:[...], storie:[...]}` nuove o cambiate in quell'ora. Immutabile dopo l'ora chiusa.
 55. **`dati/giorni/AAAA-MM-GG.json`**: lo stesso per un giorno intero, per chi torna dopo più di 2 giorni.
 56. **Notizia**: `{id, f, l, u, t, e, it:{t, e}, d}` con fonte, lingua, indirizzo, titolo, estratto, traduzione, data.
-57. **Storia**: `{id, t, tl, n:[id notizie], nf, p, u, v, s:[{id, c, m}], ch}` con titolo, lingua del titolo, notizie, numero di fonti, prima e ultima data, vettore in base64, sotto-filoni con fiducia e modo ("sicura" o "incerta"), indicazione di chiusura.
-58. **`dati/albero.json`**: `{nodi:[{id, tipo, nome, gen, nato, alias:[], parole:[], ns, ultima, stato, chiuso_il}]}` con tipo (categoria, filone, sotto), genitore, data di nascita, parole del filone, numero di storie. I centri restano nello stato privato del raccoglitore e l'app non li scarica.
+57. **Storia**: `{id, t, tl, n:[id notizie], nf, p, u, v, s:[{id, c, m}], cf, dove}` con punteggio del filone e paese.
+58. **`dati/albero.json`**: `{nodi:[{id, tipo, nome, gen, nato, alias:[], parole:[], ns, ultima, stato, fuso_da, prime}]}`; `stato` vale solo attivo o archiviato. `indice.json` ha `v: 2`.
 59. **`dati/fonti.json`**: `{id, nome, lingue, feed:[{url, lingua, sezione}], tipo, valutazione:{ente, giudizio, link}, predefinita}`.
 60. **Peso stimato**: 300-500 storie al giorno, circa 0,80 kB l'una con vettore, quindi circa 0,40 MB al giorno [da verificare nella prova P3].
 
@@ -122,18 +124,24 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 
 61. **Tecnica** [proposto]: JavaScript semplice, nessuna libreria. Un solo `index.html` più service worker, manifest, icone e font, costruito da sorgenti numerati con `build.js`, come nembo. Regola di sicurezza (CSP) senza origini esterne: tutto sta sullo stesso sito.
 62. **Moduli**: `00-util`, `10-dati` (indice, pezzi, cache), `20-archivio` (IndexedDB), `30-motore` (stati, fermo, viste, correzioni; nessun accesso al DOM, provato da solo), `40-albero`, `50-icone`, `60-ui`, `70-guida` (testi), `80-app`.
-63. **Archivio**: notizie, storie, nodi, scelte (seguiti, stelle, rinomine, spostamenti, tolte, attese, note), impostazioni. Le storie dei rami seguiti o con stella restano per sempre, le altre 30 giorni.
+63. **Archivio**: notizie, storie, nodi, scelte (seguiti, stelle, rinomine, spostamenti, tolte, note, parole, visti, separati, primo avvio), impostazioni (anche larghezze dei pannelli). Le storie dei rami seguiti o con stella restano per sempre, le altre 30 giorni.
 64. **Aggiornamento**: all'apertura e ogni N minuti (impostazione) scarica `indice.json`, poi solo i pezzi mancanti; dopo più di 2 giorni di assenza usa i riassunti giornalieri. Periodic Background Sync dove esiste (Chrome con app installata, frequenza decisa dal browser); su iPhone all'apertura.
-65. **Fermo**: ritmo = media degli intervalli fra le ultime 10 storie; soglia = doppio del ritmo, fra 14 e 45 giorni; con meno di 3 storie, 14 giorni. Impostazione generale: Automatico, 14 o 30 giorni. Per ogni nodo: "Aspetta fino al".
-66. **Stato dei genitori**: In corso se almeno un figlio è in corso; Fermo se nessuno è in corso e almeno uno è fermo; Concluso se tutti sono conclusi.
+65. **Fermo** [tolto nella 0.2].
+66. **Stato dei genitori** [tolto nella 0.2].
 67. **Correzioni piccole** [deciso: poco invasive]:
+    - (a) "Giusto" sulla storia incerta: per te diventa sicura;
+    - (b) "Sposta" su una storia: scegli il nodo, o sul computer la trascini sul navigatore;
+    - (c) "Togli da qui";
+    - (d) nel menu dei nodi: Rinomina, Unisci con, Sposta in, Segna come letto, Segui o Non seguire, Nascondi, Esporta in Markdown;
+    - (e) nel navigatore: selezione multipla (Ctrl o Cmd, Maiuscole, Seleziona), Segna come letti, Sposta in, Unisci, trascinamento (sotto-filone su filone o sotto-filone, filone su categoria) con Annulla;
+    - (f) Separa su un sotto-filone unito in automatico, solo sul dispositivo.
     - (a) "Giusto" sulla storia incerta: per te diventa sicura;
     - (b) "Sposta" su una storia: scegli il nodo, o sul computer la trascini sull'esploratore;
     - (c) "Togli da qui";
     - (d) nel menu dei nodi: Rinomina, Unisci con, Sposta in, Segui o Non seguire, Nascondi, Aspetta fino al, Esporta in Markdown;
     - (e) Annulla per chiusure e riaperture automatiche, in Oggi e nel nodo.
 68. **Impara dalle correzioni** (sul dispositivo): una storia nuova con somiglianza di almeno 0,75 a una che hai spostato da A a B va anche lei in B; se somiglia a una che hai tolto da A, non entra in A.
-69. **Oggi**: sotto-filoni seguiti con storie nuove dall'ultima apertura, dal più recente; eventi automatici (nuovo, concluso, riaperto) in righe piccole con Annulla dove serve. Frase in cima costruita dai dati: "4 filoni si sono mossi da ieri sera", oppure "Nessuna novità dalle 08:10".
+69. **Oggi**: sotto-filoni seguiti con storie arrivate dopo l'ultima volta che li hai visti, dal più recente, e "Segna tutto come letto". Frase in cima costruita dai dati.
 70. **Ricerca**: nei nomi dei nodi e nei titoli delle storie salvate, anche in quelli tradotti.
 71. **Copia di sicurezza**: esporta in JSON (scelte, note, storie salvate); importa con Sostituisci o Unisci; promemoria se l'ultima copia ha più di 30 giorni (rischio iPhone).
 72. **Esporta un sotto-filone** in Markdown, leggibile da folio.
@@ -142,17 +150,17 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 
 73. **Telefono** (prove a 360 x 640 e 390 x 844): barra in basso Oggi, Seguiti, Preferiti, Esplora; in alto il logo, l'ora dell'ultimo aggiornamento e Impostazioni.
 74. **Oggi**: data, frase-risposta, schede dei sotto-filoni mossi (percorso, titolo della storia, ora, fonti, stella, "nuovo", "riaperto"), righe degli eventi automatici.
-75. **Seguiti**: albero seguito con filtri (Tutti, In corso, Fermi, Conclusi, stella) e "Segui altro" verso Esplora.
+75. **Seguiti**: albero seguito con filtri (Tutti, Nuovi, stella), Seleziona e "Segui altro" verso Esplora.
 76. **Esplora**: ricerca, "Nati oggi" (sotto-filoni nuovi, con stella e Segui), le nove categorie con icona colorata, conteggi e stato (seguita, in parte, Segui).
 77. **Preferiti**: Tutti, Filoni, Storie; storie anche di rami non seguiti, con l'etichetta "non seguito".
-78. **Sotto-filone con figli**: percorso, nome, conteggi, stella, frase-risposta, corsie dei figli con fascia dell'anno e mesi, ultime storie con la data completa (al massimo 5) e "Elenco completo".
-79. **Sotto-filone**: stato con pulsante i del fermo, il punto e la mia nota, storie in verticale (la più recente in alto, poi "Elenco completo"), storie incerte con le micro-azioni, parole del filone.
+78. **Categoria e filone**: sul computer l'albero degli eventi fisso in cima al centro (tronco la categoria, corsie i filoni, rami i sotto-filoni; scala Adatta, Giorni, Settimane, Mesi, Anni; trascinamento nel tempo, Oggi, Riduci); sul telefono l'albero scorre di lato dentro la categoria. Sotto, i sotto-filoni con l'ultimo titolo.
+79. **Sotto-filone**: nome, numeri veri (storie, fonti, prima e ultima storia), "Unito in automatico da" con Separa, la nota a richiesta, sul telefono la sua linea del tempo, storie raggruppate per giorno con ora, fonti e traduzione, parole del filone (finestra con etichette, Aggiungi, suggerimenti, al massimo 8).
     - **Elenco completo** [deciso]: Storie o Notizie, dalla più recente, a gruppi di 10, 30 o 50 (predefinito 10, la scelta resta salvata); raggruppate per mese con l'anno; in fondo "10 di 16" e "Mostra le altre N". Sul computer si apre al centro, al posto della linea del tempo.
 80. **Storia**: data completa, titolo, filoni a cui appartiene e Sposta, estratto con la fonte, notizie con lingua, ora, link e traduzione segnalata, Togli da qui, stella.
 81. **Impostazioni**: Cerca nuove storie, Lingue, Tema, Quando è fermo, Fonti, Guida, Dati e copia di sicurezza.
 82. **Fonti**: elenco con lingue, giudizio o stato di errore, interruttore; Aggiungi un feed RSS.
 83. **Guida**: Le parole di scia, poi i capitoli.
-84. **Computer**: tre colonne (esploratore, centro, storia scelta); sotto 1024 px il dettaglio diventa un foglio laterale, sotto 700 px vale il telefono. Scala del tempo Settimane, Mesi, Anni; l'anno è sempre scritto: fascia dell'anno sopra i mesi, date complete nelle liste.
+84. **Computer**: tre colonne ridimensionabili (navigatore 220-480 px, dettaglio 280-640 px, da mouse e tastiera, salvate); il percorso sta solo nella testata. Sotto 1024 px il dettaglio diventa un foglio laterale, sotto 700 px vale il telefono.
 
 ## I. Pulsanti i e Guida
 
@@ -161,9 +169,9 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
     - (a) Seguiti: "Qui ci sono i rami che segui. I sotto-filoni che nascono dentro un ramo seguito arrivano da soli.";
     - (b) Esplora: "Tutto quello che arriva dalle fonti, già in ordine. Segui un ramo per vederlo in Oggi.";
     - (c) Preferiti: "La stella tiene a portata di mano filoni e storie, anche di rami che non segui.";
-    - (d) Linea del tempo: legenda dei pallini (più grande = più fonti; vuoto = anche in altri filoni; tratteggiato = messo qui in automatico, poco sicuro; pausa = fermo; spunta = concluso);
-    - (e) Fermo: "Fermo vuol dire silenzio più lungo del solito: più del doppio del suo ritmo. Non vuol dire finito.";
-    - (f) Parole del filone: "scia le ricava dai titoli. Modificarle aiuta a riconoscere le storie giuste.";
+    - (d) Albero degli eventi: legenda (pallino più grande = più fonti; ramo = sotto-filone che nasce dal filone; vuoto = anche in altri filoni; tratteggiato = poco sicuro);
+    - (e) [tolto: fermo];
+    - (f) Parole del filone: "Le storie poco sicure che contengono una di queste parole restano qui.";
     - (g) Come nasce una storia: "Notizie di fonti diverse sullo stesso fatto, raggruppate in automatico. Il titolo è sempre quello di una fonte.";
     - (h) Aggiornamento: "Le fonti si leggono ogni 15 minuti. Ad app chiusa, Android aggiorna quando può; iPhone all'apertura.";
     - (i) Lingue: "Le lingue in originale restano come sono; le altre si traducono in automatico, sempre segnalate.";
@@ -171,16 +179,16 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 87. **Guida**: capitoli a paragrafi fissi (A cosa serve, Come funziona, Opzioni, Esempio, Attenzione):
     - (a) 01 Le parole di scia: Categoria, Filone, Sotto-filone, Storia, Notizia, Fonte, con i testi del mock;
     - (b) 02 Come scia mette in ordine le notizie;
-    - (c) 03 Stati, seguiti e preferiti;
+    - (c) 03 Seguiti, preferiti e letti;
     - (d) 04 Correggere una storia;
     - (e) 05 Lingue, fonti e aggiornamento.
 
 ## J. Impostazioni (valori predefiniti)
 
 88. **Cerca nuove storie**: 15 min, 30 min (predefinito), 1 ora, 3 ore, 6 ore, a mano.
-89. **Lingue**: in originale IT, EN, FR, ES; le altre: Traduci (predefinito), Originale, Nascondi.
+89. **Lingue**: in originale IT, EN, ES [deciso: FR tradotto]; le altre: Traduci (predefinito), Originale, Nascondi.
 90. **Tema**: Automatico (predefinito), Chiaro, Scuro.
-91. **Quando è fermo**: Automatico (predefinito), 14 giorni, 30 giorni.
+91. **Quando è fermo** [tolto nella 0.2].
 92. **Fonti**: tutte le predefinite accese tranne Reuters.
 93. **Dati**: esporta, importa, cancella tutto (con conferma dentro l'app).
 
@@ -206,7 +214,7 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 
 ## L. Lingue
 
-98. **In originale** [deciso]: IT, EN, FR, ES. **Le altre** [deciso]: tradotte in italiano, oppure lasciate in originale o nascoste, a scelta.
+98. **In originale** [deciso]: IT, EN, ES. **Le altre** [deciso]: tradotte in italiano (anche FR), oppure lasciate in originale o nascoste, a scelta.
 99. **Segnalazione**: etichetta "DE tradotto" e titolo originale a un tocco; attributo `lang` sui titoli per i lettori di schermo.
 
 ## M. Aspetto
@@ -243,7 +251,7 @@ Sostituisce `scia-progetto-0.1.md` e `scia-progetto-0.2.md`. Mock: canvas "scia 
 | Società e diritti | persone | #E3E7EB, #4A5866 | #222B33, #B3C0CC |
 
 Altre icone: filone ramo, storia strati, notizia giornale, fonte segnale RSS, data calendario, ora orologio, stella, Oggi linea del polso, Esplora bussola, sposta freccia, togli meno, fine bandiera, riaperto freccia circolare, traduzione, informazioni.
-104. **Stati a vista**: pallino pieno verderame = in corso; pausa ottone = fermo; spunta acciaio = concluso; pallino vuoto = anche in altri filoni; contorno tratteggiato = incerta. Sempre con la parola accanto.
+104. **Stati a vista** [tolti nella 0.2]: restano pallino vuoto = anche in altri filoni e contorno tratteggiato = incerta.
 105. **Movimento**: minimo (comparsa delle liste, apertura della nuvoletta); tutto spento con "riduci movimento".
 106. **Accessibilità**: contrasto di almeno 4,5:1 in entrambi i temi; bersagli di almeno 44 px (le micro-azioni da 32 px hanno un'area di tocco di 44); pulsanti veri con etichette; `aria-current` sulla voce attiva.
 107. **Testi**: italiano; mai lineetta lunga né punto mediano; date "25 nov 2026", ore a 24 ore.
