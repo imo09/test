@@ -18,7 +18,7 @@ function applicaTema(t) {
 applicaTema(ls.get('tema') || 'auto');
 const AVVIO = document.getElementById('avvio');
 if (AVVIO && ls.get('splash') !== '0') {
-  AVVIO.innerHTML = `<div class="av-corpo" role="img" aria-label="scia, by nautargo">${segno(132, true)}<div class="av-nome">scia</div><div class="av-by">by <b>nautargo</b></div></div>`;
+  AVVIO.innerHTML = `<div class="av-corpo" role="img" aria-label="nodo, by nautargo">${segno(132, true)}<div class="av-nome">nodo</div><div class="av-by">by <b>nautargo</b></div></div>`;
   AVVIO.hidden = false;
   const via = () => { AVVIO.classList.add('via'); setTimeout(() => AVVIO.remove(), 400); };
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +37,7 @@ async function caricaArchivio() {
   D.storie = new Map(storie.map(s => [s.id, s]));
   D.notizie = new Map(notizie.map(n => [n.id, n]));
   D.fonti = fonti; D.fontiStato = fontiStato;
-  D.scelte = { ...Motore.scelteVuote(D.par), ...(scelte || {}) };
+  D.scelte = Motore.migraScelte({ ...Motore.scelteVuote(D.par), ...(scelte || {}) });
   D.imp = Motore.migra({ ...Motore.impostazioniVuote(fonti, D.par), ...(imp || {}) }, D.par);
   // al primo avvio tutto vale come già visto: niente decine di "nuovo" (punto 72)
   if (!D.scelte.primoAvvio) { D.scelte.primoAvvio = new Date().toISOString(); Archivio.scrivi('scelte', D.scelte); }
@@ -346,7 +346,7 @@ const AZIONI = {
   unisci: (b) => { const id = S.I.vero(b.dataset.id); sceltaNodo('Unisci con', n => n.tipo === 'sotto' && n.id !== id && !Motore.discendenti(S.I, id).includes(n.id), a => cambia(sc => { sc.unioni[id] = a; }, `Unito con ${Motore.nome(S.I, a)}`).then(() => { location.hash = '#/nodo/' + a; })); },
   'sposta-nodo': (b) => { chiudiFoglio(); spostaNodi([S.I.vero(b.dataset.id)]); },
   nascondi: (b) => { const id = S.I.vero(b.dataset.id); chiudiFoglio(); cambia(sc => { sc.nascosti = [...new Set([...sc.nascosti, id])]; }, 'Nascosto').then(() => { location.hash = '#/' + S.tab; }); },
-  markdown: (b) => { chiudiFoglio(); scarica(`scia-${slug(Motore.nome(S.I, b.dataset.id))}.md`, Motore.markdown(S.I, b.dataset.id), 'text/markdown'); },
+  markdown: (b) => { chiudiFoglio(); scarica(`nodo-${slug(Motore.nome(S.I, b.dataset.id))}.md`, Motore.markdown(S.I, b.dataset.id), 'text/markdown'); },
   parole: (b) => apriParole(S.I.vero(b.dataset.id)),
   nav: (b, e) => {
     const id = b.dataset.id;
@@ -399,9 +399,9 @@ const AZIONI = {
   'altre-lingue': async (b) => { S.D.imp.altreLingue = b.dataset.id; await salvaImp(); reindicizza(); disegna(); },
   tema: async (b) => { S.D.imp.tema = b.dataset.id; await salvaImp(); applicaTema(S.D.imp.tema); disegna(); },
   fonte: async (b) => { const id = b.dataset.id; S.D.imp.fonti[id] = S.D.imp.fonti[id] === false; await salvaImp(); reindicizza(); disegna(); },
-  'aggiungi-feed': () => apriFoglio(`<h2>Aggiungi un feed RSS</h2><p class="serif">Nella versione personale le fonti stanno nel repository di scia su GitHub.</p><ol class="passi">${PASSI_FEED.map(p => `<li>${esc(p)}</li>`).join('')}</ol><div class="riga-btn"><button type="button" class="btn-bordo" data-az="chiudi-foglio">Chiudi</button><a class="btn-scuro" href="https://github.com/imo09/scia/edit/main/raccoglitore/fonti.json" target="_blank" rel="noopener noreferrer">Apri su GitHub</a></div>`, 'Aggiungi un feed RSS'),
+  'aggiungi-feed': () => apriFoglio(`<h2>Aggiungi un feed RSS</h2><p class="serif">Nella versione personale le fonti stanno nel repository dell\'app su GitHub.</p><ol class="passi">${PASSI_FEED.map(p => `<li>${esc(p)}</li>`).join('')}</ol><div class="riga-btn"><button type="button" class="btn-bordo" data-az="chiudi-foglio">Chiudi</button><a class="btn-scuro" href="https://github.com/imo09/scia/edit/main/raccoglitore/fonti.json" target="_blank" rel="noopener noreferrer">Apri su GitHub</a></div>`, 'Aggiungi un feed RSS'),
   'parole-guida': () => { S.paroleAperte = !S.paroleAperte; disegna(); },
-  esporta: async () => { const c = Motore.copia(S.I); S.D.scelte.ultimaCopia = new Date().toISOString(); await salvaScelte(); scarica(`scia-copia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(c), 'application/json'); disegna(); avviso('Copia esportata'); },
+  esporta: async () => { const c = Motore.copia(S.I); S.D.scelte.ultimaCopia = new Date().toISOString(); await salvaScelte(); scarica(`nodo-copia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(c), 'application/json'); disegna(); avviso('Copia esportata'); },
   importa: () => document.getElementById('file-copia').click(),
   cancella: () => conferma('Cancellare tutto?', 'Storie, scelte, note e stelle di questo dispositivo spariscono. Le storie si possono riscaricare, le scelte no se non hai una copia.', 'Cancella tutto', async () => {
     await Archivio.svuota(); S.meta = {}; await caricaArchivio(); reindicizza(); disegna(); avviso('Tutto cancellato'); aggiorna();
@@ -411,7 +411,7 @@ const AZIONI = {
 async function importa(file) {
   let c;
   try { c = JSON.parse(await file.text()); } catch (e) { return avviso('Il file non si legge.'); }
-  if (!c || c.app !== 'scia') return avviso('Il file non è una copia di scia.');
+  if (!c || !['scia', 'nodo'].includes(c.app)) return avviso('Il file non è una copia di nodo.');
   apriFoglio(`<h2>Importa la copia</h2><p class="serif">Copia del ${data(c.creato)}. Unisci aggiunge ciò che manca senza doppioni; Sostituisci prende le scelte della copia.</p><div class="riga-btn"><button type="button" class="btn-bordo" id="imp-unisci">Unisci</button><button type="button" class="btn-scuro" id="imp-sost">Sostituisci</button></div><button type="button" class="btn-testo" data-az="chiudi-foglio">Annulla</button>`, 'Importa la copia');
   const fai = async modo => {
     const r = Motore.unisciCopia(S.D, c, modo);

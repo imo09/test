@@ -113,6 +113,23 @@ class Motore:
     # --- albero ------------------------------------------------------------------
     def _assicura_albero(self):
         nodi = self.s.setdefault("nodi", {})
+        # dalla 0.1: Esteri diventa Mondo, i suoi filoni per area confluiscono in Altri paesi, niente stati
+        if "esteri" in nodi and not any(c["id"] == "esteri" for c in self.base["categorie"]):
+            vecchi = {k for k, n in nodi.items() if k == "esteri" or n.get("gen") == "esteri"}
+            for n in nodi.values():
+                if n.get("gen") in vecchi and n["id"] not in vecchi:
+                    n["gen"] = "mondo.altri"
+            for st in self.s.get("storie", {}).values():
+                st["s"] = [{**x, "id": "mondo.altri"} if x["id"] in vecchi else x for x in st.get("s", [])]
+                if st.get("_fil") in vecchi:
+                    st["_fil"], st["_cat"] = "mondo.altri", "mondo"
+            for k in vecchi:
+                del nodi[k]
+        for n in nodi.values():
+            if n.get("stato") != "archiviato":
+                n["stato"] = "attivo"
+            for k in ("chiuso_il", "riaperto_il", "ch"):
+                n.pop(k, None)
         for c in self.base["categorie"]:
             nodi.setdefault(c["id"], self._nodo(c["id"], "categoria", c["nome"], None))
             for f in c["filoni"]:
