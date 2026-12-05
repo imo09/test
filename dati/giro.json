@@ -1,0 +1,153 @@
+{
+ "ora": "2026-12-05T17:14:46Z",
+ "durata_s": 66.8,
+ "esito": "ok",
+ "fonti": {
+  "riuscite": [
+   "ansa",
+   "rsi",
+   "bbc",
+   "france24",
+   "dw",
+   "euronews",
+   "efe",
+   "rtve",
+   "reuters"
+  ],
+  "fallite": []
+ },
+ "notizie": {
+  "lette": 963,
+  "nuove": 85,
+  "scartate": {
+   "viste": 741,
+   "vecchie": 5,
+   "percorso": 2,
+   "sport": 1,
+   "programmi": 2,
+   "corti": 1,
+   "fuori_tema": 113,
+   "future": 0
+  }
+ },
+ "esempi_scarti": {
+  "programmi": [
+   "Notiziario",
+   "Comité Federal del PSOE, en directo hoy: El partido aprueba su gestora y afronta su futuro"
+  ],
+  "corti": [
+   "3 dicembre"
+  ],
+  "sport": [
+   "Ligue 1 : Paris enchaîne une dizième victoire à Toulouse"
+  ]
+ },
+ "storie": {
+  "nuove": 67,
+  "aggiornate": 9
+ },
+ "sotto": {
+  "nati": [
+   {
+    "id": "n625c6464ea",
+    "nome": "Stati Uniti",
+    "gen": "mondo.altri",
+    "storie": 2
+   },
+   {
+    "id": "na1792ff54f",
+    "nome": "Guerra",
+    "gen": "mondo.medio-oriente",
+    "storie": 2
+   },
+   {
+    "id": "n1c88378170",
+    "nome": "Attacco in Pakistan",
+    "gen": "mondo.altri",
+    "storie": 1
+   },
+   {
+    "id": "nae70d7176d",
+    "nome": "Gernika",
+    "gen": "politica.es",
+    "storie": 2
+   },
+   {
+    "id": "nba2261dd44",
+    "nome": "Italia",
+    "gen": "politica.territori",
+    "storie": 2
+   },
+   {
+    "id": "n3a951ee29d",
+    "nome": "Qatar",
+    "gen": "mondo.medio-oriente",
+    "storie": 2
+   }
+  ],
+  "fusi": [
+   {
+    "in": "n11fbe5b913",
+    "da": "n15b08172aa",
+    "nome": "Inchiesta Pesaro"
+   },
+   {
+    "in": "n11fbe5b913",
+    "da": "n713a0966c9",
+    "nome": "Inchiesta Pesaro"
+   }
+  ],
+  "figli": []
+ },
+ "filoni_nati": [
+  {
+   "id": "politica.de",
+   "nome": "Germania",
+   "storie": 3
+  }
+ ],
+ "vivaio": 696,
+ "senza_posto": [
+  {
+   "storia": "s95e16a466e1b",
+   "titolo": "'Difendiamo la sanità pubblica', migliaia in corteo a Roma",
+   "filone_vicino": "cronaca.sicurezza",
+   "somiglianza": 0.338
+  },
+  {
+   "storia": "s3df8df37b28f",
+   "titolo": "Ponte 8 dicembre, prenotate 7 camere su 10, trainano i turisti stranieri",
+   "filone_vicino": "economia.mercati",
+   "somiglianza": 0.186
+  },
+  {
+   "storia": "s194864c7a9b3",
+   "titolo": "Al Kaabi, 'il Qatar potrebbe estendere di 3 anni la forza maggiore sul Gnl'",
+   "filone_vicino": "economia.energia",
+   "somiglianza": 0.108
+  },
+  {
+   "storia": "s1654366ae8cd",
+   "titolo": "MI6 chief accuses Russia of sabotage, assassinations and cyber attacks",
+   "filone_vicino": "politica.italia",
+   "somiglianza": 0.249
+  },
+  {
+   "storia": "s323173dfd423",
+   "titolo": "Su euro digitale si cerca intesa Ue il 9, 'accesso universale' ma nodo sanzioni",
+   "filone_vicino": "economia.banche",
+   "somiglianza": 0.317
+  },
+  {
+   "storia": "se109ac4bfa42",
+   "titolo": "ASviS, 'in manovra servono risorse per adattamento ai cambiamenti climatici'",
+   "filone_vicino": "economia.energia",
+   "somiglianza": 0.252
+  }
+ ],
+ "modelli": {
+  "vettori": "vero",
+  "traduttore": "vero",
+  "errori": []
+ }
+}
