@@ -46,9 +46,9 @@
   "peso_sezione": 0.3,
   "bonus_elenchi": 0.1,
   "filone_min": 0.35,
-  "sotto_sicura": 0.7,
-  "sotto_incerta": 0.62,
-  "piu_filoni_min": 0.66,
+  "sotto_sicura": 0.65,
+  "sotto_incerta": 0.55,
+  "piu_filoni_min": 0.62,
   "piu_filoni_max": 3,
   "tema_mondo_min": 0.45
  },
@@ -68,16 +68,19 @@
   "soglia": 0.8,
   "nomi_min": 2,
   "giorni": 14,
-  "soglia_stesso_nome": 0.6,
-  "soglia_coseno": 0.75
+  "soglia_stesso_nome": 0.45,
+  "legame_min": 0.43,
+  "rapporto": 0.85
  },
  "nomi": {
   "fisso_dopo": 3,
   "giorni_rari": 7,
-  "quota_rari": 0.03,
+  "rari_max": 6,
   "bonus": 0.12,
   "bonus_max": 2,
   "malus": 0.15,
+  "malus_luoghi": 0.05,
+  "malus_senza_nomi": 0.1,
   "max_caratteri": 40,
   "comuni": [
    "Papa",
@@ -89,7 +92,7 @@
    "Rtve",
    "Ansa"
   ],
-  "quota_comuni": 0.15,
+  "comuni_min": 30,
   "peso_luoghi": 0.5
  },
  "centro": {
@@ -148,6 +151,12 @@
    "en",
    "es"
   ]
+ },
+ "ricostruzione": {
+  "_nota": "Cambiare versione rifà da zero i sotto-filoni al giro dopo.",
+  "versione": 1,
+  "giorni": 14,
+  "ore_giro": 4
  },
  "filoni": {
   "paese_min": 3,

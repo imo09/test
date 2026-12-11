@@ -91,7 +91,7 @@ def test_punteggio_combinato():
     assert "@ir" in a and "@ir" in b and "dell'iran" not in a
     assert m.combina(0.6, a, b) > 0.6          # nome raro in comune
     assert m.combina(0.64, c, d) < 0.62        # nessun nome in comune: la coppia non nasce
-    assert m.combina(0.6, set(), set()) == 0.6  # senza nomi resta il coseno
+    assert m.combina(0.6, set(), set()) == 0.6 - PAR["nomi"]["malus_senza_nomi"]  # senza nomi serve un coseno più alto
 
 
 def test_nomi_a_regole():
@@ -140,19 +140,56 @@ def _sotto(st):
 
 
 def test_copia_gruppi_coppie_e_nomi():
+    _controlla_copia(_gira_copia())
+
+
+def test_copia_ricostruita():
+    """La ricostruzione rifà i sotto-filoni con le stesse regole: stessi gruppi, nessun gigante, misure nel registro."""
     m = _gira_copia()
+    m.ricostruisci()
+    assert m.s["ricostruito"] == PAR["ricostruzione"]["versione"] and m.cambiate == set(m.s["storie"])
+    _controlla_copia(m, tutte=False)  # qualche storia può restare nel vivaio fino al giro dopo
+    m.misure()
+    assert m.reg["misure"]["sotto"] > 0 and m.reg["misure"]["piu_grande"] <= 20
+
+
+def test_nomi_una_chiave_per_nome():
+    m = _motore()
+    assert m._nomi_testo("Stati Uniti, la Corte Suprema decide") == {"@us", "suprema"}
+    assert m._nomi_testo("Borsa: Wall Street apre in rialzo") == {"borsa", "street"}
+    assert m._nomi_testo("Incontro fra Sasso e Ascani in Aula") == {"sasso", "ascani", "aula"}
+    assert "efe" not in m._nomi_testo("Pedro Sánchez y EFE")
+    n = {"t": "La Comunidad de Madrid recurre", "it": {"t": "La Comunità di Madrid fa ricorso"}}
+    assert m._nomi_notizia(n) == {"@es", "comunita"}  # il nome dal titolo italiano, una volta sola
+
+
+def test_fusione_col_legame_medio():
+    """Due sotto-filoni si fondono se le loro storie si somigliano, non se si somigliano i centri."""
+    m = _motore()
+    asse = np.eye(384)
+    for k, nid in enumerate(("na", "nb")):  # 15 storie a testa: un tratto comune piccolo e il resto diverso
+        vs = [[f"{nid}{i}", b64(0.5 * asse[383] + asse[k * 15 + i]), "x", "2026-11-26T10:00:00Z"] for i in range(15)]
+        m.s["nodi"][nid] = {**m._nodo(nid, "sotto", nid, "mondo.altri"), "_vs": vs, "ns": 15, "ultima": "2026-11-26T10:00:00Z"}
+        m._ricalcola_centro(m.s["nodi"][nid])
+    assert float(np.dot(m.centro(m.s["nodi"]["na"]), m.centro(m.s["nodi"]["nb"]))) > 0.75  # i centri si somigliano
+    m.fusioni()
+    assert "na" in m.s["nodi"] and "nb" in m.s["nodi"]  # le storie no: restano separati
+
+
+def _controlla_copia(m, tutte=True):
     attesi = json.loads((QUI / "copia-2026-11-27" / "attesi.json").read_text("utf-8"))
     for nome, titoli in attesi["insieme"].items():
         gruppi = [_sotto(_trova(m, t)) for t in titoli]
         conta = Counter(n for g in gruppi for n in g)
         # tutte in un sotto-filone, al più in due, il più grande con almeno metà (istruzioni 0.2, punto 104)
-        assert all(gruppi) and len(conta) <= 2 and max(conta.values()) * 2 >= len(titoli), (nome, [list(g) for g in gruppi])
+        assert (all(gruppi) or not tutte) and len(conta) <= 2 and max(conta.values()) * 2 >= len(titoli), (nome, [list(g) for g in gruppi])
     for a, b in attesi["vietate"]:
         assert not (_sotto(_trova(m, a)) & _sotto(_trova(m, b))), (a, b)
     nomi = [n["nome"] for n in m.sotto_attivi()]
     assert nomi and not any("dell'" in n or "FACTBOX" in n for n in nomi)
     kuwait = m.s["nodi"][next(iter(_sotto(_trova(m, "Attacco in Kuwait"))))]
-    assert "Kuwait" in kuwait["nome"]
+    # ricostruita a giri di 4 ore, l'attacco entra in un gruppo più largo sulla sicurezza (handoff, punto aperto)
+    assert "Kuwait" in kuwait["nome"] or not tutte
 
 
 def test_migrazione_dalla_0_1():

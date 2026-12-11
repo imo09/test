@@ -237,12 +237,12 @@ def test_assegnazione_sicura_incerta_vivaio_e_piu_filoni():
     for k, v, fil in (("n1", a, "giustizia.processi"), ("n2", b, "politica.italia")):
         n = m._nodo(k, "sotto", k, fil)
         m.s["nodi"][k] = n
-        st = _storia(m, "base" + k, v, 5, fil=fil)
+        st = _storia(m, "base" + k, v, 5, "Il caso Valdani in aula", fil=fil)
         m._entra(st, n, True, "incerta")
-    mix = (a + b) / np.linalg.norm(a + b)       # somiglianza ~0,71 con entrambi
+    mix = (a + b) / np.linalg.norm(a + b)       # somiglianza ~0,71 con entrambi, più il nome in comune
     lontana = _vettore(99)
-    for sid, v in (("mista", mix), ("sola", lontana)):
-        _storia(m, sid, v, 0)
+    for sid, v, t in (("mista", mix, "Nuove carte sul caso Valdani"), ("sola", lontana, "Storia di prova")):
+        _storia(m, sid, v, 0, t)
         m.cambiate.add(sid)
     m.assegna_sotto()
     mista = {x["id"]: x["m"] for x in m.s["storie"]["mista"]["s"]}

@@ -50,3 +50,28 @@ Stato al 3 dic 2026. La 0.2 realizza `docs/scia-0.2-istruzioni.md` con le decisi
 
 30. **Indirizzo**: (a) resta scia.nautargo.com; (b) passa a nodo.nautargo.com con una pagina che spiega come esportare e reimportare la copia.
 31. **Pressione lunga sul telefono**: (a) basta il pulsante Seleziona; (b) aggiungerla nella prossima versione.
+
+## 7. Sessione dell'11 dic 2026: raggruppamenti
+
+Analisi sullo stato vero del raccoglitore (ramo `dati`, giro dell'11 dic 2026 alle 9:44 UTC: 3.538 storie, 218 sotto-filoni), senza export. Decisioni di Simo: rifare i sotto-filoni da zero (20a), correggere sia i gruppi misti sia lo stesso fatto diviso (19c). La specifica passa a v0.7 (punti 39, 41, 45, 45 bis).
+
+32. **Diagnosi** [fatto]: un sotto-filone di 1.373 storie nato da 78 fusioni (Garlasco, meteo, programmi radio insieme), altri cinque fra 77 e 148 storie. Cause: fusioni sui centri (il centro di un gruppo grande e misto somiglia a tutto), nomi rari in quota del totale (con 1.300 storie in 7 giorni "raro" arrivava a 39 storie), stesso nome contato in due lingue, nomi di più parole contati due volte ("Wall Street"), un nome comune o un luogo che evitava il malus.
+33. **Sotto-filoni e fusioni** [fatto]: ingresso e fusioni guardano la somiglianza media con le ultime 30 storie, non il centro; si fondono due gruppi che si somigliano quasi quanto le storie di ciascuno (0,85 della coesione, mai sotto 0,43).
+34. **Nomi** [fatto]: rari in numero (fino a 6 storie in 7 giorni, comuni da 30); una chiave per nome (l'ultima parola, senza i luoghi); nomi dal titolo italiano, luoghi anche dall'originale; i nomi comuni (Efe) non contano e non danno il nome al sotto-filone.
+35. **Malus** [fatto]: pieno senza nomi in comune; 0,10 se da una parte non ci sono nomi rari (la cronaca senza nomi si univa per tema: "Arresti", "Natale"); 0,05 se in comune ci sono solo luoghi o nomi comuni.
+36. **Ricostruzione** [fatto]: `ricostruzione.versione` in `parametri.json`; il primo giro dopo l'unione in `main` rifà i sotto-filoni degli ultimi 14 giorni a giri simulati di 4 ore (circa 7 minuti) e ripubblica tutte le storie. L'app toglie i nodi che non sono più nell'albero.
+37. **Misure** [fatto]: `giro.json` ha ora `misure` (sotto-filoni, il più grande, quelli da 2, poco coesi, coesione media, quota di storie con più fonti).
+38. **Risultato sullo stato vero** [fatto]: da 218 sotto-filoni con il più grande a 1.034 storie a 240 con il più grande a 57; coesione media da 0,59 a 0,62; su 60 sotto-filoni letti a caso circa 8 mescolano fatti diversi (13%, nella copia della 0.1 circa il 38%) e circa 11 non sono notizie (18%). Le storie dentro un sotto-filone scendono da 2.306 a 1.250: le altre restano sciolte nel filone.
+39. **Soglie** [proposto, da tarare]: `assegna` sicura 0,65, incerta 0,55, più filoni 0,62; `fusioni` legame_min 0,43, rapporto 0,85, stesso nome 0,45; `nomi` rari_max 6, comuni_min 30, malus_luoghi 0,05, malus_senza_nomi 0,10. Scelte sullo stato vero e sulla copia del 27 nov.
+40. **Orario in alto a destra** [fatto]: è l'ora dell'ultimo giro del raccoglitore (`indice.giro`), non dell'apertura dell'app. Il flusso chiede un giro ogni 15 minuti, ma GitHub ne esegue circa 2 al giorno (35 giri dal 27 nov all'11 dic).
+41. **Giri rari** [aperto]: con giri ogni 12 ore il vivaio riceve molte storie insieme e i gruppi vengono peggio; nella prova sulla copia, giri simulati di 4 ore raggruppano meglio di giri di 8, 12 o 24 ore.
+42. **Gruppi per tema** [aperto]: senza nomi propri in comune, storie di tema vicino restano unite (sulla copia ricostruita, l'attacco in Kuwait entra in un gruppo sulla sicurezza con Baltico e Libano; il test della ricostruzione per questo non controlla il nome).
+43. **Non notizie** [aperto]: meteo ("El tiempo matinal"), notiziari ("RG 07.00", "Telecanarias"), sport e titoli come "Libertadores - EFE" passano ancora i filtri e fanno sotto-filoni: circa il 18% del campione.
+44. **Storie con più fonti** [da verificare]: 4,64% sullo stato dell'11 dic (obiettivo 20%); le storie non sono ricostruite, le regole nuove dei nomi valgono per le notizie da ora in poi.
+45. **Strumenti di misura** [proposto]: gli script usati stanno nello spazio di lavoro della sessione; `giro.json` porta le misure principali, il campione da leggere va rifatto a mano.
+
+### Cosa fa Simo
+
+46. **Unire in `main`**: il codice è sul ramo `ccr-0f1ca8ad-ufjn80`; dopo l'unione il primo giro fa la ricostruzione.
+47. **Dopo il primo giro**: apri l'app due volte (la prima scarica il nuovo albero); i sotto-filoni vecchi spariscono, e con loro rinomine, spostamenti e unioni fatti su di essi.
+48. **Dopo 2 o 3 giorni**: guarda `misure` in `dati/giro.json` e segnala 3-5 sotto-filoni sbagliati, con il nome.

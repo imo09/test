@@ -114,6 +114,8 @@ def esegui(dati, stato_dir, modello="vero", tabella=None, feed_cartella=None, or
             reg["modelli"]["errori"].append(f"traduzione {lingua}: {str(e)[:200]}")
     reg["notizie"]["nuove"] = len(buone)
 
+    if stato.get("ricostruito") != par["ricostruzione"]["versione"]:
+        motore.ricostruisci([n for p in sorted((pathlib.Path(dati) / "giorni").glob("*.json")) for n in leggi_json(p, {}).get("notizie", [])])
     cambiate = motore.esegui(buone, vett, figli_forza)
     pota_stato(stato, ora, par)
     reg["durata_s"] = round(time.time() - t0, 1)
