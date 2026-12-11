@@ -55,4 +55,11 @@ Legenda: **[deciso]** scelto da Simo. **[proposto]** proposta da confermare. **[
     - (c) **Notte**: redazione di notte, tema scuro per primo; blu notte, verde acqua acceso, ambra; Space Grotesk e JetBrains Mono; linee sottili luminose.
     - (d) **Gomitolo**: il filo che si dipana; corallo, senape, verde petrolio su panna; DM Serif Display e DM Sans; linee spesse e arrotondate, pulsanti a pillola.
     - (e) **Atlante**: carta geografica svizzera; bianco, nero, blu; Inter Tight e Inter; griglia, angoli vivi, rami a gomito, punti a rombo.
-27. **Scelta**: Simo sceglie una alternativa (o un misto); poi la palette scura si ricava dalla scelta.
+27. **Scelta** [deciso]: Bosco, Notte e Gomitolo. Si scelgono in Impostazioni, Aspetto; ognuno cambia anche i colori e lo spessore dei tratti del segno. Notte è scuro, Bosco e Gomitolo sono chiari. Carta e Atlante sono scartati.
+28. **Tasti** [deciso]: il testo sta sempre dentro il tasto, su una riga, con margini interni; dove c'è spazio icona e parola, dove manca (telefono, colonne strette) solo l'icona con l'etichetta per gli screen reader. Quando lo spazio non basta, i comandi meno usati si tolgono invece di andare a capo (per esempio la scala del tempo con l'albero a tutta altezza a sinistra).
+29. **Grafico sul telefono** [deciso]: ruotando il telefono compare l'albero con i rami, a tutto schermo.
+
+## H. Mock
+
+30. **Canvas** "nodo - mock 0.3 albero in apertura": le tre tessere dello stile; sei schermate del computer in combinazioni diverse (albero in alto, storia a tutta altezza, albero a sinistra, impostazioni aperte, selezione multipla con storia chiusa, filtro Preferiti), divise fra i tre aspetti; tre telefoni e il telefono girato con il grafico. Titoli veri dell'11 dic 2026.
+31. **Disegno dei rami** [proposto]: tronco, corsie e rami si disegnano con elementi HTML (linee e gomiti con l'angolo arrotondato), come nei mock; vale anche per la 0.3, così l'albero resta leggibile e cliccabile.
