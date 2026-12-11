@@ -47,5 +47,13 @@
   "vettori": "prova",
   "traduttore": "prova",
   "errori": []
+ },
+ "misure": {
+  "sotto": 11,
+  "piu_grande": 10,
+  "da_due": 3,
+  "poco_coesi": 0,
+  "coesione_media": 0.724,
+  "storie_piu_fonti": 0.8889
  }
 }

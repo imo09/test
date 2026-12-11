@@ -329,7 +329,7 @@ function testata() {
     briciole = `${quadratino(cat, 24)}${[...Motore.antenati(I, nb), cat2.id].map((a, i, arr) => i === arr.length - 1 ? `<span class="tx">${esc(Motore.nome(I, a))}</span>` : `<a href="#/nodo/${a}">${esc(Motore.nome(I, a))}</a><span aria-hidden="true">›</span>`).join('')}`;
   }
   const stato = S.aggiornando ? ico('aggiorna', 14, 'gira') : S.errore ? `<span class="tx-r">${ico('info', 14)}</span>` : ico(S.ultimoOk ? 'spunta' : 'aggiorna', 14);
-  const giro = S.meta.ultimoGiro ? ora(S.meta.ultimoGiro) : '--:--';
+  const g = S.meta.ultimoGiro, giro = !g ? '--:--' : stessoGiorno(dt(g), new Date()) ? ora(g) : quando(g);
   let azioni = '';
   if (r.nome === 'nodo' && Motore.nodo(I, r.id)) {
     const st = Motore.stella(I, r.id), n = Motore.nodo(I, r.id);
@@ -346,7 +346,8 @@ function testata() {
     (dettaglio ? `<a class="t-indietro solo-tel" href="#/${ind.href}">${ico('indietro', 22)}<span class="ell">${esc(ind.t)}</span></a>` : '') +
     `<nav class="t-briciole solo-pc" aria-label="Percorso">${briciole}</nav><span class="spinta"></span>` +
     `<label class="ricerca t-cerca solo-pc">${ico('cerca', 18)}<input type="search" id="cerca-pc" placeholder="Cerca filoni, storie, luoghi" aria-label="Cerca filoni, storie, luoghi" value="${esc(S.q)}" autocomplete="off"></label>` +
-    `<button type="button" class="t-stato${dettaglio ? ' su-pc' : ''}" data-az="aggiorna" aria-label="Ultimo aggiornamento ${giro}. Aggiorna ora"><span class="${S.errore ? '' : 'tx-v'}">${stato}</span><span class="mono">${giro}</span></button>` +
+    `<button type="button" class="t-stato${dettaglio ? ' su-pc' : ''}" data-az="aggiorna" aria-label="Ultimo giro su GitHub: ${giro}. Aggiorna ora"><span class="${S.errore ? '' : 'tx-v'}">${stato}</span><span class="mono">${giro}</span></button>` +
+    `<span class="t-info${dettaglio ? ' su-pc' : ''}">${infoBtn('ora', "Ora dell'ultimo aggiornamento")}</span>` +
     `<button type="button" class="btn-quad solo-pc" data-az="aggiorna" aria-label="Aggiorna ora">${ico('aggiorna', 18)}</button>` +
     (dettaglio ? `<span class="t-azioni solo-tel">${azioni}</span>` : '') +
     `<a class="t-imp${dettaglio ? ' su-pc' : ''}" href="#/impostazioni" aria-label="Impostazioni">${ico('regola', 22)}</a>`;

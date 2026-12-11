@@ -62,7 +62,24 @@
   "sci alpino",
   "olimpiadi",
   "Olimpiadi",
-  "Coppa Davis"
+  "Coppa Davis",
+  "fútbol",
+  "futbol",
+  "Copa Davis",
+  "Copa del Rey",
+  "Libertadores",
+  "Alcaraz",
+  "Sinner",
+  "Palmeiras",
+  "selección española",
+  "Selección Femenina",
+  "Liga Femenina",
+  "Supercopa",
+  "Mundial de Clubes",
+  "Serie B",
+  "Coppa Italia",
+  "Mondiali",
+  "Mundial 2026"
  ],
  "seri": [
   "scontri",
@@ -130,12 +147,28 @@
   "Video:",
   "Listen:",
   "Guarda:",
-  "Ascolta:"
+  "Ascolta:",
+  "El Tiempo",
+  "El tiempo",
+  "Informativo",
+  "Telerioja",
+  "Canarias en 2",
+  "La Promesa",
+  "Valle Salvaje",
+  "Premios Ídolo",
+  "La storia nell'armadio",
+  "Roda de premsa",
+  "20 ans de France 24",
+  "SEIDISERA",
+  "Podcast:",
+  "PODCAST:"
  ],
  "schemi": [
   "\\(\\d+\\./\\d+\\)",
   "\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
-  "\\| \\d{2}/\\d{2}"
+  "\\| \\d{2}/\\d{2}",
+  "^RG \\d",
+  "\\b\\d{1,2}\\.\\d{1,2}\\.\\d{4}\\b"
  ],
  "prefissi": [
   "EXCLUSIVE:",

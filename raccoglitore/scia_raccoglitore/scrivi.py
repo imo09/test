@@ -54,7 +54,8 @@ def scrivi(cartella, stato, cambiate, nuove_notizie, fonti, ora, par, registro):
             p.unlink()
 
     nodi = sorted((n for n in stato["nodi"].values()), key=lambda n: (n["tipo"] != "categoria", n["tipo"] != "filone", n["nato"], n["id"]))
-    t_albero = scrivi_json(d / "albero.json", {"nodi": [{k: n[k] for k in CAMPI_NODO if k in n and n[k] not in (None, [])} | {"id": n["id"], "nome": n["nome"], "tipo": n["tipo"]} for n in nodi]})
+    t_albero = scrivi_json(d / "albero.json", {"nodi": [{k: n[k] for k in CAMPI_NODO if k in n and n[k] not in (None, [])} | {"id": n["id"], "nome": n["nome"], "tipo": n["tipo"]} for n in nodi],
+                                               "via": stato.get("via", [])})
     t_fonti = scrivi_json(d / "fonti.json", {"fonti": [{k: f[k] for k in ("id", "nome", "lingue", "feed", "tipo", "valutazione", "predefinita", "nota") if k in f} for f in fonti]})
     t_stato = scrivi_json(d / "fonti-stato.json", {fid: {k: v for k, v in s.items() if k != "feed"} for fid, s in stato["fonti"].items()})
 
@@ -66,6 +67,20 @@ def scrivi(cartella, stato, cambiate, nuove_notizie, fonti, ora, par, registro):
     scrivi_json(d / "indice.json", indice)
     scrivi_json(d / "giro.json", registro, compatto=False)
     return indice
+
+
+def riscrivi(cartella, stato, par):
+    """Dopo una ricostruzione: in tutti i pezzi pubblicati le storie prendono la versione nuova e quelle tolte
+    o unite spariscono, così un dispositivo che riscarica un giorno vecchio non torna indietro. Poi l'indice."""
+    d, via = pathlib.Path(cartella), set(stato.get("via", []))
+    for p in sorted((d / "ore").glob("*.json")) + sorted((d / "giorni").glob("*.json")):
+        pezzo = leggi_json(p)
+        storie = [pubblica_storia(stato["storie"][s["id"]]) if s["id"] in stato["storie"] else s for s in pezzo["storie"] if s["id"] not in via]
+        scrivi_json(p, {**pezzo, "storie": storie})
+    indice = leggi_json(d / "indice.json")
+    for k in ("ore", "giorni"):
+        indice[k] = [{"id": p.stem, "sha": _sha(p.read_text("utf-8"))} for p in sorted((d / k).glob("*.json"))]
+    scrivi_json(d / "indice.json", indice)
 
 
 def pota_stato(stato, ora, par):

@@ -192,7 +192,7 @@ class Motore:
             self.cambiate.add(best["id"])
 
     def _aggiorna_storia(self, st):
-        ns = [self.s["notizie"][i] for i in st["n"] if i in self.s["notizie"]]
+        ns = [self.s["notizie"][i] for i in st["n"] if "_v" in self.s["notizie"].get(i, {})]
         vs = np.stack([da_b64(n["_v"]) for n in ns])
         c = norm(vs.mean(axis=0))
         st["v"] = b64(c)
@@ -674,31 +674,44 @@ class Motore:
                 n["stato"] = "archiviato"
 
     # --- ricostruzione -----------------------------------------------------------------------
-    def ricostruisci(self, notizie=()):
-        """Rifà da zero i sotto-filoni degli ultimi giorni con le regole di adesso, a giri simulati.
-        notizie: quelle pubblicate (con le traduzioni), per ricalcolare i nomi delle storie più vecchie."""
+    def ricostruisci(self, notizie=(), scarta=None):
+        """Rifà il pregresso con le regole di adesso (punto 45 bis): toglie le non notizie, unisce le storie
+        dello stesso fatto, ricalcola categoria e filone, poi rifà da zero i sotto-filoni a giri simulati.
+        notizie: quelle pubblicate (testi e traduzioni delle storie più vecchie); scarta(notizia): motivo o None."""
         pr, fine = self.par["ricostruzione"], self.ora
-        inizio = fine - timedelta(days=pr["giorni"])
-        tutte = {**{n["id"]: n for n in notizie}, **self.s["notizie"]}
+        inizio = iso(fine - timedelta(days=pr["giorni"]))
+        for n in notizie:  # solo per questo giro: pota_stato toglie poi quelle oltre i 7 giorni
+            self.s["notizie"].setdefault(n["id"], n)
+        tutte, storie, via = self.s["notizie"], self.s["storie"], self.s.setdefault("via", [])
+        for st in list(storie.values()):
+            ns = [tutte[i] for i in st["n"] if i in tutte]
+            if st["p"] >= inizio and scarta and ns and all(scarta(n) for n in ns):
+                del storie[st["id"]]
+                via.append(st["id"])
+                continue
+            if ns:
+                st["_nm"] = sorted(set().union(*map(self._nomi_notizia, ns)))
+        self._unisci_storie([st for st in storie.values() if st["p"] >= inizio])
+        self.cambiate = {sid for sid, st in storie.items() if st["p"] >= inizio}
+        self.categoria_e_filone()
+        self.filoni_paese()
+        self.reg["senza_posto"] = []  # solo quelle del giro, non tutto il pregresso
         nodi = self.s["nodi"]
         for k in [k for k, n in nodi.items() if n["tipo"] == "sotto"]:
             del nodi[k]
-        self.s["freq"], self.s["figli_ultimo"] = {}, None
-        storie = sorted(self.s["storie"].values(), key=lambda x: x["p"])
-        for st in storie:
+        self.s["freq"], self.s["figli_ultimo"], self._cache = {}, None, {}
+        ordine = sorted(storie.values(), key=lambda x: x["p"])
+        for st in ordine:
             for k in ("_viv", "_sc", "_contata"):
                 st.pop(k, None)
-            nomi = [self._nomi_notizia(tutte[i]) for i in st["n"] if i in tutte]
-            if nomi:
-                st["_nm"] = sorted(set().union(*nomi))
-            vecchia = st["p"] < iso(inizio)
+            vecchia = st["p"] < inizio
             st["s"] = [{"id": st["_fil"], "c": 0, "m": "sciolta"}] if vecchia else []
             if vecchia:
                 st["_sc"] = True
-        t = inizio
+        t = da_iso(inizio)
         while t < fine:
             self.ora = min(t + timedelta(hours=pr["ore_giro"]), fine)
-            self.cambiate = {st["id"] for st in storie if iso(t) <= st["p"] < iso(self.ora)}
+            self.cambiate = {st["id"] for st in ordine if iso(t) <= st["p"] < iso(self.ora)}
             self._aggiorna_frequenze()
             self.assegna_sotto()
             self.vivaio()
@@ -706,9 +719,46 @@ class Motore:
             self.figli()
             self.nomi()
             t = self.ora
-        self.ora, self.cambiate = fine, set(self.s["storie"])
+        self.ora, self.cambiate = fine, set(storie)
         self.s["ricostruito"] = pr["versione"]
-        self.reg["ricostruito"] = {"versione": pr["versione"], "sotto": len(self.sotto_attivi())}
+        self.reg["ricostruito"] = {"versione": pr["versione"], "sotto": len(self.sotto_attivi()), "tolte_o_unite": len(via)}
+
+    def _unisci_storie(self, elenco):
+        """Storie dello stesso fatto nate separate (soglie del passo 6, fra storie invece che fra notizie):
+        la più recente entra nella più vecchia, che prende notizie e fonti."""
+        ps = self.par["storie"]
+        elenco = sorted(elenco, key=lambda x: x["p"])
+        if not elenco:
+            return
+        m = np.stack([da_b64(st["v"]) for st in elenco])
+        tempi = np.array([da_iso(st["p"]).timestamp() for st in elenco])
+        fine = np.array([da_iso(st["u"]).timestamp() for st in elenco])
+        vive = np.ones(len(elenco), bool)
+        minimo = ps["soglia_nomi"] - self.par["nomi"]["bonus"] * self.par["nomi"]["bonus_max"]
+        for i, st in enumerate(elenco):
+            sim = m[:i] @ m[i]
+            cand = np.flatnonzero(vive[:i] & (abs(tempi[i] - fine[:i]) < ps["finestra_ore"] * 3600) & (sim >= minimo))
+            nomi, best, bs = self._nomi_storia(st), None, 0
+            for j in cand:
+                cos = float(sim[j])
+                p = self.combina(cos, nomi, self._nomi_storia(elenco[j]))
+                if (cos >= ps["soglia"] or p >= ps["soglia_nomi"]) and p > bs:
+                    best, bs = j, p
+            if best is None:
+                continue
+            a = elenco[best]
+            pesi = np.array([len(a["n"]), len(st["n"])], float)
+            m[best] = norm(pesi @ np.stack([m[best], m[i]]))
+            a["n"] += [x for x in st["n"] if x not in a["n"]]
+            a["v"], a["p"], a["u"] = b64(m[best]), min(a["p"], st["p"]), max(a["u"], st["u"])
+            fine[best] = max(fine[best], fine[i])
+            a["nf"] = len({self.s["notizie"][x]["f"] for x in a["n"] if x in self.s["notizie"]}) or max(a["nf"], st["nf"])
+            a["_nm"] = sorted(set(a.get("_nm", [])) | set(st.get("_nm", [])))
+            if a.get("tl") != "it" and st.get("tl") == "it":
+                a["t"], a["tl"] = st["t"], "it"
+            vive[i] = False
+            del self.s["storie"][st["id"]]
+            self.s["via"].append(st["id"])
 
     def misure(self):
         """Obiettivi della prova P2 bis, a ogni giro nel registro: grandezze, coesione, storie con più fonti."""
