@@ -48,6 +48,7 @@ h1,h2,h3,p{margin:0}
 .t-logo{display:flex;align-items:center;gap:8px;min-height:44px}
 .nome-app{font:600 21px/1 var(--ui);letter-spacing:-.02em}
 .t-stato{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;font-size:13px;color:var(--mu)}
+.t-info{display:flex;margin-left:-6px}.t-info .btn-i{width:32px}
 .t-imp,.btn-icona{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;flex:none}
 .t-indietro{display:flex;align-items:center;gap:6px;min-height:44px;font-size:17px;font-weight:500;min-width:0;flex:1 1 auto}
 .t-azioni{display:flex;align-items:center;gap:2px;white-space:nowrap;flex:none}

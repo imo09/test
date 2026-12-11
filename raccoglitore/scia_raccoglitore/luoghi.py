@@ -53,5 +53,16 @@ class Luoghi:
     def preposizione(self, c):
         return "in Italia" if c == "it" else self.paesi.get(c, {}).get("in", "in " + self.nome(c))
 
+    def senza_luoghi(self, parole):
+        """Le parole di un gruppo senza i luoghi, anche di più parole ("Corte Suprema Stati Uniti")."""
+        out, i = [], 0
+        while i < len(parole):
+            j = next((j for j in range(len(parole), i, -1) if self.e_luogo(" ".join(parole[i:j]))), None)
+            if j:
+                i = j
+            else:
+                out.append(parole[i]); i += 1
+        return out
+
     def e_luogo(self, parola):
         return parola in self.cs or senza_accenti(parola.lower()) in self.low

@@ -6,7 +6,8 @@ const INFO = {
   linea: { titolo: "Come leggere l'albero degli eventi", legenda: true, g: 3 },
   parole: { t: 'Le storie poco sicure che contengono una di queste parole restano qui. nodo le ricava dai nomi nei titoli.', g: 4 },
   storia: { t: 'Notizie di fonti diverse sullo stesso fatto, raggruppate in automatico. Il titolo è sempre quello di una fonte.', g: 2 },
-  aggiornamento: { t: "Le fonti si leggono ogni 15 minuti. Ad app chiusa, Android aggiorna quando può; iPhone all'apertura.", g: 5 },
+  aggiornamento: { t: "Le fonti si leggono a ogni giro su GitHub, più volte al giorno. Ad app chiusa, Android aggiorna quando può; iPhone all'apertura.", g: 5 },
+  ora: { t: "È l'ora dell'ultimo giro su GitHub, che legge le fonti e sistema storie e filoni. L'app prende l'ultimo giro all'apertura e ogni tanto; tocca l'ora per controllare subito.", g: 5 },
   lingue: { t: 'Le lingue in originale restano come sono; le altre si traducono in automatico, sempre segnalate.', g: 5 },
   fonti: { t: 'Servizi pubblici e agenzie di stampa, con feed pubblici. Il giudizio di AllSides o Media Bias/Fact Check informa, non filtra.', g: 5 },
   togli: { t: 'Togli da qui toglie la storia solo da questo filone. nodo impara: le storie molto simili non entreranno più qui.', g: 4 }

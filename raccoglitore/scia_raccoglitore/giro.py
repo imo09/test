@@ -6,7 +6,7 @@ from . import modelli
 from .leggi import LettoreFile, LettoreRete, leggi_tutto
 from .filtri import Filtri
 from .motore import Motore
-from .scrivi import pota_stato, scrivi
+from .scrivi import pota_stato, riscrivi, scrivi
 from .util import configurazione, da_iso, iso, leggi_json, ora_utc, scrivi_json
 
 
@@ -114,9 +114,15 @@ def esegui(dati, stato_dir, modello="vero", tabella=None, feed_cartella=None, or
             reg["modelli"]["errori"].append(f"traduzione {lingua}: {str(e)[:200]}")
     reg["notizie"]["nuove"] = len(buone)
 
+    ricostruito = stato.get("ricostruito") != par["ricostruzione"]["versione"]
+    if ricostruito:
+        pubblicate = [n for p in sorted((pathlib.Path(dati) / "giorni").glob("*.json")) for n in leggi_json(p, {}).get("notizie", [])]
+        motore.ricostruisci(pubblicate, lambda n: filtri.scarto(filtri.titolo(n["t"], suffissi.get(n["f"], ()))))
     cambiate = motore.esegui(buone, vett, figli_forza)
     pota_stato(stato, ora, par)
     reg["durata_s"] = round(time.time() - t0, 1)
     scrivi(dati, stato, cambiate, buone, fonti, ora, par, reg)
+    if ricostruito:
+        riscrivi(dati, stato, par)
     scrivi_json(sp, stato)
     return reg

@@ -30,7 +30,11 @@ const Dati = (() => {
     elenco = elenco.filter(p => scaricati[p.tipo + '/' + p.id] !== p.sha);
     if (!scaricati.albero || scaricati.albero !== indice.albero.sha) {
       const a = await json('albero.json');
+      const ids = new Set(a.nodi.map(n => n.id));
+      // i nodi spariti (fusi o ricostruiti) escono anche dal dispositivo: le fusioni restano negli alias
+      await arch.togli('nodi', (await arch.tutti('nodi')).map(n => n.id).filter(id => !ids.has(id)));
       await arch.metti('nodi', a.nodi.map((n, i) => ({ ...n, o: i })));  // o: ordine dell'albero
+      await arch.togli('storie', a.via || []);  // storie tolte o unite a un'altra dalla ricostruzione
       scaricati.albero = indice.albero.sha;
       esito.albero = true;
     }

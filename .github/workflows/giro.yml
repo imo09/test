@@ -22,7 +22,7 @@ jobs:
   giro:
     if: github.event.schedule != '17 3 1 * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45  # la ricostruzione dei sotto-filoni (punto 45 bis) richiede circa 10 minuti in più
     environment:
       name: github-pages
       url: ${{ steps.pubblica.outputs.page_url }}
