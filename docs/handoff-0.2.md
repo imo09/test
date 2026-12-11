@@ -82,3 +82,9 @@ Analisi sullo stato vero del raccoglitore (ramo `dati`, giro dell'11 dic 2026 al
 52. **Dopo il giro**: apri l'app due volte (la prima scarica il nuovo albero); i sotto-filoni vecchi spariscono, e con loro rinomine, spostamenti e unioni fatti su di essi.
 53. **Giro ogni ora** (facoltativo): token e cron-job.org, come nei passi della risposta dell'11 dic; il token non va mai scritto nel repository né in chat.
 54. **Dopo 2 o 3 giorni**: guarda `misure` in `dati/giro.json` e segnala 3-5 sotto-filoni sbagliati, con il nome.
+
+## 8. Sessione dell'11 dic 2026, sera: interfaccia della 0.3 (solo progetto)
+
+55. **Richieste registrate** [fatto]: `docs/nodo-0.3-istruzioni.md` raccoglie le richieste di Simo sull'interfaccia (albero in apertura con i rami, riquadri liberi, clic fissato, stelle ovunque, telefono a elenco, nomi node e knot messi da parte) con le scelte 26a, 27a, 28a. Nessuna modifica al codice.
+56. **Mock** [fatto]: canvas "nodo - mock 0.3 albero in apertura" con la struttura nuova nella grafica attuale e cinque identità visive (Carta, Bosco, Notte, Gomitolo, Atlante), ognuna con tessera dello stile, schermata del computer interattiva e telefono interattivo, sui titoli veri dell'11 dic.
+57. **Prossimo passo** [aperto]: Simo sceglie l'identità (o un misto); poi si scrive la 0.3.
