@@ -87,4 +87,5 @@ Analisi sullo stato vero del raccoglitore (ramo `dati`, giro dell'11 dic 2026 al
 
 55. **Richieste registrate** [fatto]: `docs/nodo-0.3-istruzioni.md` raccoglie le richieste di Simo sull'interfaccia (albero in apertura con i rami, riquadri liberi, clic fissato, stelle ovunque, telefono a elenco, nomi node e knot messi da parte) con le scelte 26a, 27a, 28a. Nessuna modifica al codice.
 56. **Mock** [fatto]: canvas "nodo - mock 0.3 albero in apertura" con la struttura nuova nella grafica attuale e cinque identità visive (Carta, Bosco, Notte, Gomitolo, Atlante), ognuna con tessera dello stile, schermata del computer interattiva e telefono interattivo, sui titoli veri dell'11 dic.
-57. **Prossimo passo** [aperto]: Simo sceglie l'identità (o un misto); poi si scrive la 0.3.
+57. **Identità** [deciso]: Bosco, Notte e Gomitolo, da scegliere nelle impostazioni, ognuna con il suo segno (sezione G delle istruzioni 0.3). Mock rifatti con il grafico visibile e le combinazioni di riquadri.
+58. **Prossimo passo** [aperto]: scrivere la 0.3 quando Simo dà il via.
