@@ -1,0 +1,340 @@
+{
+ "ora": "2026-12-12T02:56:44Z",
+ "durata_s": 94.6,
+ "esito": "ok",
+ "fonti": {
+  "riuscite": [
+   "ansa",
+   "rsi",
+   "bbc",
+   "france24",
+   "dw",
+   "euronews",
+   "efe",
+   "rtve",
+   "reuters"
+  ],
+  "fallite": []
+ },
+ "notizie": {
+  "lette": 1038,
+  "nuove": 139,
+  "scartate": {
+   "viste": 719,
+   "vecchie": 2,
+   "percorso": 1,
+   "sport": 2,
+   "programmi": 4,
+   "corti": 4,
+   "fuori_tema": 158,
+   "future": 0
+  }
+ },
+ "esempi_scarti": {
+  "programmi": [
+   "#AccadeOggi",
+   "Notiziario",
+   "Radiogiornale, 09:00",
+   "PODCAST: The AI debt question"
+  ],
+  "corti": [
+   "Patti Chiari",
+   "La nostra giovinezza",
+   "Io Capitano",
+   "2026's last act"
+  ],
+  "sport": [
+   "Mundial 2027: La selección española femenina de fútbol, emparejada con Argentina, Australia y Malaui",
+   "Netflix wins US rights for 2030 and 2034 FIFA World Cup, media reports say"
+  ]
+ },
+ "storie": {
+  "nuove": 102,
+  "aggiornate": 11
+ },
+ "sotto": {
+  "nati": [
+   {
+    "id": "n8951ccde6a",
+    "nome": "OpenAI e Anthropic hanno scoperto",
+    "gen": "mondo.organizzazioni",
+    "storie": 2
+   },
+   {
+    "id": "n0542896dce",
+    "nome": "Guerra in Iran",
+    "gen": "mondo.medio-oriente",
+    "storie": 2
+   },
+   {
+    "id": "n70c448736f",
+    "nome": "Stato",
+    "gen": "politica.ue",
+    "storie": 2
+   },
+   {
+    "id": "nef67c0bf72",
+    "nome": "Gli infortuni sul lavoro causano 672",
+    "gen": "economia.lavoro",
+    "storie": 2
+   },
+   {
+    "id": "nc5f7b83d3a",
+    "nome": "Manovra",
+    "gen": "cronaca.sicurezza",
+    "storie": 2
+   },
+   {
+    "id": "n1a7ff1d427",
+    "nome": "Sanità in Territori Palestinesi",
+    "gen": "mondo.medio-oriente",
+    "storie": 2
+   },
+   {
+    "id": "nc176b5dfcd",
+    "nome": "Governo in Israele",
+    "gen": "mondo.medio-oriente",
+    "storie": 2
+   },
+   {
+    "id": "nf9165a6610",
+    "nome": "Attacco in Australia",
+    "gen": "scienza.cyber",
+    "storie": 2
+   },
+   {
+    "id": "nede731f684",
+    "nome": "Nomina Vigilanza Rai",
+    "gen": "politica.ru",
+    "storie": 2
+   },
+   {
+    "id": "n8ad08373be",
+    "nome": "Ue",
+    "gen": "economia.imprese",
+    "storie": 2
+   },
+   {
+    "id": "n168bb2a8ef",
+    "nome": "Sbarchi in Senegal",
+    "gen": "societa.migrazioni",
+    "storie": 2
+   },
+   {
+    "id": "ncb8a2d6e04",
+    "nome": "Inchiesta Trump",
+    "gen": "giustizia.corti",
+    "storie": 2
+   },
+   {
+    "id": "n5002aa6e35",
+    "nome": "Ue",
+    "gen": "politica.ue",
+    "storie": 2
+   },
+   {
+    "id": "ne4c801ad3a",
+    "nome": "ANSA Addio, Punch",
+    "gen": "mondo.jp",
+    "storie": 1
+   },
+   {
+    "id": "n4388be78a3",
+    "nome": "Riforma Ue",
+    "gen": "politica.ue",
+    "storie": 2
+   },
+   {
+    "id": "ncf711ccea6",
+    "nome": "Elezioni",
+    "gen": "politica.altri",
+    "storie": 2
+   },
+   {
+    "id": "n2fae932cee",
+    "nome": "Guerra alle Maldive",
+    "gen": "ambiente.territorio",
+    "storie": 2
+   },
+   {
+    "id": "nf62a6f84d1",
+    "nome": "Uno studente 15enne accoltella",
+    "gen": "cronaca.incidenti",
+    "storie": 2
+   },
+   {
+    "id": "nf7229562df",
+    "nome": "Europa Stasera",
+    "gen": "mondo.il",
+    "storie": 2
+   },
+   {
+    "id": "n2f7f2658f6",
+    "nome": "Accordo in Italia",
+    "gen": "politica.italia",
+    "storie": 2
+   }
+  ],
+  "fusi": [
+   {
+    "in": "n91e066255d",
+    "da": "nede731f684",
+    "nome": "Senato"
+   },
+   {
+    "in": "n91e066255d",
+    "da": "n8fb2c7cc6f",
+    "nome": "Senato"
+   },
+   {
+    "in": "n55323b9e9e",
+    "da": "nc5f7b83d3a",
+    "nome": "Italia"
+   },
+   {
+    "in": "n97fbb888e0",
+    "da": "ncf711ccea6",
+    "nome": "Elezioni"
+   },
+   {
+    "in": "n67a2e6752e",
+    "da": "nf9165a6610",
+    "nome": "Attacco in Australia"
+   },
+   {
+    "in": "n794bab0425",
+    "da": "n8951ccde6a",
+    "nome": "Internet"
+   },
+   {
+    "in": "n794bab0425",
+    "da": "n874c13f8c1",
+    "nome": "Internet"
+   },
+   {
+    "in": "nc58a6f55f8",
+    "da": "n0542896dce",
+    "nome": "Ormuz"
+   },
+   {
+    "in": "n8ad08373be",
+    "da": "n5002aa6e35",
+    "nome": "Ue"
+   }
+  ],
+  "figli": []
+ },
+ "filoni_nati": [],
+ "vivaio": 703,
+ "senza_posto": [
+  {
+   "storia": "s262f0ead8341",
+   "titolo": "Sbloccato il nodo del superbollo, arriva l'esenzione per i Suv",
+   "filone_vicino": "economia.conti",
+   "somiglianza": 0.313
+  },
+  {
+   "storia": "sf2ca13ac0cbf",
+   "titolo": "Fondazione Agnelli, Alessandra Lanza nuova direttrice dal 15 marzo 2027",
+   "filone_vicino": "economia.banche",
+   "somiglianza": 0.339
+  },
+  {
+   "storia": "s6c38106f314f",
+   "titolo": "Labour Party systems offline over weekend after data hack",
+   "filone_vicino": "politica.ue",
+   "somiglianza": 0.098
+  },
+  {
+   "storia": "sabe7fac5edda",
+   "titolo": "Morta dopo il parto, denuncia della famiglia contro ignoti",
+   "filone_vicino": "cronaca.incidenti",
+   "somiglianza": 0.335
+  },
+  {
+   "storia": "sc80de10d55d1",
+   "titolo": "Ryanair reports data breach, affecting half a million passengers",
+   "filone_vicino": "economia.conti",
+   "somiglianza": 0.083
+  },
+  {
+   "storia": "se2a378ec1875",
+   "titolo": ">>>ANSA/ Addio a Punch, il cucciolo di macaco che col suo peluche commosse il mondo",
+   "filone_vicino": "mondo.difesa",
+   "somiglianza": 0.225
+  },
+  {
+   "storia": "s799bf9aa3b16",
+   "titolo": "Congresso Usa approva i finanziamenti contro lo shutdown del governo",
+   "filone_vicino": "mondo.organizzazioni",
+   "somiglianza": 0.195
+  },
+  {
+   "storia": "s85c6f75a873b",
+   "titolo": "Il Brasile vara la riforma fiscale del governo Lula",
+   "filone_vicino": "mondo.ucraina",
+   "somiglianza": 0.21
+  },
+  {
+   "storia": "s3c25e6be8854",
+   "titolo": "Un 15enne accoltella un compagno e ferisce insegnante che tentava di fermarlo",
+   "filone_vicino": "cronaca.incidenti",
+   "somiglianza": 0.292
+  },
+  {
+   "storia": "s75deafbeeb83",
+   "titolo": "Meloni si prepara a rivedere Trump, al G20 focus su energia e IA",
+   "filone_vicino": "politica.italia",
+   "somiglianza": 0.273
+  },
+  {
+   "storia": "s88b355c270b8",
+   "titolo": "Aereo gratis e treno scontato, la sfida di Natale in Sicilia",
+   "filone_vicino": "cronaca.sicurezza",
+   "somiglianza": 0.336
+  },
+  {
+   "storia": "s94b442a82f90",
+   "titolo": "Medici, cybersicurezza e pagamenti elettronici, le novità",
+   "filone_vicino": "politica.italia",
+   "somiglianza": 0.235
+  },
+  {
+   "storia": "s5ef49daad35c",
+   "titolo": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
+   "filone_vicino": "mondo.difesa",
+   "somiglianza": 0.162
+  },
+  {
+   "storia": "scb6ece7ae242",
+   "titolo": "Emendamento relatori per Imu precompilata, ma ipotesi parere contrario Mef",
+   "filone_vicino": "economia.banche",
+   "somiglianza": 0.282
+  },
+  {
+   "storia": "s2eb3a92103bb",
+   "titolo": "Accoltellato a scuola, gli esperti: 'Non colpevolizziamo una generazione'",
+   "filone_vicino": "cronaca.mafie",
+   "somiglianza": 0.323
+  },
+  {
+   "storia": "s87f86baee738",
+   "titolo": "Accordo all'Ecofin sulla riforma Ue delle accise sul tabacco",
+   "filone_vicino": "economia.banche",
+   "somiglianza": 0.291
+  }
+ ],
+ "modelli": {
+  "vettori": "vero",
+  "traduttore": "vero",
+  "errori": []
+ },
+ "misure": {
+  "sotto": 226,
+  "piu_grande": 83,
+  "da_due": 90,
+  "poco_coesi": 3,
+  "coesione_media": 0.606,
+  "storie_piu_fonti": 0.0479
+ }
+}
