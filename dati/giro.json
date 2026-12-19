@@ -1,0 +1,101 @@
+{
+ "ora": "2026-12-19T10:43:22Z",
+ "durata_s": 35.0,
+ "esito": "ok",
+ "fonti": {
+  "riuscite": [
+   "ansa",
+   "rsi",
+   "bbc",
+   "france24",
+   "dw",
+   "euronews",
+   "efe",
+   "rtve",
+   "reuters"
+  ],
+  "fallite": []
+ },
+ "notizie": {
+  "lette": 976,
+  "nuove": 58,
+  "scartate": {
+   "viste": 832,
+   "vecchie": 6,
+   "percorso": 2,
+   "sport": 1,
+   "programmi": 1,
+   "corti": 1,
+   "fuori_tema": 70,
+   "future": 0
+  }
+ },
+ "esempi_scarti": {
+  "corti": [
+   "Rete Uno Sport"
+  ],
+  "programmi": [
+   "Segui in diretta la discesa della Val Gardena"
+  ],
+  "sport": [
+   "Euro-2026 de handball : héroïques, les Françaises s'offrent la Norvège et une place en finale"
+  ]
+ },
+ "storie": {
+  "nuove": 40,
+  "aggiornate": 11
+ },
+ "sotto": {
+  "nati": [
+   {
+    "id": "nd0ff3b3180",
+    "nome": "Sparco punta a 300 milioni di fatturato",
+    "gen": "economia.conti",
+    "storie": 2
+   },
+   {
+    "id": "n3017e2f6a5",
+    "nome": "A Natale e Capodanno 19 milioni",
+    "gen": "economia.conti",
+    "storie": 2
+   }
+  ],
+  "fusi": [
+   {
+    "in": "n52358de574",
+    "da": "n991ee0df17",
+    "nome": "La guerra ha reso l'Iran"
+   }
+  ],
+  "figli": []
+ },
+ "filoni_nati": [],
+ "vivaio": 778,
+ "senza_posto": [
+  {
+   "storia": "s0eab2f4b94f1",
+   "titolo": "I fuochi d'artificio di Capodanno inquinano. Oltre 4.000 i feriti",
+   "filone_vicino": "economia.energia",
+   "somiglianza": 0.34
+  },
+  {
+   "storia": "s349e4fda21a9",
+   "titolo": "Incendio a stabilimento aerospaziale vicino Strasburgo, tre feriti",
+   "filone_vicino": "mondo.difesa",
+   "somiglianza": 0.278
+  }
+ ],
+ "modelli": {
+  "vettori": "vero",
+  "traduttore": "vero",
+  "errori": []
+ },
+ "misure": {
+  "sotto": 294,
+  "piu_grande": 98,
+  "da_due": 90,
+  "poco_coesi": 3,
+  "coesione_media": 0.602,
+  "storie_piu_fonti": 0.0506
+ }
+}
