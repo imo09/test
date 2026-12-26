@@ -1,0 +1,77 @@
+{
+ "ora": "2026-12-26T19:17:09Z",
+ "durata_s": 32.6,
+ "esito": "ok",
+ "fonti": {
+  "riuscite": [
+   "ansa",
+   "agi",
+   "adnkronos",
+   "askanews",
+   "rainews",
+   "rsi",
+   "bbc",
+   "ap",
+   "france24",
+   "dw",
+   "euronews",
+   "efe",
+   "rtve",
+   "reuters"
+  ],
+  "fallite": []
+ },
+ "notizie": {
+  "lette": 1103,
+  "nuove": 7,
+  "scartate": {
+   "viste": 1093,
+   "vecchie": 0,
+   "percorso": 0,
+   "sport": 0,
+   "programmi": 0,
+   "corti": 3,
+   "fuori_tema": 0,
+   "future": 0
+  }
+ },
+ "esempi_scarti": {
+  "corti": [
+   "- AP News",
+   "- AP News",
+   "- AP News"
+  ]
+ },
+ "storie": {
+  "nuove": 5,
+  "aggiornate": 2
+ },
+ "sotto": {
+  "nati": [],
+  "fusi": []
+ },
+ "filoni_nati": [],
+ "vivaio": 2894,
+ "senza_posto": [],
+ "modelli": {
+  "vettori": "vero",
+  "traduttore": "vero",
+  "errori": []
+ },
+ "misure": {
+  "sotto": 914,
+  "piu_grande": 32,
+  "da_due": 549,
+  "poco_coesi": 210,
+  "coesione_media": 0.638,
+  "storie_piu_fonti": 0.0677,
+  "tre_fonti": 182,
+  "in_vicende": 0.4026,
+  "nomi_ripetuti": 0,
+  "categoria_diversa": 0.1743
+ },
+ "antefatti": {
+  "in_attesa": 0,
+  "trovati": {}
+ }
+}
